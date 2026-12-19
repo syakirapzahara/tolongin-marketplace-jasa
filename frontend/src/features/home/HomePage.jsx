@@ -12,12 +12,12 @@ function Ico({ d, size = 16 }) {
 }
 
 const CATS = [
-  { name: "Web & Apps", code: "DIGITAL", sub: "web-development", tone: "jasa", kind: "Digital", d: <><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></> },
-  { name: "Desain Grafis", code: "DIGITAL", sub: "desain-logo", tone: "jasa", kind: "Digital", d: <><path d="M12 19l7-7 3 3-7 7-3-3z" /><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" /></> },
-  { name: "Penulisan", code: "DIGITAL", sub: "penulisan-artikel", tone: "jasa", kind: "Digital", d: <><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" /></> },
-  { name: "Video", code: "DIGITAL", sub: "video-editing", tone: "jasa", kind: "Digital", d: <><rect x="2" y="2" width="20" height="20" rx="2" /><line x1="7" y1="2" x2="7" y2="22" /><line x1="17" y1="2" x2="17" y2="22" /></> },
-  { name: "Event & Catering", code: "PHYSICAL", sub: "event-organizer", tone: "kerja", kind: "Fisik", d: <><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></> },
-  { name: "Pertukangan", code: "PHYSICAL", sub: "servis-elektronik", tone: "kerja", kind: "Fisik", d: <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /> },
+  { name: "Pemrograman Web", code: "DIGITAL", sub: "pemrograman-web", tone: "jasa", kind: "Digital", d: <><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></> },
+  { name: "Desain Grafis", code: "DIGITAL", sub: "desain-grafis", tone: "jasa", kind: "Digital", d: <><path d="M12 19l7-7 3 3-7 7-3-3z" /><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" /></> },
+  { name: "Penulisan & Konten", code: "DIGITAL", sub: "penulisan-konten", tone: "jasa", kind: "Digital", d: <><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" /></> },
+  { name: "Kebersihan", code: "PHYSICAL", sub: "kebersihan", tone: "kerja", kind: "Fisik", d: <><path d="M3 21h18" /><path d="M7 21V10l5-6 5 6v11" /><path d="M9 14h6" /></> },
+  { name: "Renovasi Rumah", code: "PHYSICAL", sub: "renovasi-rumah", tone: "kerja", kind: "Fisik", d: <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /> },
+  { name: "Kurir & Angkut", code: "PHYSICAL", sub: "kurir-angkut", tone: "kerja", kind: "Fisik", d: <><rect x="1" y="7" width="15" height="10" rx="1" /><path d="M16 10h4l3 4v3h-7" /><circle cx="6" cy="19" r="2" /><circle cx="18" cy="19" r="2" /></> },
 ];
 
 const FEATURES = [

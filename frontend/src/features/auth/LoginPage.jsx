@@ -1,9 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import Layout from "../../layouts/Layout.jsx";
 import Alert from "../../components/Alert.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { postAuthPath } from "../../utils/profile.js";
+import { detectDemoMode } from "../../services/api.js";
+
+const DEMO_ACCOUNTS = [
+  { label: "Freelancer", name: "Rizky Pratama", email: "rizky.pratama0@demo.tolongin" },
+  { label: "Klien", name: "Budi Santoso", email: "budi.santoso100@demo.tolongin" },
+  { label: "Admin", name: "Admin Sistem", email: "admin@mail.com" },
+];
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -13,13 +20,17 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [demoReady, setDemoReady] = useState(false);
 
-  async function submit(e) {
-    e.preventDefault();
+  useEffect(() => {
+    detectDemoMode().then(setDemoReady).catch(() => {});
+  }, []);
+
+  async function doLogin(email, password) {
     setError("");
     setLoading(true);
     try {
-      const loggedIn = await login(form.email, form.password);
+      const loggedIn = await login(email, password);
       const backTo = typeof loc.state?.from === "string" ? loc.state.from : "";
       nav(backTo && backTo !== "/login" ? backTo : postAuthPath(loggedIn));
     } catch (err) {
@@ -27,6 +38,11 @@ export default function LoginPage() {
     } finally {
       setLoading(false);
     }
+  }
+
+  async function submit(e) {
+    e.preventDefault();
+    await doLogin(form.email, form.password);
   }
 
   return (
@@ -151,6 +167,37 @@ export default function LoginPage() {
               )}
             </button>
           </form>
+
+          {demoReady && (
+            <div style={{ marginTop: 18, paddingTop: 16, borderTop: "1px solid #e2e8f0" }}>
+              <p className="muted" style={{ fontSize: "0.78rem", marginBottom: 10, textAlign: "center" }}>
+                Atau masuk cepat dengan akun demo (password: <code>password123</code>)
+              </p>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }}>
+                {DEMO_ACCOUNTS.map((acc) => (
+                  <button
+                    key={acc.email}
+                    type="button"
+                    className="btn btn-sm"
+                    disabled={loading}
+                    onClick={() => doLogin(acc.email, "password123")}
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      gap: 2,
+                      padding: "8px 6px",
+                      fontSize: "0.76rem",
+                      lineHeight: 1.25,
+                    }}
+                  >
+                    <strong>{acc.label}</strong>
+                    <span className="muted" style={{ fontSize: "0.7rem", fontWeight: 400 }}>{acc.name.split(" ")[0]}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="auth-footer-links">
             <p className="muted">

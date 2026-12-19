@@ -5,6 +5,7 @@ import Loading from "../../components/Loading.jsx";
 import Alert from "../../components/Alert.jsx";
 import { api } from "../../services/api.js";
 import { rupiah, parseJasaSkills, stripJasaSkills, portfolioDisplayName } from "../../utils/format.js";
+import { JASA_COVER_FALLBACK } from "../../utils/media.js";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { needsVerification } from "../../utils/verification.js";
 import ConfirmModal from "../../components/ConfirmModal.jsx";
@@ -62,10 +63,19 @@ export default function JasaDetailPage() {
   const canDelete = meta.can_delete ?? (activeOrdersCount === 0 && pendingOrdersCount === 0);
   const canToggleActive = meta.can_toggle ?? (activeOrdersCount === 0 && pendingOrdersCount === 0);
   const isInactive = data.status === "INACTIVE";
-  const portfolioFileName = portfolioDisplayName(data.portfolio_file_url);
-  const portfolioExt = (data.portfolio_file_url || "").split(".").pop()?.toUpperCase() || "FILE";
-  const portfolioIsImage = /\.(jpeg|jpg|png|webp|gif)$/i.test(data.portfolio_file_url || "");
-  const portfolioIsPdf = /\.pdf$/i.test(data.portfolio_file_url || "");
+  const portfolioUrl = data.portfolio_file_url || "";
+  const portfolioCleanPath = portfolioUrl.split("?")[0];
+  const portfolioFileName = portfolioDisplayName(portfolioUrl);
+  const portfolioIsImage =
+    /^data:image\//i.test(portfolioUrl) ||
+    /images\.unsplash\.com\//i.test(portfolioUrl) ||
+    /\.(jpeg|jpg|png|webp|gif)$/i.test(portfolioCleanPath);
+  const portfolioIsPdf = /\.pdf$/i.test(portfolioCleanPath);
+  const portfolioExt = portfolioIsImage
+    ? "IMG"
+    : portfolioIsPdf
+      ? "PDF"
+      : (portfolioCleanPath.includes(".") ? portfolioCleanPath.split(".").pop()?.toUpperCase() : "FILE") || "FILE";
   const chatPeersCount = meta.chat_peers_count || 0;
   const listingActive = !!data.is_active && !isInactive;
 
@@ -173,7 +183,15 @@ export default function JasaDetailPage() {
                 title={coverImages.length > 0 ? "Perbesar foto" : undefined}
               >
                 {coverImages.length > 0 ? (
-                  <img src={coverImages[activeImgIndex] || coverImages[0]} alt={data.title} />
+                  <img
+                    src={coverImages[activeImgIndex] || coverImages[0]}
+                    alt={data.title}
+                    onError={(e) => {
+                      if (e.currentTarget.src !== JASA_COVER_FALLBACK) {
+                        e.currentTarget.src = JASA_COVER_FALLBACK;
+                      }
+                    }}
+                  />
                 ) : (
                   <div className="jd-stage-empty">Belum ada foto cover</div>
                 )}

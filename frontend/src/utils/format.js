@@ -186,7 +186,10 @@ export function stripJobSkills(description) {
 }
 
 export function portfolioDisplayName(url) {
-  const raw = decodeURIComponent((url || "").split("/").pop() || "");
+  if (!url) return "Dokumen portofolio";
+  if (/^data:image\//i.test(url) || /images\.unsplash\.com\//i.test(url)) return "Contoh Karya.jpg";
+  const clean = String(url).split("?")[0];
+  const raw = decodeURIComponent(clean.split("/").pop() || "");
   if (!raw) return "Dokumen portofolio";
   const ext = (raw.split(".").pop() || "file").toLowerCase();
   if (/portfolio/i.test(raw)) return `Portofolio.${ext}`;

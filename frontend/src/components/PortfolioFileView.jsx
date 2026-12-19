@@ -3,6 +3,7 @@ import { portfolioDisplayName } from "../utils/format.js";
 
 function fileKind(url) {
   if (!url) return "none";
+  if (/^data:image\//i.test(url) || /images\.unsplash\.com\//i.test(url)) return "image";
   const lower = url.split("?")[0].toLowerCase();
   if (/\.(jpe?g|png|gif|webp)$/.test(lower)) return "image";
   if (/\.pdf$/.test(lower)) return "pdf";

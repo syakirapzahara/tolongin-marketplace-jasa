@@ -1,7 +1,62 @@
+import { mockApi } from "./mockApi.js";
+
+const API_BASE = (import.meta.env.VITE_API_BASE || "").replace(/\/+$/, "");
+const DEMO_ENV = import.meta.env.VITE_DEMO_MODE;
+
 const opts = { credentials: "include", headers: { "Content-Type": "application/json" } };
 
+let demoMode = DEMO_ENV === "true" ? true : DEMO_ENV === "false" ? false : null;
+let probePromise = null;
+let cachedHomeResponse = null;
+
+function withBase(url) {
+  if (!API_BASE) return url;
+  if (url.startsWith("http://") || url.startsWith("https://")) return url;
+  return `${API_BASE}${url}`;
+}
+
+function isJsonResponse(res) {
+  const ct = res.headers.get("content-type") || "";
+  return ct.toLowerCase().includes("application/json");
+}
+
+export function isDemoMode() {
+  return demoMode === true;
+}
+
+export async function detectDemoMode() {
+  if (demoMode !== null) return demoMode;
+  if (probePromise) return probePromise;
+
+  probePromise = (async () => {
+    try {
+      const res = await fetch(withBase("/api/mp/home"), {
+        credentials: "include",
+        headers: { Accept: "application/json" },
+      });
+      if (res.ok && isJsonResponse(res)) {
+        const data = await res.json().catch(() => null);
+        if (data && data.ok === true) {
+          cachedHomeResponse = data;
+          demoMode = false;
+          return false;
+        }
+      }
+      demoMode = true;
+      return true;
+    } catch {
+      demoMode = true;
+      return true;
+    } finally {
+      probePromise = null;
+    }
+  })();
+
+  return probePromise;
+}
+
 async function request(url, options = {}) {
-  const res = await fetch(url, { ...opts, ...options });
+  const res = await fetch(withBase(url), { ...opts, ...options });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const err = new Error(data.error || "Terjadi kesalahan");
@@ -15,7 +70,7 @@ async function request(url, options = {}) {
 
 async function upload(url, formData) {
   try {
-    const res = await fetch(url, { method: "POST", credentials: "include", body: formData });
+    const res = await fetch(withBase(url), { method: "POST", credentials: "include", body: formData });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       const err = new Error(data.error || "Upload gagal");
@@ -27,14 +82,14 @@ async function upload(url, formData) {
     return data;
   } catch (err) {
     if (err.message === "Failed to fetch") {
-      throw new Error("Gagal terhubung ke server backend. Pastikan server backend Anda sudah berjalan di port 5000.");
+      throw new Error("Gagal terhubung ke server backend. Pastikan server backend Anda sudah berjalan.");
     }
     throw err;
   }
 }
 
 async function gatewayRequest(url, options = {}) {
-  const res = await fetch(url, { credentials: "include", ...options });
+  const res = await fetch(withBase(url), { credentials: "include", ...options });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw new Error(data.error || "Permintaan gateway gagal");
@@ -42,8 +97,15 @@ async function gatewayRequest(url, options = {}) {
   return data;
 }
 
-export const api = {
-  home: () => request("/api/mp/home"),
+const liveApi = {
+  home: async () => {
+    if (cachedHomeResponse) {
+      const data = cachedHomeResponse;
+      cachedHomeResponse = null;
+      return data;
+    }
+    return request("/api/mp/home");
+  },
   me: () => request("/api/mp/me"),
   register: (body) => request("/api/mp/auth/register", { method: "POST", body: JSON.stringify(body) }),
   login: (body) => request("/api/mp/auth/login", { method: "POST", body: JSON.stringify(body) }),
@@ -54,7 +116,7 @@ export const api = {
   jasaShow: (id) => request(`/api/mp/jasa/${id}`),
   jasaCreate: (fd) => upload("/api/mp/jasa", fd),
   jasaUpdate: (id, fd) =>
-    fetch(`/api/mp/jasa/${id}`, { method: "PUT", credentials: "include", body: fd }).then(async (res) => {
+    fetch(withBase(`/api/mp/jasa/${id}`), { method: "PUT", credentials: "include", body: fd }).then(async (res) => {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         const err = new Error(data.error || "Gagal update jasa");
@@ -141,7 +203,8 @@ export const api = {
     request(`/api/mp/orders/${id}/review`, { method: "POST", body: JSON.stringify(body) }),
 
   applicationAccept: (id) => request(`/api/mp/applications/${id}/terima`, { method: "POST" }),
-  applicationReject: (id, body) => request(`/api/mp/applications/${id}/tolak`, { method: "POST", body: JSON.stringify(body || {}) }),
+  applicationReject: (id, body) =>
+    request(`/api/mp/applications/${id}/tolak`, { method: "POST", body: JSON.stringify(body || {}) }),
   getServiceRequests: (id) => request(`/api/mp/jasa/${id}/requests`),
   getJobApplications: (id) => request(`/api/mp/lowongan/${id}/lamaran`),
   toggleJasaActive: (id) => request(`/api/mp/jasa/${id}/toggle-active`, { method: "PATCH" }),
@@ -161,7 +224,7 @@ export const api = {
 
   profileShow: (id) => request(`/api/mp/profile/${id}`),
   profileUpdate: (fd) =>
-    fetch("/api/mp/profile/me", { method: "PUT", credentials: "include", body: fd }).then(async (res) => {
+    fetch(withBase("/api/mp/profile/me"), { method: "PUT", credentials: "include", body: fd }).then(async (res) => {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         const err = new Error(data.error || "Gagal simpan profil");
@@ -250,5 +313,19 @@ export const api = {
   listTransactions: () =>
     gatewayRequest("/gateway/api/transactions").then((d) => d.transactions || []),
   lookupReturn: (code) =>
-    fetch(`/api/payments/lookup/${code}`).then((r) => (r.ok ? r.json() : null)),
+    fetch(withBase(`/api/payments/lookup/${code}`)).then((r) => (r.ok ? r.json() : null)),
 };
+
+export const api = new Proxy(liveApi, {
+  get(target, prop) {
+    const liveFn = target[prop];
+    if (typeof liveFn !== "function") return liveFn;
+    return async (...args) => {
+      const useDemo = await detectDemoMode();
+      if (useDemo && typeof mockApi[prop] === "function") {
+        return mockApi[prop](...args);
+      }
+      return liveFn(...args);
+    };
+  },
+});

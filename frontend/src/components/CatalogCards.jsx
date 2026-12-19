@@ -36,7 +36,16 @@ export function CatalogJasaCard({ item }) {
       <article className="jasa-card-futuristic catalog-card-shell">
         <Link to={`/jasa/${item.id}`} className="catalog-card-stretch" aria-label={item.title} />
         <div className="jasa-card-thumb-wrap">
-          <img src={coverSrc} alt="" />
+          <img
+            src={coverSrc}
+            alt={item.title}
+            loading="lazy"
+            onError={(e) => {
+              if (e.currentTarget.src !== JASA_COVER_FALLBACK) {
+                e.currentTarget.src = JASA_COVER_FALLBACK;
+              }
+            }}
+          />
           <span className={`card-type-overlay ${item.parent_type === "DIGITAL" ? "overlay-digital" : "overlay-physical"}`}>
             {item.parent_type === "DIGITAL" ? "Digital" : "Fisik"}
           </span>
