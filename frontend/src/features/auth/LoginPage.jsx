@@ -169,30 +169,21 @@ export default function LoginPage() {
           </form>
 
           {demoReady && (
-            <div style={{ marginTop: 18, paddingTop: 16, borderTop: "1px solid #e2e8f0" }}>
-              <p className="muted" style={{ fontSize: "0.78rem", marginBottom: 10, textAlign: "center" }}>
-                Atau masuk cepat dengan akun demo (password: <code>password123</code>)
+            <div className="auth-demo-box">
+              <p className="auth-demo-title">
+                Masuk cepat akun demo · password <code>password123</code>
               </p>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }}>
+              <div className="auth-demo-grid">
                 {DEMO_ACCOUNTS.map((acc) => (
                   <button
                     key={acc.email}
                     type="button"
-                    className="btn btn-sm"
+                    className="auth-demo-btn"
                     disabled={loading}
                     onClick={() => doLogin(acc.email, "password123")}
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "center",
-                      gap: 2,
-                      padding: "8px 6px",
-                      fontSize: "0.76rem",
-                      lineHeight: 1.25,
-                    }}
                   >
                     <strong>{acc.label}</strong>
-                    <span className="muted" style={{ fontSize: "0.7rem", fontWeight: 400 }}>{acc.name.split(" ")[0]}</span>
+                    <span>{acc.name.split(" ")[0]}</span>
                   </button>
                 ))}
               </div>

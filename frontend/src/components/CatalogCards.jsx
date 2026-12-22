@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
-import { rupiah, timeAgo, applyWindowLabel, isJobUrgent, parseJasaSkills, stripJasaSkills, stripJobSkills, jobStatusLabel } from "../utils/format.js";
+import { rupiah, timeAgo, applyWindowLabel, isJobUrgent, stripJobSkills, jobStatusLabel } from "../utils/format.js";
 import { getFirstCoverUrl, JASA_COVER_FALLBACK, resolveUploadUrl } from "../utils/media.js";
 
 export function VerifiedMark({ tone = "jasa" }) {
@@ -28,8 +28,6 @@ export function CatalogJasaCard({ item }) {
   const doneCount = Number(item.completed_count) || 0;
   const location = item.seller_city || item.city || (item.parent_type === "DIGITAL" ? "Remote" : "Indonesia");
   const verified = item.seller_ktp_status === "APPROVED";
-  const snippet = stripJasaSkills(item.description || "").replace(/\s+/g, " ").trim();
-  const skills = parseJasaSkills(item.description, item.skills).slice(0, 2);
 
   return (
     <div className="catalog-card-link">
@@ -55,18 +53,10 @@ export function CatalogJasaCard({ item }) {
         </div>
         <div className="catalog-card-body">
           <div className="catalog-card-topline">
-            {item.category_name ? <span>{item.category_name}</span> : null}
-            <span>{item.delivery_days || 1} hari pengerjaan</span>
+            <span>{item.category_name || "Jasa"}</span>
+            <span>{item.delivery_days || 1} hari</span>
           </div>
           <h3 className="catalog-card-title">{item.title}</h3>
-          {snippet ? <p className="catalog-snippet">{snippet}</p> : null}
-          {skills.length > 0 ? (
-            <div className="catalog-tags">
-              {skills.map((sk) => (
-                <span key={sk} className="catalog-skill-chip">{sk}</span>
-              ))}
-            </div>
-          ) : null}
           <Link to={`/profile/${item.seller_id}`} className="catalog-seller-row catalog-seller-link">
             {item.seller_avatar ? (
               <img src={resolveUploadUrl(item.seller_avatar)} alt="" className="catalog-avatar" />
@@ -75,30 +65,25 @@ export function CatalogJasaCard({ item }) {
             )}
             <span className="catalog-seller-name">{sellerName}</span>
             {verified && <VerifiedMark />}
-            {isMine && <span className="catalog-mine-pill is-jasa">Jasa saya</span>}
+            {isMine && <span className="catalog-mine-pill is-jasa">Milik saya</span>}
           </Link>
           <div className="catalog-meta-row">
+            <span className="catalog-meta-item">{location}</span>
+            <span className="catalog-meta-dot" aria-hidden="true">·</span>
             <span className="catalog-meta-item">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              {location}
+              {doneCount > 0 ? `${doneCount} selesai` : timeAgo(item.created_at)}
             </span>
-            <span className="catalog-meta-item">{timeAgo(item.created_at)}</span>
           </div>
         </div>
         <div className="catalog-card-footer">
           <div className="catalog-rating">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="#eab308" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#eab308" aria-hidden="true">
               <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
             </svg>
             {rating > 0 ? rating.toFixed(1) : "Baru"}
             {reviewCount > 0 ? <em>({reviewCount})</em> : null}
-            {doneCount > 0 ? <em>· {doneCount} selesai</em> : null}
           </div>
           <div className="catalog-price-block">
-            <span className="catalog-price-label">Mulai</span>
             <strong className="catalog-price">{rupiah(item.price)}</strong>
           </div>
         </div>
@@ -116,12 +101,29 @@ export function CatalogKerjaCard({ item }) {
   const snippet = stripJobSkills(item.description || "").replace(/\s+/g, " ").trim();
   const jobClosed = item.status && item.status !== "OPEN";
   const hidden = item.is_active === false || item.is_active === 0;
+  const urgent = isJobUrgent(item);
+  const deadlineText = applyWindowLabel(item.deadline, urgent);
 
   return (
     <div className="catalog-card-link">
       <article className="kerja-card-futuristic catalog-card-shell">
         <Link to={`/lowongan/${item.id}`} className="catalog-card-stretch" aria-label={item.title} />
         <div className="catalog-card-body">
+          <div className="catalog-kerja-top">
+            <span className="catalog-kerja-kicker">
+              {item.parent_type === "DIGITAL" ? "Digital" : "Fisik"}
+              {item.category_name ? ` · ${item.category_name}` : ""}
+            </span>
+            <div className="catalog-kerja-badges">
+              {urgent ? <span className="tag-pill-urgent">Urgent</span> : null}
+              {hidden ? <span className="tag-pill-sub">Disembunyikan</span> : null}
+              {jobClosed ? <span className="tag-pill-sub">{jobStatusLabel(item.status)}</span> : null}
+            </div>
+          </div>
+
+          <h3 className="catalog-card-title">{item.title}</h3>
+          {snippet ? <p className="catalog-snippet is-kerja">{snippet}</p> : null}
+
           <Link to={`/profile/${item.buyer_id}`} className="catalog-seller-row catalog-seller-link">
             {item.poster_avatar ? (
               <img src={resolveUploadUrl(item.poster_avatar)} alt="" className="catalog-avatar" />
@@ -130,42 +132,25 @@ export function CatalogKerjaCard({ item }) {
             )}
             <span className="catalog-seller-name">{posterName}</span>
             {verified && <VerifiedMark tone="kerja" />}
-            {isMine && <span className="catalog-mine-pill is-kerja">Lowongan saya</span>}
+            {isMine && <span className="catalog-mine-pill is-kerja">Milik saya</span>}
           </Link>
-          <h3 className="catalog-card-title">{item.title}</h3>
-          <div className="catalog-tags">
-            <span className={item.parent_type === "DIGITAL" ? "tag-pill-type-digital" : "tag-pill-type-physical"}>
-              {item.parent_type === "DIGITAL" ? "Digital" : "Fisik"}
-            </span>
-            {item.category_name ? <span className="tag-pill-sub">{item.category_name}</span> : null}
-            {isJobUrgent(item) ? <span className="tag-pill-urgent">Urgent</span> : null}
-            {hidden ? <span className="tag-pill-sub">Disembunyikan</span> : null}
-            {jobClosed ? <span className="tag-pill-sub">{jobStatusLabel(item.status)}</span> : null}
-          </div>
-          {snippet ? <p className="catalog-snippet">{snippet}</p> : null}
+
           <div className="catalog-meta-row">
-            <span className="catalog-meta-item">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              {location}
-            </span>
+            <span className="catalog-meta-item">{location}</span>
+            <span className="catalog-meta-dot" aria-hidden="true">·</span>
             <span className="catalog-meta-item">{timeAgo(item.created_at)}</span>
           </div>
         </div>
         <div className="catalog-card-footer is-kerja">
           <div className="catalog-price-block">
-            <span className="catalog-price-label">Budget</span>
+            <span className="catalog-price-label">Anggaran</span>
             <strong className="catalog-price is-kerja">{rupiah(item.budget)}</strong>
           </div>
           <div className="catalog-kerja-meta">
-            {applyWindowLabel(item.deadline, isJobUrgent(item)) ? (
-              <span className={isJobUrgent(item) ? "is-urgent" : ""}>
-                {applyWindowLabel(item.deadline, isJobUrgent(item))}
-              </span>
-            ) : null}
             <span>{Number(item.applicant_count) || 0} pelamar</span>
+            {deadlineText ? (
+              <span className={urgent ? "is-urgent" : "is-subtle"}>{deadlineText}</span>
+            ) : null}
           </div>
         </div>
       </article>

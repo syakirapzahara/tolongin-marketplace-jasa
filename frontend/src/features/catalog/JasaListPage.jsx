@@ -79,27 +79,12 @@ export default function JasaListPage() {
               <span className="catalog-display-kicker">Cari</span>
               <span className="catalog-display-word">Jasa</span>
             </h1>
-            <p className="mockup-hero-sub">Jasa digital dan fisik dari freelancer terverifikasi.</p>
+            <p className="mockup-hero-sub">Layanan digital dan fisik siap pesan dari freelancer terverifikasi.</p>
           </div>
           <Link to="/jasa/baru" className="btn btn-primary btn-sm catalog-hero-cta">
-            Post Jasa Baru
+            + Post Jasa Baru
           </Link>
         </div>
-
-        <ul className="catalog-highlights">
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            Freelancer terverifikasi
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-            Digital dan fisik
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            Layanan di kotamu
-          </li>
-        </ul>
 
         <div className="mockup-floating-search-bar catalog-filter-bar">
           <div className="catalog-toolbar-row">

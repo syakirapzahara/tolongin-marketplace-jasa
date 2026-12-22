@@ -5,7 +5,7 @@ import { api } from "../../services/api.js";
 
 function Ico({ d, size = 16 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {d}
     </svg>
   );
@@ -21,16 +21,16 @@ const CATS = [
 ];
 
 const FEATURES = [
-  { title: "Escrow aman", text: "Dana ditahan sampai hasil disetujui, baru cair ke penyedia.", d: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /> },
-  { title: "Terverifikasi", text: "Kontak dan KTP dicek sebelum transaksi penuh.", d: <><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></> },
-  { title: "Jasa & kerja", text: "Sewa jasa atau pasang lowongan dari satu akun.", d: <><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></> },
-  { title: "Chat per listing", text: "Revisi dan progres tetap di thread yang sama.", d: <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /> },
+  { title: "Escrow aman", text: "Dana pembeli ditahan sistem sampai hasil pekerjaan disetujui.", d: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /> },
+  { title: "Identitas terverifikasi", text: "Kontak, KTP, dan rekening dicek sebelum transaksi penuh.", d: <><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></> },
+  { title: "Satu akun, dua peran", text: "Jual keahlian sebagai freelancer atau buka lowongan sebagai klien.", d: <><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></> },
+  { title: "Chat per listing", text: "Diskusi, brief, dan revisi tersimpan rapi di ruang kerja masing-masing.", d: <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /> },
 ];
 
 const STEPS = [
-  { n: "1", title: "Daftar & verifikasi", text: "Profil, OTP, lalu KTP sebelum transaksi." },
-  { n: "2", title: "Cari atau pasang", text: "Pesan jasa, atau buka lowongan dan pilih pelamar." },
-  { n: "3", title: "Bayar lewat escrow", text: "Dana tertahan sampai pekerjaan disetujui." },
+  { n: "01", title: "Daftar & verifikasi", text: "Lengkapi profil, OTP kontak, dan KTP untuk membuka akses transaksi." },
+  { n: "02", title: "Pilih jasa atau lowongan", text: "Pesan jasa langsung, atau buka lowongan dan pilih pelamar terbaik." },
+  { n: "03", title: "Bayar aman lewat escrow", text: "Dana tersimpan di rekening bersama hingga pekerjaan dinyatakan selesai." },
 ];
 
 function nfmt(n) {
@@ -68,13 +68,13 @@ export default function HomePage() {
                 Tolong<span>in</span> aja.
               </h1>
               <p className="home-lead">
-                Desain remote sampai servis AC di kotamu. Escrow aman, penyedia terverifikasi, chat per listing.
+                Dari desain dan web remote hingga layanan fisik di kotamu — dengan penyedia terverifikasi dan pembayaran escrow.
               </p>
 
               <form onSubmit={onSearch} className={`home-search is-${mode}`}>
                 <div className="home-mode" role="group" aria-label="Mode pencarian">
-                  <button type="button" className={mode === "jasa" ? "is-on" : ""} onClick={() => setMode("jasa")}>Jasa</button>
-                  <button type="button" className={mode === "kerja" ? "is-on" : ""} onClick={() => setMode("kerja")}>Kerja</button>
+                  <button type="button" className={mode === "jasa" ? "is-on" : ""} onClick={() => setMode("jasa")}>Cari Jasa</button>
+                  <button type="button" className={mode === "kerja" ? "is-on" : ""} onClick={() => setMode("kerja")}>Cari Kerja</button>
                 </div>
                 <div className="home-search-row">
                   <span className="home-search-ico">
@@ -83,47 +83,59 @@ export default function HomePage() {
                   <input
                     value={q}
                     onChange={(e) => setQ(e.target.value)}
-                    placeholder={mode === "kerja" ? "Contoh: editor video, barista..." : "Contoh: desain logo, servis AC..."}
+                    placeholder={mode === "kerja" ? "Cari lowongan: developer, editor video..." : "Cari jasa: desain logo, bersih rumah..."}
                     aria-label="Cari"
                   />
                   <button type="submit" className="home-search-go">Cari</button>
                 </div>
               </form>
 
-              <div className="home-ctas">
-                <Link to="/jasa" className="home-cta-jasa">Cari Jasa</Link>
-                <Link to="/lowongan" className="home-cta-kerja">Cari Kerja</Link>
+              <div className="home-shortcuts">
+                <Link to="/jasa" className="home-shortcut is-jasa">
+                  <span className="home-shortcut-dot" />
+                  Jelajahi {nfmt(stats.totalJasa)} jasa aktif
+                  <span className="home-shortcut-arrow">→</span>
+                </Link>
+                <Link to="/lowongan" className="home-shortcut is-kerja">
+                  <span className="home-shortcut-dot" />
+                  Lihat {nfmt(stats.totalLowongan)} lowongan terbuka
+                  <span className="home-shortcut-arrow">→</span>
+                </Link>
               </div>
 
               <ul className="home-trust">
-                <li><Ico d={<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />} /> Escrow aman</li>
-                <li><Ico d={<><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></>} /> Terverifikasi</li>
-                <li><Ico d={<><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></>} /> Digital &amp; fisik</li>
+                <li><Ico size={14} d={<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />} /> Escrow aman</li>
+                <li><Ico size={14} d={<><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></>} /> Terverifikasi KTP</li>
+                <li><Ico size={14} d={<><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></>} /> Digital &amp; fisik</li>
               </ul>
             </div>
 
-            <aside className="home-hero-side" aria-hidden="true">
-              <article className="home-preview is-jasa">
-                <span>Desain grafis</span>
-                <strong>Desain logo + brand guideline</strong>
-                <em>Rp 250.000</em>
-                <small>Terverifikasi</small>
-              </article>
-              <article className="home-preview is-kerja">
-                <span>Lowongan</span>
-                <strong>Editor video untuk kampanye brand</strong>
-                <em>Remote · Rp 1.200.000</em>
-                <small>Budget terbuka</small>
-              </article>
-              <p className="home-cities">Jakarta · Bandung · Surabaya · Malang</p>
+            <aside className="home-hero-side">
+              <Link to="/jasa/1" className="home-preview is-jasa">
+                <div className="home-preview-top">
+                  <span className="home-preview-badge">Jasa · Desain Grafis</span>
+                  <span className="home-preview-rating">★ 5.0</span>
+                </div>
+                <strong>Desain Logo Profesional + Brand Guideline</strong>
+                <div className="home-preview-foot">
+                  <em>Rp 450.000</em>
+                  <small>Rizky Pratama · Terverifikasi</small>
+                </div>
+              </Link>
+              <Link to="/lowongan/1" className="home-preview is-kerja">
+                <div className="home-preview-top">
+                  <span className="home-preview-badge">Lowongan · Pemrograman Web</span>
+                  <span className="home-preview-meta">2 pelamar</span>
+                </div>
+                <strong>Butuh Developer untuk Aplikasi Kasir Sederhana</strong>
+                <div className="home-preview-foot">
+                  <em>Rp 3.000.000</em>
+                  <small>Remote · Budget transparan</small>
+                </div>
+              </Link>
+              <p className="home-cities">Tersedia di Jakarta · Bandung · Surabaya · Yogyakarta · &amp; Remote</p>
             </aside>
           </section>
-
-          <p className="home-live">
-            <span>{nfmt(stats.totalJasa)} jasa aktif</span>
-            <span>{nfmt(stats.totalLowongan)} lowongan terbuka</span>
-            <span>Escrow menahan dana sampai pekerjaan selesai</span>
-          </p>
         </div>
 
         <div className="home-rest">
@@ -131,9 +143,9 @@ export default function HomePage() {
             <header className="home-block-head">
               <div>
                 <h2>Kategori populer</h2>
-                <p>Jasa digital dan layanan fisik, satu tempat.</p>
+                <p>Layanan digital remote dan jasa fisik di kotamu, dalam satu tempat.</p>
               </div>
-              <Link to="/jasa" className="home-more">Lihat semua jasa</Link>
+              <Link to="/jasa" className="home-more">Lihat semua jasa →</Link>
             </header>
             <div className="home-cats">
               {CATS.map((c) => (
@@ -149,8 +161,8 @@ export default function HomePage() {
           <section className="home-block">
             <header className="home-block-head is-center">
               <div>
-                <h2>Mengapa Tolongin</h2>
-                <p>Transaksi jelas, peran ganda, percakapan tetap di listing.</p>
+                <h2>Dirancang untuk transaksi yang tenang</h2>
+                <p>Keamanan dana, kejelasan identitas, dan komunikasi terstruktur di setiap proyek.</p>
               </div>
             </header>
             <div className="home-feats">
@@ -167,8 +179,8 @@ export default function HomePage() {
           <section className="home-block">
             <header className="home-block-head is-center">
               <div>
-                <h2>Tiga langkah</h2>
-                <p>Dari daftar sampai dana cair, alurnya sama untuk jasa dan kerja.</p>
+                <h2>Cara kerja dalam tiga langkah</h2>
+                <p>Alur sederhana yang sama untuk menyewa jasa maupun membuka lowongan.</p>
               </div>
             </header>
             <ol className="home-steps">
@@ -184,20 +196,20 @@ export default function HomePage() {
 
           <section className="home-split">
             <Link to="/jasa" className="home-split-card is-jasa">
-              <small>Jasa</small>
-              <strong>Butuh dikerjakan?</strong>
-              <p>Temukan freelancer terverifikasi untuk pekerjaan digital atau fisik.</p>
-              <em>Cari jasa</em>
+              <small>Untuk Klien</small>
+              <strong>Butuh bantuan profesional?</strong>
+              <p>Pilih layanan siap pesan dari freelancer terverifikasi dengan harga dan estimasi jelas.</p>
+              <em>Jelajahi Cari Jasa →</em>
             </Link>
             <Link to="/lowongan" className="home-split-card is-kerja">
-              <small>Kerja</small>
-              <strong>Cari proyek?</strong>
-              <p>Lamar lowongan dengan penawaran jelas, lalu chat langsung dengan pemberi kerja.</p>
-              <em>Cari kerja</em>
+              <small>Untuk Freelancer</small>
+              <strong>Cari proyek baru?</strong>
+              <p>Ajukan penawaran ke lowongan terbuka dengan anggaran transparan dan perlindungan escrow.</p>
+              <em>Jelajahi Cari Kerja →</em>
             </Link>
           </section>
 
-          <p className="home-end">Tolongin · Marketplace jasa &amp; kerja</p>
+          <p className="home-end">Tolongin · Marketplace jasa &amp; kerja Indonesia</p>
         </div>
       </div>
     </Layout>
