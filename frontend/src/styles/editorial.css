@@ -1,72 +1,72 @@
 /* =============================================================================
-   TOLONGIN PERFORMANCE + SOFT FUTURISTIC GLOW + STANDOUT LANDING PAGE
-   - Eliminates scroll/hover lag (no background-attachment:fixed, no multi-blur,
-     no filter:blur animations, GPU-friendly transitions)
-   - Full-size, standout, editorial Landing Page (no AI/vibe-coded clichés)
-   - Gentle zoomed-out density scoped to catalog/app pages only
-   - Borderless white containers with soft diffused glow (no gray borders)
-   - Rounded futuristic Ocean Blue (Jasa) & Royal Violet (Kerja) theme preserved
+   TOLONGIN PERFORMANCE + SOFT FUTURISTIC GLOW + POLISHED LANDING PAGE
+   - Zero lag: scroll-attached gradients, no multi-blur, GPU-targeted hovers
+   - Fixed hero cover edge-to-edge fill & 4-col/3-col live grid layout
+   - Refined zoomed-out scale across the entire app (crisp, airy, proportional)
+   - Borderless white glowing containers + lush soft Ocean Blue / Violet theme
    ============================================================================= */
 
-/* 1. PERFORMANCE FIRST — Eliminate Scroll & Hover Lag */
+/* 1. Crisp, Comfortable Zoomed-Out Scale + Zero-Lag Backgrounds */
 html {
   font-size: 16px;
 }
 
 @media (min-width: 1024px) {
   html {
-    font-size: 14.5px;
+    font-size: 14px;
   }
 }
 
 body {
-  background-color: #f8fafc;
+  background-color: #f4f7fb;
   background-image:
-    radial-gradient(ellipse 75% 45% at 10% 0%, rgba(224, 242, 254, 0.72), transparent 60%),
-    radial-gradient(ellipse 70% 45% at 90% 0%, rgba(243, 232, 255, 0.58), transparent 60%);
+    radial-gradient(ellipse 70% 50% at 8% 0%, rgba(186, 230, 253, 0.55), transparent 62%),
+    radial-gradient(ellipse 68% 50% at 92% 0%, rgba(233, 213, 255, 0.5), transparent 62%);
   background-attachment: scroll !important;
   background-repeat: no-repeat;
-  background-size: 100% 760px, 100% 760px;
+  background-size: 100% 720px, 100% 720px;
   font-weight: 400;
 }
 
 .app-jasa-bg {
-  background-color: #f8fafc !important;
+  background-color: #f4f8fc !important;
   background-image:
-    radial-gradient(ellipse 80% 55% at 12% -6%, rgba(56, 189, 248, 0.14), transparent 60%),
-    radial-gradient(ellipse 65% 48% at 90% 2%, rgba(99, 102, 241, 0.08), transparent 56%),
-    linear-gradient(180deg, rgba(224, 242, 254, 0.45) 0%, rgba(248, 250, 252, 0) 360px) !important;
-  background-size: 100% 440px, 100% 380px, 100% 440px !important;
+    radial-gradient(ellipse 78% 55% at 12% -6%, rgba(56, 189, 248, 0.18), transparent 60%),
+    radial-gradient(ellipse 65% 48% at 90% 2%, rgba(99, 102, 241, 0.1), transparent 56%),
+    linear-gradient(180deg, rgba(224, 242, 254, 0.5) 0%, rgba(244, 248, 252, 0) 380px) !important;
+  background-size: 100% 460px, 100% 400px, 100% 460px !important;
   background-attachment: scroll !important;
 }
 
 .app-kerja-bg {
-  background-color: #f8fafc !important;
+  background-color: #f7f5fc !important;
   background-image:
-    radial-gradient(ellipse 80% 55% at 12% -6%, rgba(168, 85, 247, 0.13), transparent 60%),
-    radial-gradient(ellipse 65% 48% at 90% 2%, rgba(99, 102, 241, 0.08), transparent 56%),
-    linear-gradient(180deg, rgba(243, 232, 255, 0.45) 0%, rgba(248, 250, 252, 0) 360px) !important;
-  background-size: 100% 440px, 100% 380px, 100% 440px !important;
+    radial-gradient(ellipse 78% 55% at 12% -6%, rgba(168, 85, 247, 0.17), transparent 60%),
+    radial-gradient(ellipse 65% 48% at 90% 2%, rgba(99, 102, 241, 0.1), transparent 56%),
+    linear-gradient(180deg, rgba(243, 232, 255, 0.5) 0%, rgba(247, 245, 252, 0) 380px) !important;
+  background-size: 100% 460px, 100% 400px, 100% 460px !important;
   background-attachment: scroll !important;
 }
 
 .app-dash-bg {
-  background-color: #f8fafc !important;
+  background-color: #f5f7fb !important;
   background-image:
-    radial-gradient(ellipse 74% 50% at 10% -8%, rgba(56, 189, 248, 0.13), transparent 58%),
-    radial-gradient(ellipse 70% 50% at 90% -6%, rgba(167, 139, 250, 0.11), transparent 58%) !important;
-  background-size: 100% 520px, 100% 520px !important;
+    radial-gradient(ellipse 70% 52% at 10% -6%, rgba(56, 189, 248, 0.16), transparent 58%),
+    radial-gradient(ellipse 70% 52% at 90% -4%, rgba(167, 139, 250, 0.15), transparent 58%) !important;
+  background-size: 100% 540px, 100% 540px !important;
   background-attachment: scroll !important;
 }
 
-/* Remove expensive blur animations & multi-layer backdrop-filter repaints */
+/* Remove expensive blur animations & heavy multi-layer backdrop-filter repaints */
 @keyframes catalogWordIn {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Align floating navbar flush with main content (1120px) */
 .topbar {
-  background: rgba(255, 255, 255, 0.95) !important;
+  max-width: 1120px;
+  background: rgba(255, 255, 255, 0.94) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   border: none !important;
@@ -78,11 +78,16 @@ body {
   background: #ffffff !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  box-shadow: 0 10px 28px -12px rgba(2, 132, 199, 0.13), 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+  box-shadow: 0 10px 28px -12px rgba(2, 132, 199, 0.14), 0 2px 8px rgba(15, 23, 42, 0.04) !important;
 }
 
 .app-kerja-bg .mockup-floating-search-bar {
-  box-shadow: 0 10px 28px -12px rgba(124, 58, 237, 0.13), 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+  box-shadow: 0 10px 28px -12px rgba(124, 58, 237, 0.14), 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* Always ensure catalog grids span full container width (fixes flex-column collapse) */
+.catalog-grid {
+  width: 100%;
 }
 
 /* Targeted GPU transitions instead of transition: all */
@@ -90,19 +95,19 @@ body {
 .kerja-card-futuristic {
   border: none !important;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease !important;
-  box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03) !important;
+  box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.03) !important;
 }
 
 .jasa-card-futuristic:hover {
   transform: translateY(-3px);
   border: none !important;
-  box-shadow: 0 16px 32px -12px rgba(2, 132, 199, 0.2), 0 4px 10px rgba(56, 189, 248, 0.08) !important;
+  box-shadow: 0 16px 32px -12px rgba(2, 132, 199, 0.22), 0 4px 10px rgba(56, 189, 248, 0.1) !important;
 }
 
 .kerja-card-futuristic:hover {
   transform: translateY(-3px);
   border: none !important;
-  box-shadow: 0 16px 32px -12px rgba(124, 58, 237, 0.19), 0 4px 10px rgba(167, 139, 250, 0.08) !important;
+  box-shadow: 0 16px 32px -12px rgba(124, 58, 237, 0.21), 0 4px 10px rgba(167, 139, 250, 0.1) !important;
 }
 
 .jasa-card-thumb-wrap img {
@@ -113,12 +118,7 @@ body {
   transform: scale(1.04);
 }
 
-/* 2. Full-Size Standout Landing Page Typography (never shrunken by app zoom-out) */
-.lp {
-  font-size: 16px;
-}
-
-/* 3. Borderless White Glow Containers (no gray borders!) */
+/* 2. Borderless White Glow Containers (no gray borders!) */
 .jd-card,
 .dash-fin-card,
 .dash-act,
@@ -132,7 +132,7 @@ body {
 .inbox-shell,
 .auth-form-card {
   border-color: transparent !important;
-  box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03);
+  box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.03);
 }
 
 .dash-fin-card {
@@ -141,13 +141,13 @@ body {
 
 .dash-fin-card.is-main {
   background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
-  box-shadow: 0 12px 26px -12px rgba(2, 132, 199, 0.17), 0 2px 6px rgba(15, 23, 42, 0.03);
+  box-shadow: 0 12px 26px -12px rgba(2, 132, 199, 0.18), 0 2px 6px rgba(15, 23, 42, 0.03);
 }
 
 .dash-fin-card:hover,
 .dash-act:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 28px -12px rgba(2, 132, 199, 0.15), 0 4px 10px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 14px 28px -12px rgba(2, 132, 199, 0.16), 0 4px 10px rgba(15, 23, 42, 0.04);
 }
 
 .dash-act.active {
@@ -160,7 +160,7 @@ body {
   background: transparent;
 }
 
-/* 4. Minimalist Rounded Digital / Fisik Icon Marks (0ms GPU, no blur lag) */
+/* 3. Minimalist Rounded Digital / Fisik Icon Marks */
 .type-icon-mark {
   display: inline-flex;
   align-items: center;
@@ -202,7 +202,7 @@ body {
 .type-icon-mark.is-chip.is-digital { background: #e0f2fe; color: #0284c7; }
 .type-icon-mark.is-chip.is-physical { background: #fef3c7; color: #b45309; }
 
-/* 5. Less Unnecessary Bold Across App UI */
+/* 4. Calmer Typographic Weights Across App */
 .nav-pill-item,
 .btn-nav-login,
 .user-chip,
@@ -266,10 +266,12 @@ body {
 .dash-act strong,
 .pf-stat strong { font-weight: 700; }
 
-/* 6. Streamlined Catalog Cards & Readable Detail Pages */
+/* 5. Streamlined Catalog Cards & Readable Detail Pages */
 .jasa-card-thumb-wrap {
-  aspect-ratio: 16 / 10;
-  max-height: 164px;
+  width: 100%;
+  height: 152px;
+  aspect-ratio: auto;
+  max-height: none;
 }
 
 .jasa-card-thumb-wrap::after {
@@ -301,7 +303,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   color: #6d28d9;
 }
 
@@ -313,7 +315,7 @@ body {
 }
 
 .catalog-snippet.is-kerja {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   line-height: 1.5;
   color: #64748b;
   margin: 0;
@@ -330,26 +332,26 @@ body {
 }
 
 .catalog-card-footer.is-kerja { padding: 11px 17px; }
-.catalog-kerja-meta .is-subtle { font-size: 0.68rem; color: #94a3b8; font-weight: 400; }
+.catalog-kerja-meta .is-subtle { font-size: 0.7rem; color: #94a3b8; font-weight: 400; }
 
 .jd-tags-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .jd-grid { grid-template-columns: minmax(320px, 1.02fr) minmax(0, 1fr); gap: 16px; margin-top: 10px; }
 .jd-col { gap: 12px; }
 .jd-card { padding: 16px; border-radius: 18px; }
 .jd-info { padding: 20px 22px; }
-.jd-stage { aspect-ratio: 16 / 10; max-height: 320px; border-radius: 14px; }
+.jd-stage { width: 100%; height: 300px; aspect-ratio: auto; max-height: none; border-radius: 14px; }
 .jd-stage img { object-fit: cover; }
 .jd-lightbox-stage img { object-fit: contain; }
 .jd-thumb { width: 46px; height: 46px; border-radius: 10px; }
-.jd-desc, .ld-desc, .app-kerja-bg .jd-desc { max-height: none; overflow: visible; font-size: 0.88rem; line-height: 1.65; }
+.jd-desc, .ld-desc, .app-kerja-bg .jd-desc { max-height: none; overflow: visible; font-size: 0.9rem; line-height: 1.65; }
 .jd-reviews { max-height: none; overflow: visible; gap: 8px; }
 .ld-grid { grid-template-columns: minmax(0, 1.42fr) 300px; gap: 16px; margin-top: 10px; }
 .ld-main, .ld-side { padding: 20px 22px; }
 
 /* Auth Demo Box */
 .auth-demo-box { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(15, 23, 42, 0.06); }
-.auth-demo-title { margin: 0 0 10px; text-align: center; font-size: 0.78rem; font-weight: 400; color: #64748b; }
-.auth-demo-title code { background: #f0f9ff; color: #0369a1; padding: 2px 7px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+.auth-demo-title { margin: 0 0 10px; text-align: center; font-size: 0.8rem; font-weight: 400; color: #64748b; }
+.auth-demo-title code { background: #f0f9ff; color: #0369a1; padding: 2px 7px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
 .auth-demo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .auth-demo-btn {
   display: flex; flex-direction: column; align-items: center; gap: 2px;
@@ -359,32 +361,32 @@ body {
   transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
 }
 .auth-demo-btn:hover { background: #ffffff; transform: translateY(-1px); box-shadow: 0 8px 18px -8px rgba(2, 132, 199, 0.22); }
-.auth-demo-btn strong { font-size: 0.8rem; font-weight: 600; }
-.auth-demo-btn span { font-size: 0.72rem; color: #64748b; font-weight: 400; }
+.auth-demo-btn strong { font-size: 0.82rem; font-weight: 600; }
+.auth-demo-btn span { font-size: 0.74rem; color: #64748b; font-weight: 400; }
 
 /* =============================================================================
-   7. STANDOUT, FULL-READABILITY LANDING PAGE (.lp)
+   6. POLISHED, PROPORTIONAL & GLOWING LANDING PAGE (.lp)
    ============================================================================= */
 .app:has(.lp) .footer { display: none; }
-.app:has(.lp) .main-compact { padding-top: 22px; padding-bottom: 40px; }
+.app:has(.lp) .main-compact { padding-top: 18px; padding-bottom: 36px; }
 
 .lp {
   width: 100%;
-  max-width: 1160px;
+  max-width: 1120px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 64px;
+  gap: 50px;
   color: #0f172a;
 }
 
-/* Hero */
+/* Hero — balanced, sleek, fits comfortably in one laptop fold */
 .lp-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
-  gap: 44px;
+  grid-template-columns: minmax(0, 1.06fr) minmax(320px, 0.94fr);
+  gap: 40px;
   align-items: center;
-  padding: 18px 0 6px;
+  padding: 12px 0 4px;
 }
 
 .lp-hero-copy {
@@ -392,50 +394,53 @@ body {
 }
 
 .lp-h1 {
-  margin: 0 0 18px;
-  font-size: clamp(38px, 4.4vw, 56px);
+  margin: 0 0 14px;
+  font-size: clamp(32px, 3.3vw, 44px);
   font-weight: 700;
   letter-spacing: -0.04em;
-  line-height: 1.07;
+  line-height: 1.08;
   color: #0f172a;
 }
 
 .lp-h1 span {
-  color: #0284c7;
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .lp-lead {
-  margin: 0 0 26px;
-  font-size: 17px;
-  line-height: 1.65;
+  margin: 0 0 22px;
+  font-size: 15px;
+  line-height: 1.62;
   color: #475569;
   font-weight: 400;
   max-width: 46ch;
 }
 
-/* Integrated Luminous Search Bar */
+/* Sleek Glowing Capsule Search Bar */
 .lp-search {
   display: flex;
   align-items: center;
   gap: 8px;
   background: #ffffff;
   border-radius: 999px;
-  padding: 6px 6px 6px 8px;
-  box-shadow: 0 14px 36px -12px rgba(2, 132, 199, 0.18), 0 2px 8px rgba(15, 23, 42, 0.04);
-  margin-bottom: 14px;
+  padding: 5px 5px 5px 7px;
+  box-shadow: 0 14px 34px -12px rgba(2, 132, 199, 0.2), 0 2px 8px rgba(15, 23, 42, 0.04);
+  margin-bottom: 12px;
   transition: box-shadow 0.2s ease;
 }
 
 .lp-search.is-kerja {
-  box-shadow: 0 14px 36px -12px rgba(124, 58, 237, 0.18), 0 2px 8px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 14px 34px -12px rgba(124, 58, 237, 0.2), 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 
 .lp-search:focus-within {
-  box-shadow: 0 16px 40px -10px rgba(2, 132, 199, 0.26), 0 0 0 2px rgba(2, 132, 199, 0.18);
+  box-shadow: 0 16px 38px -10px rgba(2, 132, 199, 0.28), 0 0 0 2px rgba(2, 132, 199, 0.16);
 }
 
 .lp-search.is-kerja:focus-within {
-  box-shadow: 0 16px 40px -10px rgba(124, 58, 237, 0.26), 0 0 0 2px rgba(124, 58, 237, 0.18);
+  box-shadow: 0 16px 38px -10px rgba(124, 58, 237, 0.28), 0 0 0 2px rgba(124, 58, 237, 0.16);
 }
 
 .lp-search-mode {
@@ -449,10 +454,10 @@ body {
 .lp-search-mode button {
   border: none;
   background: transparent;
-  padding: 7px 14px;
+  padding: 6px 13px;
   border-radius: 999px;
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 13px;
   font-weight: 500;
   color: #64748b;
   cursor: pointer;
@@ -479,9 +484,9 @@ body {
   border: none;
   background: transparent;
   outline: none;
-  padding: 8px 6px;
+  padding: 6px 4px;
   font: inherit;
-  font-size: 0.96rem;
+  font-size: 14px;
   font-weight: 400;
   color: #0f172a;
 }
@@ -493,9 +498,9 @@ body {
 .lp-search-btn {
   border: none;
   border-radius: 999px;
-  padding: 11px 24px;
+  padding: 9px 20px;
   font: inherit;
-  font-size: 0.92rem;
+  font-size: 13.5px;
   font-weight: 600;
   color: #ffffff;
   background: linear-gradient(135deg, #0284c7, #2563eb);
@@ -519,50 +524,40 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 14px;
-  margin-bottom: 28px;
-  font-size: 0.85rem;
+  gap: 6px 12px;
+  margin-bottom: 22px;
+  font-size: 13px;
   color: #64748b;
 }
 
-.lp-popular span {
-  color: #94a3b8;
-}
+.lp-popular span { color: #94a3b8; }
+.lp-popular a { color: #334155; font-weight: 500; transition: color 0.15s ease; }
+.lp-popular a:hover { color: #0284c7; }
 
-.lp-popular a {
-  color: #334155;
-  font-weight: 500;
-  transition: color 0.15s ease;
-}
-
-.lp-popular a:hover {
-  color: #0284c7;
-}
-
-/* Clean Metrics Row */
+/* Metrics Row — compact, glowing white tiles */
 .lp-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 
 .lp-metric {
   background: #ffffff;
   border-radius: 16px;
-  padding: 14px 16px;
+  padding: 12px 14px;
   text-decoration: none;
   color: inherit;
-  box-shadow: 0 8px 22px -12px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03);
+  box-shadow: 0 8px 22px -12px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.03);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-.lp-metric:hover {
-  transform: translateY(-2px);
-}
+.lp-metric:hover { transform: translateY(-2px); }
+.lp-metric.is-jasa:hover { box-shadow: 0 12px 26px -10px rgba(2, 132, 199, 0.22); }
+.lp-metric.is-kerja:hover { box-shadow: 0 12px 26px -10px rgba(124, 58, 237, 0.22); }
 
 .lp-metric strong {
   display: block;
-  font-size: 1.4rem;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.15;
@@ -574,40 +569,41 @@ body {
 
 .lp-metric span {
   display: block;
-  margin-top: 3px;
-  font-size: 0.8rem;
+  margin-top: 2px;
+  font-size: 12px;
   color: #64748b;
   font-weight: 400;
 }
 
-/* Right Column: Live Visual Bento Showcase */
+/* Right Column: Live Visual Bento Showcase (Fixed 100% full-bleed cover!) */
 .lp-showcase {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .lp-spot-jasa {
   display: block;
+  width: 100%;
   background: #ffffff;
-  border-radius: 20px;
+  border-radius: 18px;
   overflow: hidden;
   text-decoration: none;
   color: inherit;
-  box-shadow: 0 18px 40px -14px rgba(2, 132, 199, 0.2), 0 4px 12px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 16px 36px -14px rgba(2, 132, 199, 0.22), 0 4px 12px rgba(15, 23, 42, 0.04);
   transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
 }
 
 .lp-spot-jasa:hover {
   transform: translateY(-3px);
-  box-shadow: 0 22px 44px -12px rgba(2, 132, 199, 0.26), 0 6px 14px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 22px 42px -12px rgba(2, 132, 199, 0.28), 0 6px 14px rgba(15, 23, 42, 0.05);
   color: inherit;
 }
 
 .lp-spot-media {
   position: relative;
-  aspect-ratio: 16 / 9;
-  max-height: 215px;
+  width: 100%;
+  height: 176px;
   overflow: hidden;
   background: #e2e8f0;
 }
@@ -628,29 +624,29 @@ body {
   position: absolute;
   top: 10px;
   right: 10px;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.95);
   color: #b45309;
-  font-size: 0.8rem;
+  font-size: 12.5px;
   font-weight: 600;
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: 999px;
   box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
 }
 
 .lp-spot-body {
-  padding: 16px 18px 16px;
+  padding: 14px 16px;
 }
 
 .lp-spot-cat {
-  font-size: 0.78rem;
+  font-size: 12px;
   font-weight: 500;
   color: #0284c7;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .lp-spot-body h3 {
-  margin: 0 0 12px;
-  font-size: 1.06rem;
+  margin: 0 0 10px;
+  font-size: 15.5px;
   font-weight: 650;
   line-height: 1.35;
   color: #0f172a;
@@ -661,7 +657,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-top: 11px;
+  padding-top: 10px;
   border-top: 1px solid rgba(15, 23, 42, 0.05);
 }
 
@@ -669,47 +665,47 @@ body {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.84rem;
+  font-size: 13px;
   color: #475569;
   font-weight: 500;
   min-width: 0;
 }
 
 .lp-spot-person img {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   object-fit: cover;
 }
 
 .lp-spot-foot strong {
-  font-size: 1.04rem;
+  font-size: 15.5px;
   font-weight: 700;
   color: #0284c7;
 }
 
 .lp-spot-row {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 14px;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 12px;
 }
 
 .lp-spot-job {
   background: #ffffff;
-  border-radius: 18px;
-  padding: 16px;
+  border-radius: 16px;
+  padding: 14px 15px;
   text-decoration: none;
   color: inherit;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  box-shadow: 0 14px 32px -12px rgba(124, 58, 237, 0.18), 0 2px 8px rgba(15, 23, 42, 0.03);
+  gap: 7px;
+  box-shadow: 0 14px 30px -12px rgba(124, 58, 237, 0.2), 0 2px 8px rgba(15, 23, 42, 0.03);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .lp-spot-job:hover {
   transform: translateY(-2px);
-  box-shadow: 0 18px 36px -12px rgba(124, 58, 237, 0.25);
+  box-shadow: 0 18px 34px -12px rgba(124, 58, 237, 0.28);
   color: inherit;
 }
 
@@ -717,14 +713,14 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.78rem;
+  font-size: 12px;
   font-weight: 500;
   color: #6d28d9;
 }
 
 .lp-spot-job h4 {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 14px;
   font-weight: 650;
   line-height: 1.35;
   color: #0f172a;
@@ -745,33 +741,33 @@ body {
 }
 
 .lp-spot-job-foot strong {
-  font-size: 0.92rem;
+  font-size: 14px;
   font-weight: 700;
   color: #7c3aed;
 }
 
 .lp-spot-job-foot span {
-  font-size: 0.76rem;
+  font-size: 12px;
   color: #64748b;
 }
 
 .lp-spot-escrow {
-  background: linear-gradient(155deg, #0f172a 0%, #1e3a5f 100%);
+  background: linear-gradient(150deg, #0f172a 0%, #1e3a5f 60%, #0369a1 100%);
   color: #ffffff;
-  border-radius: 18px;
-  padding: 16px;
+  border-radius: 16px;
+  padding: 14px 15px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
-  box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.28);
+  gap: 8px;
+  box-shadow: 0 14px 30px -12px rgba(2, 132, 199, 0.28);
 }
 
 .lp-spot-shield {
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  background: rgba(56, 189, 248, 0.18);
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.2);
   color: #7dd3fc;
   display: inline-flex;
   align-items: center;
@@ -780,23 +776,24 @@ body {
 
 .lp-spot-escrow strong {
   display: block;
-  font-size: 0.92rem;
+  font-size: 13.5px;
   font-weight: 650;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .lp-spot-escrow p {
   margin: 0;
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.82);
 }
 
 /* Landing Sections */
 .lp-section {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
+  width: 100%;
 }
 
 .lp-head {
@@ -809,21 +806,21 @@ body {
 
 .lp-head h2 {
   margin: 0;
-  font-size: 25px;
+  font-size: 21px;
   font-weight: 700;
   letter-spacing: -0.03em;
   color: #0f172a;
 }
 
 .lp-head p {
-  margin: 5px 0 0;
-  font-size: 15.5px;
+  margin: 4px 0 0;
+  font-size: 14px;
   color: #64748b;
   font-weight: 400;
 }
 
 .lp-more {
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -831,45 +828,48 @@ body {
 .lp-more.is-jasa { color: #0284c7; }
 .lp-more.is-kerja { color: #7c3aed; }
 
+/* Fixed Full-Width 4-Column Jasa & 3-Column Kerja Live Grids on Landing Page */
 .lp-grid {
-  margin-top: 0 !important;
+  width: 100% !important;
   max-width: none !important;
+  margin: 0 !important;
+  gap: 16px !important;
+}
+
+.lp-grid.is-jasa {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+.lp-grid.is-kerja {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
 }
 
 /* Categories */
 .lp-cats {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 14px;
+  gap: 12px;
+  width: 100%;
 }
 
 .lp-cat {
   background: #ffffff;
-  border-radius: 18px;
-  padding: 18px 16px;
+  border-radius: 16px;
+  padding: 15px 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
-  min-height: 112px;
+  gap: 14px;
+  min-height: 98px;
   text-decoration: none;
   color: inherit;
   box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.lp-cat:hover {
-  transform: translateY(-2px);
-  color: inherit;
-}
-
-.lp-cat.is-jasa:hover {
-  box-shadow: 0 14px 30px -10px rgba(2, 132, 199, 0.2);
-}
-
-.lp-cat.is-kerja:hover {
-  box-shadow: 0 14px 30px -10px rgba(124, 58, 237, 0.2);
-}
+.lp-cat:hover { transform: translateY(-2px); color: inherit; }
+.lp-cat.is-jasa:hover { box-shadow: 0 14px 28px -10px rgba(2, 132, 199, 0.22); }
+.lp-cat.is-kerja:hover { box-shadow: 0 14px 28px -10px rgba(124, 58, 237, 0.22); }
 
 .lp-cat-top {
   display: flex;
@@ -879,9 +879,9 @@ body {
 }
 
 .lp-cat-ico {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -891,82 +891,83 @@ body {
 .lp-cat.is-kerja .lp-cat-ico { background: #f3e8ff; color: #7c3aed; }
 
 .lp-cat strong {
-  font-size: 0.92rem;
+  font-size: 13.5px;
   font-weight: 600;
   color: #0f172a;
   line-height: 1.3;
 }
 
-/* Escrow & Dual-Role Editorial Band */
+/* Escrow & Dual-Role Band */
 .lp-band {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 18px;
+  gap: 16px;
   align-items: stretch;
+  width: 100%;
 }
 
 .lp-band-escrow {
-  background: linear-gradient(145deg, #0f172a 0%, #172554 55%, #0c4a6e 100%);
+  background: linear-gradient(145deg, #0f172a 0%, #172554 55%, #0369a1 100%);
   color: #ffffff;
-  border-radius: 22px;
-  padding: 32px;
+  border-radius: 20px;
+  padding: 26px 28px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
-  box-shadow: 0 20px 44px -18px rgba(15, 23, 42, 0.35);
+  gap: 14px;
+  box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.34);
 }
 
 .lp-band-tag {
   display: inline-flex;
   align-self: flex-start;
-  padding: 5px 12px;
+  padding: 4px 11px;
   border-radius: 999px;
-  background: rgba(56, 189, 248, 0.16);
+  background: rgba(56, 189, 248, 0.18);
   color: #7dd3fc;
-  font-size: 0.78rem;
+  font-size: 12px;
   font-weight: 500;
 }
 
 .lp-band-escrow h2 {
   margin: 0;
-  font-size: 1.65rem;
+  font-size: 22px;
   font-weight: 700;
-  line-height: 1.22;
-  letter-spacing: -0.03em;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
 }
 
 .lp-band-escrow p {
   margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .lp-flow {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .lp-flow > div {
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 10px 12px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 
 .lp-flow em {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 999px;
   background: #38bdf8;
   color: #0f172a;
   font-style: normal;
-  font-size: 0.78rem;
+  font-size: 12px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -975,7 +976,7 @@ body {
 }
 
 .lp-flow span {
-  font-size: 0.84rem;
+  font-size: 12.5px;
   font-weight: 500;
   color: #f8fafc;
 }
@@ -983,61 +984,49 @@ body {
 .lp-band-actions {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .lp-action-card {
   flex: 1;
   background: #ffffff;
-  border-radius: 20px;
-  padding: 24px 26px;
+  border-radius: 18px;
+  padding: 20px 22px;
   text-decoration: none;
   color: inherit;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.03);
+  gap: 5px;
+  box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.03);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.lp-action-card:hover {
-  transform: translateY(-2px);
-  color: inherit;
-}
+.lp-action-card:hover { transform: translateY(-2px); color: inherit; }
+.lp-action-card.is-jasa:hover { box-shadow: 0 16px 32px -12px rgba(2, 132, 199, 0.22); }
+.lp-action-card.is-kerja:hover { box-shadow: 0 16px 32px -12px rgba(124, 58, 237, 0.22); }
 
-.lp-action-card.is-jasa:hover {
-  box-shadow: 0 18px 34px -12px rgba(2, 132, 199, 0.22);
-}
-
-.lp-action-card.is-kerja:hover {
-  box-shadow: 0 18px 34px -12px rgba(124, 58, 237, 0.22);
-}
-
-.lp-action-card span {
-  font-size: 0.78rem;
-  font-weight: 600;
-}
+.lp-action-card span { font-size: 12px; font-weight: 600; }
 .lp-action-card.is-jasa span { color: #0284c7; }
 .lp-action-card.is-kerja span { color: #7c3aed; }
 
 .lp-action-card strong {
-  font-size: 1.2rem;
+  font-size: 17px;
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: #0f172a;
 }
 
 .lp-action-card p {
-  margin: 0 0 8px;
-  font-size: 0.9rem;
-  line-height: 1.55;
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  line-height: 1.52;
   color: #64748b;
 }
 
 .lp-action-card em {
   margin-top: auto;
   font-style: normal;
-  font-size: 0.88rem;
+  font-size: 13.5px;
   font-weight: 600;
 }
 .lp-action-card.is-jasa em { color: #0284c7; }
@@ -1046,18 +1035,25 @@ body {
 .lp-foot-note {
   margin: 0;
   text-align: center;
-  font-size: 0.84rem;
+  font-size: 13px;
   color: #94a3b8;
 }
 
+@media (max-width: 1024px) {
+  .lp-grid.is-jasa { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .lp-grid.is-kerja { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
 @media (max-width: 980px) {
-  .lp-hero { grid-template-columns: 1fr; gap: 32px; }
+  .lp-hero { grid-template-columns: 1fr; gap: 28px; }
   .lp-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lp-band { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
   .lp-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lp-grid.is-jasa,
+  .lp-grid.is-kerja { grid-template-columns: 1fr !important; }
   .lp-metrics,
   .lp-spot-row,
   .lp-flow { grid-template-columns: 1fr; }
