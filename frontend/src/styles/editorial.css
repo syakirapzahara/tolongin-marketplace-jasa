@@ -1,97 +1,166 @@
 /* =============================================================================
-   TOLONGIN EDITORIAL & ARCHITECTURAL VISUAL LAYER
-   Goals:
-   - Zoomed-out, crisp, high-resolution proportions
-   - Refined typographic weight hierarchy (less bold noise)
-   - Sharp architectural geometry (less bubbly/cartoonish)
-   - Minimalist Digital / Fisik icon marks
-   - Rich, vibrant Ocean Blue (Jasa) & Royal Violet (Kerja) theme identity
+   TOLONGIN SOFT FUTURISTIC GLOW & ZOOMED-OUT REFINEMENT LAYER
+   - Restores original rounded/capsule futuristic theme & top-to-bottom ratios
+   - Removes gray borders around white containers in favor of soft ambient glow
+   - Gentle zoomed-out desktop feel + calmer eye-friendly theme gradients
+   - Less unnecessary bold weights + minimalist rounded Digital/Fisik icon marks
    ============================================================================= */
 
-:root {
-  --max-width: 1240px;
-  --max-width-wide: 1240px;
-  --page-gutter: 28px;
-  --surface-line: rgba(15, 23, 42, 0.08);
-  --surface-line-hover: rgba(15, 23, 42, 0.16);
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -6px rgba(15, 23, 42, 0.06);
-  --shadow-hover: 0 8px 20px -10px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
-  --r-xs: 5px;
-  --r-sm: 8px;
-  --r-md: 10px;
-  --r-lg: 12px;
-  --r-xl: 14px;
-}
-
-/* Zoomed-out, crisp desktop density */
+/* 1. Gentle Zoomed-Out Desktop Scale (preserves exact layout & card ratios) */
 @media (min-width: 1024px) {
   html {
-    font-size: 14px;
+    font-size: 14.25px;
   }
 }
 
-/* 1. Clean Themed Canvas (rich color atmosphere without muddy multi-blobs) */
+/* 2. Soft, Eye-Friendly Futuristic Theme Atmosphere (colorful, not eye-straining) */
 body {
-  background: #f8fafc;
-  background-image: none;
-  color: #0f172a;
+  background:
+    radial-gradient(at 0% 0%, rgba(224, 231, 255, 0.62) 0px, transparent 48%),
+    radial-gradient(at 100% 0%, rgba(250, 232, 255, 0.52) 0px, transparent 48%),
+    radial-gradient(at 100% 100%, rgba(224, 242, 254, 0.58) 0px, transparent 50%),
+    #f8fafc;
+  background-attachment: fixed;
   font-weight: 400;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 .app-jasa-bg {
-  background-color: #f8fafc !important;
   background-image:
-    radial-gradient(ellipse 68% 44% at 50% -14%, rgba(2, 132, 199, 0.12), transparent 70%),
-    linear-gradient(180deg, rgba(224, 242, 254, 0.55) 0%, rgba(248, 250, 252, 0) 320px) !important;
-  background-size: 100% 360px, 100% 360px !important;
+    radial-gradient(ellipse 84% 66% at 10% -8%, rgba(56, 189, 248, 0.14), transparent 58%),
+    radial-gradient(ellipse 68% 54% at 92% 2%, rgba(99, 102, 241, 0.08), transparent 54%),
+    radial-gradient(ellipse 48% 36% at 50% 10%, rgba(186, 230, 253, 0.14), transparent 62%),
+    linear-gradient(180deg, rgba(14, 165, 233, 0.08) 0%, rgba(224, 242, 254, 0.04) 40%, rgba(248, 250, 252, 0) 64%) !important;
+  background-size: 100% 460px, 100% 400px, 100% 280px, 100% 540px !important;
 }
 
 .app-kerja-bg {
-  background-color: #f8fafc !important;
   background-image:
-    radial-gradient(ellipse 68% 44% at 50% -14%, rgba(124, 58, 237, 0.115), transparent 70%),
-    linear-gradient(180deg, rgba(237, 233, 254, 0.55) 0%, rgba(248, 250, 252, 0) 320px) !important;
-  background-size: 100% 360px, 100% 360px !important;
+    radial-gradient(ellipse 84% 66% at 10% -8%, rgba(168, 85, 247, 0.13), transparent 58%),
+    radial-gradient(ellipse 68% 54% at 92% 4%, rgba(99, 102, 241, 0.08), transparent 54%),
+    radial-gradient(ellipse 46% 34% at 50% 12%, rgba(221, 214, 254, 0.16), transparent 62%),
+    linear-gradient(180deg, rgba(139, 92, 246, 0.08) 0%, rgba(245, 243, 255, 0.04) 40%, rgba(248, 250, 252, 0) 64%) !important;
+  background-size: 100% 460px, 100% 400px, 100% 280px, 100% 540px !important;
 }
 
 .app-dash-bg {
-  background-color: #f8fafc !important;
   background-image:
-    radial-gradient(ellipse 56% 42% at 14% -12%, rgba(2, 132, 199, 0.095), transparent 66%),
-    radial-gradient(ellipse 56% 42% at 86% -12%, rgba(124, 58, 237, 0.09), transparent 66%) !important;
-  background-size: 100% 420px, 100% 420px !important;
+    radial-gradient(ellipse 78% 60% at 8% -10%, rgba(56, 189, 248, 0.12), transparent 56%),
+    radial-gradient(ellipse 68% 54% at 92% 0%, rgba(167, 139, 250, 0.1), transparent 54%),
+    linear-gradient(180deg, rgba(14, 165, 233, 0.05) 0%, rgba(196, 181, 253, 0.035) 28%, rgba(248, 250, 252, 0) 60%) !important;
+  background-size: 100% 420px, 100% 380px, 100% 500px !important;
 }
 
-.main-compact,
-.app-jasa-bg .main-compact,
-.app-kerja-bg .main-compact,
-.app-dash-bg .main-compact {
-  padding-top: 22px;
-  padding-bottom: 56px;
+/* 3. Borderless White Surfaces with Soft Diffused Glow (no gray outlines!) */
+.topbar {
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.7) inset;
 }
 
-/* Global button refinement (architectural radii, calmer font weight) */
-.btn {
-  border-radius: var(--r-sm);
-  font-weight: 500;
-  letter-spacing: -0.005em;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+.mockup-floating-search-bar {
+  border: none !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  box-shadow: 0 12px 32px -12px rgba(2, 132, 199, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.04) !important;
 }
 
-.btn-primary {
-  font-weight: 600;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+.app-kerja-bg .mockup-floating-search-bar {
+  box-shadow: 0 12px 32px -12px rgba(124, 58, 237, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.04) !important;
 }
 
-.btn-primary:hover {
-  transform: translateY(-1px);
+.jasa-card-futuristic,
+.kerja-card-futuristic {
+  border: none !important;
+  box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.08), 0 2px 8px -2px rgba(15, 23, 42, 0.03) !important;
 }
 
-/* 2. Minimalist Digital / Fisik Icon Marks */
+.jasa-card-futuristic:hover {
+  border: none !important;
+  box-shadow: 0 16px 34px -12px rgba(2, 132, 199, 0.22), 0 4px 12px rgba(56, 189, 248, 0.1) !important;
+}
+
+.kerja-card-futuristic:hover {
+  border: none !important;
+  box-shadow: 0 16px 34px -12px rgba(124, 58, 237, 0.2), 0 4px 12px rgba(167, 139, 250, 0.1) !important;
+}
+
+.home-search-row,
+.home-shortcut,
+.home-preview,
+.home-cat,
+.home-feat,
+.home-steps li,
+.home-split-card,
+.jd-card,
+.dash-fin-card,
+.dash-act,
+.dash-workspace,
+.dash-listing,
+.dash-wallet-box,
+.pf-card,
+.pf-tabs,
+.pf-body,
+.pf-edit,
+.inbox-shell,
+.auth-form-card {
+  border-color: transparent !important;
+  box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.08), 0 2px 8px -2px rgba(15, 23, 42, 0.03);
+}
+
+.home-preview,
+.home-split-card,
+.dash-fin-card {
+  border-left-width: 0 !important;
+}
+
+.home-preview.is-jasa {
+  box-shadow: 0 14px 32px -12px rgba(2, 132, 199, 0.16), 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+.home-preview.is-kerja {
+  box-shadow: 0 14px 32px -12px rgba(124, 58, 237, 0.16), 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+.home-preview.is-jasa:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -12px rgba(2, 132, 199, 0.24), 0 4px 12px rgba(56, 189, 248, 0.1);
+}
+.home-preview.is-kerja:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -12px rgba(124, 58, 237, 0.22), 0 4px 12px rgba(167, 139, 250, 0.1);
+}
+
+.home-cat:hover,
+.home-split-card:hover,
+.dash-fin-card:hover,
+.dash-act:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -12px rgba(2, 132, 199, 0.16), 0 4px 10px rgba(15, 23, 42, 0.04);
+}
+
+.home-cat.is-kerja:hover,
+.home-split-card.is-kerja:hover {
+  box-shadow: 0 14px 30px -12px rgba(124, 58, 237, 0.16), 0 4px 10px rgba(15, 23, 42, 0.04);
+}
+
+.dash-fin-card.is-main {
+  background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+  box-shadow: 0 12px 28px -12px rgba(2, 132, 199, 0.18), 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.dash-act.active {
+  background: #f0f9ff;
+  box-shadow: 0 10px 24px -12px rgba(2, 132, 199, 0.22);
+}
+
+.table-responsive-wrap {
+  border-color: rgba(15, 23, 42, 0.04);
+}
+
+.home-rest {
+  border-top-color: rgba(15, 23, 42, 0.05);
+}
+
+/* 4. Minimalist Rounded Digital / Fisik Icon Marks (matching futuristic rounded vibe) */
 .type-icon-mark {
   display: inline-flex;
   align-items: center;
@@ -102,26 +171,25 @@ body {
 
 .type-icon-mark.is-overlay {
   position: absolute;
-  top: 9px;
-  left: 9px;
+  top: 10px;
+  left: 10px;
   z-index: 2;
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  background: rgba(15, 23, 42, 0.64);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
 }
 
 .type-icon-mark.is-overlay.is-digital { color: #7dd3fc; }
 .type-icon-mark.is-overlay.is-physical { color: #fcd34d; }
 
 .type-icon-mark.is-subtle {
-  width: 20px;
-  height: 20px;
-  border-radius: 5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
 }
 
 .type-icon-mark.is-subtle.is-digital {
@@ -135,290 +203,150 @@ body {
 }
 
 .type-icon-mark.is-chip {
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  border: 1px solid transparent;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
 }
 
 .type-icon-mark.is-chip.is-digital {
-  background: #f0f9ff;
+  background: #e0f2fe;
   color: #0284c7;
-  border-color: #bae6fd;
 }
 
 .type-icon-mark.is-chip.is-physical {
-  background: #fffbeb;
+  background: #fef3c7;
   color: #b45309;
-  border-color: #fde68a;
 }
 
-/* 3. Sleek Architectural Topbar (non-pill, compact, crisp) */
-.topbar {
-  top: 10px;
-  margin: 10px auto 0;
-  max-width: 1200px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--surface-line);
-  border-radius: var(--r-lg);
-  box-shadow: 0 2px 12px -4px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.03);
+/* 5. Less Unnecessary Bold (calm, clean typographic hierarchy) */
+.nav-pill-item,
+.btn-nav-login,
+.user-chip,
+.btn-nav-logout {
+  font-weight: 500;
 }
 
-.topbar-inner {
-  min-height: 50px;
-  padding: 5px 10px 5px 12px;
-  gap: 12px;
-}
-
-.brand {
-  gap: 8px;
-}
-
-.brand-logo-icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: linear-gradient(145deg, #0284c7, #0369a1);
-  box-shadow: 0 1px 4px rgba(2, 132, 199, 0.25);
-}
-
-.brand-logo-icon svg {
-  width: 17px;
-  height: 17px;
+.nav-pill-item.active,
+.btn-nav-register {
+  font-weight: 600;
 }
 
 .brand-text {
-  font-size: 1.08rem;
   font-weight: 700;
-  letter-spacing: -0.03em;
 }
 
-.brand-highlight {
-  color: #0284c7;
+.home-kicker,
+.home-lead,
+.home-trust,
+.home-cities,
+.home-block-head p,
+.home-feat p,
+.home-steps p,
+.home-split-card p,
+.home-end,
+.mockup-hero-sub,
+.dash-lead,
+.dash-fin-card small,
+.pf-meta,
+.pf-bio,
+.jd-meta,
+.jd-desc,
+.ld-desc,
+.jd-review p,
+.auth-form-header p,
+.auth-brand-hero p,
+.auth-feature-item p {
+  font-weight: 400;
 }
 
-.nav-pill-group {
-  background: rgba(15, 23, 42, 0.035);
-  padding: 3px;
-  gap: 2px;
-  border-radius: var(--r-sm);
-}
-
-.nav-pill-item {
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: #475569;
-}
-
-.nav-pill-item:hover {
-  color: #0f172a;
-  background: rgba(255, 255, 255, 0.7);
-}
-
-.nav-pill-item.active {
-  background: #ffffff;
-  color: #0284c7;
-  font-weight: 600;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.07), inset 0 0 0 1px rgba(15, 23, 42, 0.04);
-}
-
-.app-kerja-bg .nav-pill-item.active {
-  color: #6d28d9;
-}
-
-.nav-icon-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 7px;
-}
-
-.nav-icon-badge {
-  font-weight: 600;
-}
-
-.btn-nav-login {
-  padding: 6px 13px;
-  border-radius: var(--r-sm);
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: #334155;
-}
-
-.btn-nav-register {
-  padding: 6px 15px;
-  border-radius: var(--r-sm);
-  font-size: 0.85rem;
-  font-weight: 600;
-  background: #0284c7;
-  box-shadow: 0 1px 2px rgba(2, 132, 199, 0.22);
-}
-
-.btn-nav-register:hover {
-  background: #0369a1;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px -4px rgba(2, 132, 199, 0.4);
-}
-
-.app-kerja-bg .btn-nav-register {
-  background: #6d28d9;
-}
-.app-kerja-bg .btn-nav-register:hover {
-  background: #5b21b6;
-}
-
-.nav-avatar,
-.nav-avatar-placeholder {
-  width: 30px;
-  height: 30px;
-  border-width: 1px;
-}
-
-.user-chip {
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-
-.btn-nav-logout {
-  padding: 6px 11px;
-  border-radius: var(--r-sm);
-  font-size: 0.78rem;
-  font-weight: 500;
-}
-
-/* 4. HomePage: Zoomed-out Editorial & Calm Hierarchy */
-.home-page {
-  max-width: 1180px;
-}
-
-.home-stage {
-  min-height: calc(100svh - 6.5rem);
-  padding: 12px 0 28px;
-}
-
-.home-page .home-hero {
-  grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.78fr);
-  gap: 56px;
-}
-
-.home-kicker {
-  display: inline-flex;
-  align-items: center;
-  margin-bottom: 12px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: rgba(2, 132, 199, 0.08);
-  color: #0369a1;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  text-transform: none;
-}
-
-.home-hero-copy h1 {
-  font-size: clamp(2rem, 3.6vw, 2.75rem);
+.home-hero-copy h1,
+.catalog-display {
   font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
-  margin-bottom: 14px;
-  color: #0f172a;
 }
 
-.home-lead {
-  font-size: 0.96rem;
-  line-height: 1.62;
-  color: #475569;
-  font-weight: 400;
-  max-width: 46ch;
-  margin-bottom: 22px;
+.home-block-head h2,
+.home-cat strong,
+.home-feat h3,
+.home-steps strong,
+.home-split-card strong,
+.home-preview strong,
+.catalog-card-title,
+.kerja-card-futuristic .catalog-card-title,
+.jd-title,
+.app-kerja-bg .jd-title,
+.dash-panel-head h2,
+.dash-title-link,
+.pf-name,
+.pf-body h2,
+.auth-form-header h1,
+.auth-brand-hero h2 {
+  font-weight: 650;
 }
 
-.home-search {
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.home-mode {
-  background: rgba(15, 23, 42, 0.045);
-  border-radius: var(--r-sm);
-  padding: 3px;
-}
-
-.home-mode button {
-  padding: 5px 13px;
-  border-radius: 6px;
-  font-size: 0.8rem;
+.home-mode button,
+.home-shortcut,
+.home-more,
+.home-split-card small,
+.home-split-card em,
+.mockup-search-input-wrap input,
+.mockup-type-pill,
+.catalog-results-count,
+.catalog-filter-select,
+.catalog-card-topline,
+.catalog-seller-name,
+.catalog-meta-row,
+.catalog-kerja-kicker,
+.catalog-kerja-meta,
+.catalog-rating,
+.dash-fin-card span,
+.dash-act span,
+.dash-tab,
+.dash-pill,
+.pf-tab,
+.pf-stat span,
+.jd-card-h,
+.jd-block h4,
+.jd-seller strong,
+.jd-review-top strong,
+.ld-facts dt,
+.ld-facts dd {
   font-weight: 500;
-  transition: all 0.16s ease;
 }
 
-.home-search.is-jasa .home-mode button.is-on {
-  color: #0369a1;
-  font-weight: 600;
+.catalog-price,
+.jd-price,
+.ld-budget strong,
+.home-preview em,
+.dash-fin-card strong,
+.dash-act strong,
+.pf-stat strong {
+  font-weight: 700;
 }
 
-.home-search.is-kerja .home-mode button.is-on {
-  color: #6d28d9;
-  font-weight: 600;
-}
-
-.home-search-row {
-  border-radius: var(--r-md);
-  border: 1px solid rgba(15, 23, 42, 0.11);
-  padding: 5px 5px 5px 14px;
-  box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.14), 0 1px 2px rgba(15, 23, 42, 0.03);
-}
-
-.home-search input {
-  font-size: 0.9rem;
-  font-weight: 400;
-  padding: 5px 0;
-}
-
-.home-search-go {
-  border-radius: 7px;
-  padding: 8px 18px;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.home-search-go:hover {
-  filter: none;
-  background: #0369a1;
-}
-
-.home-search.is-kerja .home-search-go:hover {
-  background: #5b21b6;
-}
-
+/* 6. HomePage Layout Helpers (shortcuts, interactive previews, category top) */
 .home-shortcuts {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
+  gap: 10px;
+  margin-bottom: 18px;
 }
 
 .home-shortcut {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 12px;
-  border-radius: var(--r-sm);
-  background: #ffffff;
-  border: 1px solid var(--surface-line);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
   color: #334155;
-  font-size: 0.82rem;
-  font-weight: 500;
-  box-shadow: var(--shadow-xs);
-  transition: border-color 0.16s ease, transform 0.16s ease, color 0.16s ease;
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
 }
 
 .home-shortcut-dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -428,7 +356,7 @@ body {
 
 .home-shortcut-arrow {
   color: #94a3b8;
-  transition: transform 0.16s ease, color 0.16s ease;
+  transition: transform 0.18s ease;
 }
 
 .home-shortcut:hover {
@@ -436,54 +364,21 @@ body {
   color: #0f172a;
 }
 
-.home-shortcut.is-jasa:hover { border-color: rgba(2, 132, 199, 0.35); }
-.home-shortcut.is-kerja:hover { border-color: rgba(124, 58, 237, 0.35); }
-.home-shortcut:hover .home-shortcut-arrow { transform: translateX(2px); color: #0f172a; }
-
-.home-trust {
-  gap: 10px 18px;
-  font-size: 0.8rem;
-  font-weight: 400;
-  color: #64748b;
+.home-shortcut.is-jasa:hover {
+  box-shadow: 0 10px 24px -10px rgba(2, 132, 199, 0.24);
 }
-
-.home-hero-side {
-  padding: 0;
-  gap: 12px;
+.home-shortcut.is-kerja:hover {
+  box-shadow: 0 10px 24px -10px rgba(124, 58, 237, 0.24);
+}
+.home-shortcut:hover .home-shortcut-arrow {
+  transform: translateX(2px);
 }
 
 .home-preview {
-  border: 1px solid var(--surface-line);
-  border-left-width: 1px;
-  border-radius: var(--r-lg);
-  padding: 16px 18px;
-  gap: 9px;
-  box-shadow: var(--shadow-card);
   text-decoration: none;
   color: inherit;
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease;
 }
-
-.home-preview.is-jasa,
-.home-preview.is-kerja {
-  border-left-color: var(--surface-line);
-  max-width: 100%;
-  margin-top: 0;
-  margin-left: 0;
-}
-
-.home-preview.is-kerja {
-  margin-left: 18px;
-}
-
-.home-preview:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-hover);
-  color: inherit;
-}
-
-.home-preview.is-jasa:hover { border-color: rgba(2, 132, 199, 0.32); }
-.home-preview.is-kerja:hover { border-color: rgba(124, 58, 237, 0.32); }
 
 .home-preview-top {
   display: flex;
@@ -496,7 +391,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.76rem !important;
+  font-size: 0.72rem !important;
   font-weight: 500 !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
@@ -504,7 +399,7 @@ body {
 }
 
 .home-preview-rating {
-  font-size: 0.76rem !important;
+  font-size: 0.74rem !important;
   font-weight: 600 !important;
   color: #b45309 !important;
   letter-spacing: 0 !important;
@@ -512,18 +407,11 @@ body {
 }
 
 .home-preview-meta {
-  font-size: 0.75rem !important;
+  font-size: 0.72rem !important;
   font-weight: 500 !important;
   color: #64748b !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
-}
-
-.home-preview strong {
-  font-size: 0.96rem;
-  font-weight: 600;
-  line-height: 1.38;
-  color: #0f172a;
 }
 
 .home-preview-foot {
@@ -532,60 +420,8 @@ body {
   justify-content: space-between;
   gap: 10px;
   padding-top: 8px;
-  border-top: 1px solid #f1f5f9;
-}
-
-.home-preview em {
-  font-size: 0.92rem;
-  font-weight: 700;
-}
-
-.home-preview small {
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: #64748b;
-}
-
-.home-cities {
-  margin: 2px 0 0 18px;
-  font-size: 0.76rem;
-  font-weight: 400;
-  color: #94a3b8;
-}
-
-.home-rest {
-  gap: 56px;
-  padding: 48px 0 60px;
-  border-top: 1px solid rgba(15, 23, 42, 0.06);
-}
-
-.home-block-head h2 {
-  font-size: 1.32rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-
-.home-block-head p {
-  font-size: 0.88rem;
-  font-weight: 400;
-  color: #64748b;
-}
-
-.home-more {
-  font-size: 0.84rem;
-  font-weight: 500;
-}
-
-.home-cats { gap: 12px; }
-
-.home-cat {
-  border: 1px solid var(--surface-line);
-  border-radius: var(--r-lg);
-  padding: 15px;
-  min-height: 98px;
-  justify-content: space-between;
-  box-shadow: var(--shadow-xs);
-  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  margin-top: 2px;
+  border-top: 1px solid rgba(15, 23, 42, 0.05);
 }
 
 .home-cat-top {
@@ -595,303 +431,24 @@ body {
   gap: 8px;
 }
 
-.home-cat:hover {
-  transform: translateY(-1px);
-  border-color: var(--surface-line-hover);
-  box-shadow: var(--shadow-card);
+.home-cat {
+  min-height: 104px;
+  justify-content: space-between;
 }
 
-.home-cat-ico {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-}
-
-.home-cat strong {
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: #0f172a;
-}
-
-.home-feats { gap: 14px; }
-
-.home-feat {
-  border: 1px solid var(--surface-line);
-  border-radius: var(--r-lg);
-  padding: 18px;
-  box-shadow: var(--shadow-xs);
-}
-
-.home-feat-ico {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background: #f0f9ff;
-  margin-bottom: 12px;
-}
-
-.home-feat h3 { font-size: 0.92rem; font-weight: 600; margin-bottom: 5px; }
-.home-feat p { font-size: 0.84rem; font-weight: 400; line-height: 1.55; }
-
-.home-steps { gap: 14px; }
-
-.home-steps li {
-  border: 1px solid var(--surface-line);
-  border-radius: var(--r-lg);
-  padding: 18px;
-}
-
-.home-steps span {
-  width: auto;
-  height: auto;
-  padding: 2px 8px;
-  border-radius: 5px;
-  background: #f1f5f9;
-  color: #475569;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  margin-bottom: 10px;
-}
-
-.home-steps strong { font-size: 0.94rem; font-weight: 600; margin-bottom: 5px; }
-.home-steps p { font-size: 0.84rem; font-weight: 400; line-height: 1.55; }
-
-.home-split { gap: 14px; }
-
-.home-split-card {
-  border: 1px solid var(--surface-line);
-  border-left-width: 1px;
-  border-radius: var(--r-xl);
-  padding: 24px;
-  gap: 6px;
-  box-shadow: var(--shadow-xs);
-  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-}
-
-.home-split-card.is-jasa,
-.home-split-card.is-kerja {
-  border-left-color: var(--surface-line);
-}
-
-.home-split-card:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-hover);
-}
-
-.home-split-card.is-jasa:hover { border-color: rgba(2, 132, 199, 0.35); }
-.home-split-card.is-kerja:hover { border-color: rgba(124, 58, 237, 0.35); }
-.home-split-card small { font-weight: 600; font-size: 0.7rem; }
-.home-split-card strong { font-size: 1.15rem; font-weight: 600; }
-.home-split-card p { font-size: 0.86rem; font-weight: 400; line-height: 1.55; }
-.home-split-card em { font-size: 0.84rem; font-weight: 600; }
-
-/* 5. Catalog Hero, Toolbar & Zoomed-Out Clean Cards */
-.catalog-hero,
-.mockup-hero-jasa,
-.mockup-hero-kerja,
-.catalog-grid {
-  max-width: 1200px;
-}
-
-.catalog-hero-row {
-  margin-bottom: 14px;
-  align-items: center;
-}
-
-.catalog-display {
-  font-size: clamp(1.55rem, 2.5vw, 1.95rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-}
-
-.catalog-display-kicker,
-.catalog-display-word,
-.mockup-hero-sub {
-  animation: catalogRise 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.catalog-display-word::after {
-  display: none;
-}
-
-.mockup-hero-sub {
-  font-size: 0.88rem;
-  font-weight: 400;
-  color: #64748b !important;
-  margin-top: 4px;
-  max-width: 560px;
-}
-
-.catalog-hero-cta {
-  padding: 8px 15px;
-  border-radius: var(--r-sm);
-  font-size: 0.84rem;
-  font-weight: 600;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
-}
-
-.mockup-floating-search-bar {
-  background: #ffffff !important;
-  border: 1px solid var(--surface-line) !important;
-  border-radius: var(--r-lg) !important;
-  padding: 8px 10px !important;
-  box-shadow: var(--shadow-xs) !important;
-}
-
-.catalog-toolbar-row + .catalog-toolbar-row {
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px solid #f1f5f9;
-}
-
-.mockup-search-input-wrap {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  height: 36px;
-  border-radius: var(--r-sm);
-  padding: 0 11px;
-}
-
-.mockup-search-input-wrap input {
-  font-size: 0.85rem;
-  font-weight: 400;
-}
-
-.mockup-search-input-wrap input::placeholder {
-  color: #94a3b8;
-  font-weight: 400;
-}
-
-.mockup-search-input-wrap:focus-within {
-  background: #ffffff;
-  border-color: var(--flow-accent, #0284c7);
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.09);
-}
-
-.app-kerja-bg .mockup-search-input-wrap:focus-within {
-  border-color: #6d28d9;
-  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.09);
-}
-
-.mockup-type-pills-group {
-  background: #f1f5f9;
-  border-radius: var(--r-sm);
-  height: 36px;
-  padding: 3px;
-}
-
-.mockup-type-pill {
-  border-radius: 6px;
-  height: 30px;
-  padding: 0 11px;
-  font-size: 0.8rem;
-  font-weight: 500;
-}
-
-.mockup-type-pill.active {
-  font-weight: 600;
-}
-
-.catalog-results-count,
-.catalog-results-count.is-jasa,
-.catalog-results-count.is-kerja {
-  background: transparent;
-  color: #64748b;
-  font-size: 0.8rem;
-  font-weight: 500;
-  height: 36px;
-  padding: 0 6px;
-}
-
-.catalog-filter-group {
-  gap: 6px;
-}
-
-.catalog-select-chip {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 7px;
-  height: 32px;
-  padding: 0 10px;
-}
-
-.catalog-select-chip:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
-}
-
-.catalog-select-chip:focus-within {
-  border-color: var(--flow-accent, #0284c7);
-  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.09);
-}
-
-.catalog-filter-select {
-  font-size: 0.8rem;
-  font-weight: 500;
-  max-width: 145px;
-  height: 30px;
-  color: #334155;
-}
-
-/* Zoomed-out, crisp 4-col Jasa & 3-col Kerja Grid */
-.catalog-grid {
-  gap: 16px;
-  margin-top: 20px;
-}
-
-.catalog-grid.is-jasa {
-  grid-template-columns: repeat(auto-fill, minmax(256px, 1fr));
-  margin-top: 20px;
-}
-
-.catalog-grid.is-kerja {
-  grid-template-columns: repeat(auto-fill, minmax(336px, 1fr));
-  margin-top: 20px;
-}
-
-.jasa-card-futuristic,
-.kerja-card-futuristic {
-  border: 1px solid var(--surface-line) !important;
-  border-radius: var(--r-lg) !important;
-  box-shadow: var(--shadow-xs) !important;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-}
-
-.jasa-card-futuristic:hover {
-  transform: translateY(-1px);
-  border-color: rgba(2, 132, 199, 0.32) !important;
-  box-shadow: 0 10px 24px -14px rgba(2, 132, 199, 0.22), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
-}
-
-.kerja-card-futuristic:hover {
-  transform: translateY(-1px);
-  border-color: rgba(124, 58, 237, 0.32) !important;
-  box-shadow: 0 10px 24px -14px rgba(124, 58, 237, 0.2), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
-}
-
+/* 7. Streamlined Catalog Cards & Detail Readability (keep rounded glow feel!) */
 .jasa-card-thumb-wrap {
   aspect-ratio: 16 / 10;
   max-height: 164px;
-  background: #f1f5f9;
 }
 
 .jasa-card-thumb-wrap::after {
-  height: 28%;
-  background: linear-gradient(180deg, transparent, rgba(15, 23, 42, 0.12));
-}
-
-.jasa-card-futuristic:hover .jasa-card-thumb-wrap img {
-  transform: scale(1.025);
-}
-
-.catalog-inactive-overlay {
-  border-radius: 5px;
-  font-weight: 500;
+  height: 32%;
+  background: linear-gradient(180deg, transparent, rgba(15, 23, 42, 0.16));
 }
 
 .catalog-card-body {
-  padding: 13px 14px 12px;
+  padding: 13px 14px 11px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -899,36 +456,8 @@ body {
 }
 
 .kerja-card-futuristic .catalog-card-body {
-  padding: 16px 17px 13px;
+  padding: 15px 17px 12px;
   gap: 7px;
-}
-
-.catalog-card-topline {
-  margin-bottom: 0;
-  font-size: 0.74rem;
-  font-weight: 500;
-  color: #94a3b8;
-}
-
-.catalog-card-topline span:first-child {
-  color: #0369a1;
-  font-weight: 500;
-}
-
-.catalog-card-title {
-  font-size: 0.92rem;
-  font-weight: 600;
-  line-height: 1.38;
-  margin: 0;
-  color: #0f172a;
-  letter-spacing: -0.015em;
-}
-
-.kerja-card-futuristic .catalog-card-title {
-  font-size: 0.96rem;
-  font-weight: 600;
-  line-height: 1.36;
-  margin: 0;
 }
 
 .catalog-kerja-top {
@@ -942,8 +471,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.75rem;
-  font-weight: 500;
+  font-size: 0.74rem;
   color: #6d28d9;
 }
 
@@ -954,61 +482,12 @@ body {
   flex-shrink: 0;
 }
 
-.catalog-kerja-badges .tag-pill-urgent,
-.ld-tags .tag-pill-urgent {
-  padding: 2px 8px !important;
-  border-radius: 5px !important;
-  font-size: 0.7rem !important;
-  font-weight: 500 !important;
-  background: #fff7ed !important;
-  color: #c2410c !important;
-  border: 1px solid #fed7aa !important;
-}
-
 .catalog-snippet.is-kerja {
-  font-size: 0.82rem;
-  font-weight: 400;
+  font-size: 0.78rem;
   line-height: 1.5;
   color: #64748b;
   margin: 0;
   -webkit-line-clamp: 2;
-}
-
-.catalog-seller-row,
-.catalog-seller-link {
-  margin: 2px 0 0;
-  padding: 0;
-  gap: 6px;
-}
-
-.catalog-avatar,
-.catalog-avatar-fallback {
-  width: 21px;
-  height: 21px;
-  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08);
-  font-weight: 600;
-}
-
-.catalog-seller-name {
-  font-size: 0.79rem;
-  font-weight: 500;
-  color: #334155;
-}
-
-.catalog-mine-pill {
-  border-radius: 5px;
-  font-weight: 500;
-  text-transform: none;
-  font-size: 0.68rem;
-}
-
-.catalog-meta-row {
-  gap: 5px;
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: #94a3b8;
-  margin-top: auto;
-  padding-top: 2px;
 }
 
 .catalog-meta-dot {
@@ -1018,7 +497,7 @@ body {
 .catalog-card-footer,
 .catalog-card-footer.is-kerja {
   background: #ffffff;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid rgba(15, 23, 42, 0.045);
   padding: 10px 14px;
 }
 
@@ -1026,61 +505,13 @@ body {
   padding: 11px 17px;
 }
 
-.catalog-rating {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #0f172a;
-  gap: 4px;
-}
-
-.catalog-rating em {
-  font-weight: 400;
-  color: #94a3b8;
-}
-
-.catalog-price-label {
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: #94a3b8;
-}
-
-.catalog-price {
-  font-size: 0.94rem;
-  font-weight: 700;
-  color: #0f172a;
-  letter-spacing: -0.02em;
-}
-
-.catalog-price.is-kerja {
-  color: #6d28d9;
-  font-size: 0.96rem;
-}
-
-.catalog-kerja-meta {
-  font-size: 0.76rem;
-  font-weight: 500;
-  color: #475569;
-  gap: 1px;
-}
-
-.catalog-kerja-meta .is-urgent {
-  color: #c2410c;
-  font-weight: 500;
-}
-
 .catalog-kerja-meta .is-subtle {
-  font-size: 0.72rem;
-  font-weight: 400;
+  font-size: 0.68rem;
   color: #94a3b8;
+  font-weight: 400;
 }
 
-/* 6. Detail Pages (Crisp, Editorial, Airy, Readable) */
-.jd-page,
-.ld-page {
-  max-width: 1160px;
-}
-
+/* Open up Detail pages without cramped tiny inner scrollboxes */
 .jd-tags-row {
   display: flex;
   align-items: center;
@@ -1088,257 +519,49 @@ body {
   flex-wrap: wrap;
 }
 
-.tag-pill-sub {
-  border-radius: 6px !important;
-  font-weight: 500 !important;
-  font-size: 0.74rem !important;
-  padding: 3px 9px !important;
-}
-
 .jd-grid {
   grid-template-columns: minmax(320px, 1.02fr) minmax(0, 1fr);
-  gap: 20px;
-  margin-top: 12px;
+  gap: 16px;
+  margin-top: 10px;
 }
 
-.jd-col {
-  gap: 14px;
-}
-
-.jd-card {
-  border: 1px solid var(--surface-line);
-  border-radius: var(--r-lg);
-  padding: 18px;
-  box-shadow: var(--shadow-xs);
-}
-
-.jd-card-h {
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-.jd-info {
-  padding: 22px 24px;
-}
-
-.jd-stage {
-  aspect-ratio: 16 / 10;
-  max-height: 340px;
-  border-radius: var(--r-md);
-}
-
-.jd-stage img {
-  object-fit: cover;
-}
-
-.jd-lightbox-stage img {
-  object-fit: contain;
-}
-
-.jd-thumbs {
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.jd-thumb {
-  width: 50px;
-  height: 50px;
-  border-radius: 7px;
-}
-
-.jd-title,
-.app-kerja-bg .jd-title {
-  font-size: 1.35rem;
-  font-weight: 700;
-  line-height: 1.26;
-  margin: 10px 0 8px;
-  letter-spacing: -0.025em;
-}
-
-.jd-meta {
-  font-size: 0.8rem;
-  font-weight: 400;
-  gap: 8px 16px;
-  margin-bottom: 14px;
-}
-
-.jd-block {
-  padding-top: 14px;
-  margin-bottom: 14px;
-}
-
-.jd-block h4 {
-  font-size: 0.72rem;
-  font-weight: 600;
-  margin-bottom: 8px;
-  color: #64748b;
-}
-
+.jd-col { gap: 12px; }
+.jd-card { padding: 16px; border-radius: 18px; }
+.jd-info { padding: 20px 22px; }
+.jd-stage { aspect-ratio: 16 / 10; max-height: 320px; border-radius: 14px; }
+.jd-stage img { object-fit: cover; }
+.jd-lightbox-stage img { object-fit: contain; }
+.jd-thumb { width: 46px; height: 46px; border-radius: 10px; }
 .jd-desc,
 .ld-desc,
 .app-kerja-bg .jd-desc {
   max-height: none;
   overflow: visible;
-  font-size: 0.9rem;
-  font-weight: 400;
-  line-height: 1.68;
-  color: #334155;
+  font-size: 0.88rem;
+  line-height: 1.65;
 }
-
 .jd-reviews {
   max-height: none;
   overflow: visible;
   gap: 8px;
 }
-
-.jd-review {
-  padding: 11px 13px;
-  border: 1px solid #f1f5f9;
-  border-radius: var(--r-sm);
-}
-
-.jd-review-top strong { font-weight: 600; }
-.jd-review-top span { font-weight: 500; }
-.jd-review p { font-size: 0.84rem; font-weight: 400; line-height: 1.55; margin-top: 4px; }
-
-.jd-skill {
-  background: #f0f9ff;
-  color: #0369a1;
-  border: 1px solid #bae6fd;
-  border-radius: 6px;
-  box-shadow: none;
-  padding: 4px 10px;
-  font-size: 0.76rem;
-  font-weight: 500;
-}
-
-.jd-skill::before {
-  display: none;
-}
-
-.app-kerja-bg .jd-skill {
-  background: #f5f3ff;
-  color: #6d28d9;
-  border: 1px solid #ddd6fe;
-  box-shadow: none;
-}
-
-.jd-seller strong { font-weight: 600; }
-.jd-price-label { font-weight: 500; }
-.jd-price { font-size: 1.38rem; font-weight: 700; }
-.jd-escrow { font-size: 0.78rem; font-weight: 400; margin-bottom: 10px; }
-.jd-cta .btn { border-radius: var(--r-sm); padding: 10px 14px; font-size: 0.88rem; font-weight: 600; }
-
 .ld-grid {
-  grid-template-columns: minmax(0, 1.48fr) 310px;
-  gap: 20px;
-  margin-top: 12px;
+  grid-template-columns: minmax(0, 1.42fr) 300px;
+  gap: 16px;
+  margin-top: 10px;
 }
-
 .ld-main,
-.ld-side {
-  padding: 22px 24px;
-}
+.ld-side { padding: 20px 22px; }
 
-.ld-status {
-  border-radius: 6px;
-  font-weight: 500;
-  padding: 3px 9px;
-}
-
-.ld-budget {
-  border-radius: var(--r-md);
-  padding: 13px 15px;
-  margin-bottom: 12px;
-}
-
-.ld-budget span { font-weight: 500; }
-.ld-budget strong { font-size: 1.35rem; font-weight: 700; }
-
-.ld-facts div { padding: 7px 0; font-size: 0.82rem; }
-.ld-facts dt { font-weight: 400; }
-.ld-facts dd { font-weight: 500; }
-.ld-poster { border-radius: var(--r-md); }
-.ld-poster strong { font-weight: 600; }
-.ld-poster small { font-weight: 400; }
-
-/* 7. Auth Pages (Executive, Architectural, Less Heavy) */
-.auth-wrapper {
-  max-width: 920px;
-  gap: 20px;
-  margin: 16px auto;
-}
-
-.auth-brand-card {
-  background: linear-gradient(155deg, #0f172a 0%, #172554 55%, #0c4a6e 100%);
-  border-radius: var(--r-xl);
-  padding: 28px;
-  box-shadow: 0 16px 36px -18px rgba(15, 23, 42, 0.32);
-}
-
-.auth-brand-logo { font-weight: 700; font-size: 1.15rem; }
-.auth-brand-hero h2 { font-size: 1.42rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1.28; }
-.auth-brand-hero p { font-weight: 400; font-size: 0.86rem; }
-
-.auth-feature-item {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--r-md);
-  padding: 11px 13px;
-}
-
-.auth-feature-item strong { font-weight: 600; }
-.auth-feature-item p { font-weight: 400; }
-
-.auth-form-card {
-  border-radius: var(--r-xl);
-  padding: 28px;
-  border: 1px solid var(--surface-line);
-  box-shadow: var(--shadow-card);
-}
-
-.auth-form-header h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em; }
-.auth-form-header p { font-weight: 400; font-size: 0.88rem; margin-bottom: 18px; }
-.input-group label { font-size: 0.82rem; font-weight: 500; }
-
-.input-with-icon input {
-  border: 1px solid #cbd5e1;
-  border-radius: var(--r-sm);
-  background: #ffffff;
-  font-size: 0.9rem;
-  font-weight: 400;
-  padding: 10px 38px;
-}
-
-.input-with-icon input:focus {
-  border-color: #0284c7;
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
-}
-
-.auth-submit-btn {
-  background: #0284c7;
-  border-radius: var(--r-sm);
-  padding: 11px;
-  font-size: 0.92rem;
-  font-weight: 600;
-  box-shadow: 0 2px 10px -3px rgba(2, 132, 199, 0.4);
-}
-
-.auth-submit-btn:hover {
-  background: #0369a1;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px -6px rgba(2, 132, 199, 0.45);
-}
-
+/* Clean Quick Demo Box on LoginPage (matching rounded glow style) */
 .auth-demo-box {
   margin-top: 18px;
   padding-top: 16px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
 }
 
 .auth-demo-title {
-  margin: 0 0 9px;
+  margin: 0 0 10px;
   text-align: center;
   font-size: 0.76rem;
   font-weight: 400;
@@ -1346,10 +569,10 @@ body {
 }
 
 .auth-demo-title code {
-  background: #f1f5f9;
-  color: #0f172a;
-  padding: 1px 6px;
-  border-radius: 5px;
+  background: #f0f9ff;
+  color: #0369a1;
+  padding: 2px 7px;
+  border-radius: 999px;
   font-size: 0.74rem;
   font-weight: 600;
 }
@@ -1364,105 +587,30 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1px;
-  padding: 8px 6px;
-  border-radius: var(--r-sm);
-  border: 1px solid #e2e8f0;
+  gap: 2px;
+  padding: 9px 8px;
+  border-radius: 14px;
+  border: none;
   background: #f8fafc;
   color: #0f172a;
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
 }
 
 .auth-demo-btn:hover {
   background: #ffffff;
-  border-color: #94a3b8;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -8px rgba(2, 132, 199, 0.22);
 }
 
 .auth-demo-btn strong { font-size: 0.78rem; font-weight: 600; }
-.auth-demo-btn span { font-size: 0.72rem; color: #64748b; font-weight: 400; }
-
-/* 8. Dashboard, Profile, Chat & Footer Harmonization */
-.dash-page,
-.pf-page,
-.inbox-page {
-  max-width: 1200px;
-}
-
-.dash-fin-card {
-  border: 1px solid var(--surface-line);
-  border-left-width: 1px;
-  border-radius: var(--r-lg);
-  padding: 15px 17px;
-  box-shadow: var(--shadow-xs);
-}
-
-.dash-fin-card.is-wallet,
-.dash-fin-card.is-earn,
-.dash-fin-card.is-escrow,
-.dash-fin-card.is-spend {
-  border-left-color: var(--surface-line);
-}
-
-.dash-fin-card span { font-weight: 500; font-size: 0.72rem; letter-spacing: 0.03em; }
-.dash-fin-card strong { font-weight: 700; font-size: 1.18rem; }
-.dash-fin-card small { font-weight: 400; }
-
-.dash-act { border-radius: var(--r-md); }
-.dash-act strong { font-weight: 700; font-size: 1.15rem; }
-.dash-act span { font-weight: 500; }
-
-.dash-workspace,
-.pf-card,
-.pf-body,
-.pf-tabs,
-.inbox-shell {
-  border-radius: var(--r-lg);
-  border-color: var(--surface-line);
-  box-shadow: var(--shadow-xs);
-}
-
-.dash-tab,
-.pf-tab { font-weight: 500; }
-.dash-tab.active,
-.pf-tab.active { font-weight: 600; }
-
-.dash-panel-head h2,
-.pf-body h2 { font-weight: 600; }
-.dash-title-link { font-weight: 600; }
-.dash-pill { border-radius: 5px; font-weight: 500; }
-.dash-source { border-radius: 5px; font-weight: 600; }
-.dash-table th { font-weight: 600; }
-.dash-listing { border-radius: var(--r-md); }
-
-.pf-head { padding: 20px 22px; }
-.pf-body { padding: 20px 22px; }
-.pf-name { font-weight: 700; font-size: 1.24rem; }
-.pf-meta,
-.pf-bio { font-weight: 400; }
-.pf-stat span { font-weight: 500; }
-.pf-stat strong { font-weight: 700; }
-.pf-folio-copy h3 { font-weight: 600; }
-
-.inbox-list-head h1 { font-weight: 600; }
-.inbox-item-top strong { font-weight: 600; }
-.inbox-listing { font-weight: 500; }
-.inbox-kind,
-.inbox-rel { border-radius: 5px; font-weight: 500; }
+.auth-demo-btn span { font-size: 0.7rem; color: #64748b; font-weight: 400; }
 
 .footer {
+  border-top: none;
   background: transparent;
-  border-top: 1px solid rgba(15, 23, 42, 0.06);
-  color: #64748b;
-  font-size: 0.82rem;
-  font-weight: 400;
-}
-
-@media (max-width: 960px) {
-  .home-page .home-hero { gap: 28px; }
-  .home-preview.is-kerja,
-  .home-cities { margin-left: 0; }
 }
 
 @media (max-width: 860px) {
