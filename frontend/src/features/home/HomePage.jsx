@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Layout from "../../layouts/Layout.jsx";
+import { TypeIconMark } from "../../components/CatalogCards.jsx";
 import { api } from "../../services/api.js";
 
 function Ico({ d, size = 16 }) {
@@ -113,7 +114,10 @@ export default function HomePage() {
             <aside className="home-hero-side">
               <Link to="/jasa/1" className="home-preview is-jasa">
                 <div className="home-preview-top">
-                  <span className="home-preview-badge">Jasa · Desain Grafis</span>
+                  <span className="home-preview-badge">
+                    <TypeIconMark type="DIGITAL" variant="subtle" size={12} />
+                    Desain Grafis
+                  </span>
                   <span className="home-preview-rating">★ 5.0</span>
                 </div>
                 <strong>Desain Logo Profesional + Brand Guideline</strong>
@@ -124,7 +128,10 @@ export default function HomePage() {
               </Link>
               <Link to="/lowongan/1" className="home-preview is-kerja">
                 <div className="home-preview-top">
-                  <span className="home-preview-badge">Lowongan · Pemrograman Web</span>
+                  <span className="home-preview-badge">
+                    <TypeIconMark type="DIGITAL" variant="subtle" size={12} />
+                    Pemrograman Web
+                  </span>
                   <span className="home-preview-meta">2 pelamar</span>
                 </div>
                 <strong>Butuh Developer untuk Aplikasi Kasir Sederhana</strong>
@@ -133,7 +140,7 @@ export default function HomePage() {
                   <small>Remote · Budget transparan</small>
                 </div>
               </Link>
-              <p className="home-cities">Tersedia di Jakarta · Bandung · Surabaya · Yogyakarta · &amp; Remote</p>
+              <p className="home-cities">Jakarta · Bandung · Surabaya · Yogyakarta · Remote</p>
             </aside>
           </section>
         </div>
@@ -150,9 +157,11 @@ export default function HomePage() {
             <div className="home-cats">
               {CATS.map((c) => (
                 <Link key={c.name} to={`/jasa?tipe=${c.code}&sub=${c.sub}`} className={`home-cat is-${c.tone}`}>
-                  <span className="home-cat-ico"><Ico d={c.d} size={18} /></span>
+                  <div className="home-cat-top">
+                    <span className="home-cat-ico"><Ico d={c.d} size={16} /></span>
+                    <TypeIconMark type={c.code} variant="subtle" size={12} />
+                  </div>
                   <strong>{c.name}</strong>
-                  <small>{c.kind}</small>
                 </Link>
               ))}
             </div>

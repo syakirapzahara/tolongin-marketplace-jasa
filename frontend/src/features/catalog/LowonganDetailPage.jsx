@@ -10,6 +10,7 @@ import { needsVerification } from "../../utils/verification.js";
 import ConfirmModal from "../../components/ConfirmModal.jsx";
 import { ChatIcon } from "../../components/BellIcon.jsx";
 import SkillTag from "../../components/SkillTag.jsx";
+import { TypeIconMark } from "../../components/CatalogCards.jsx";
 
 export default function LowonganDetailPage() {
   const { id } = useParams();
@@ -129,9 +130,7 @@ export default function LowonganDetailPage() {
             )}
 
             <div className="ld-tags">
-              <span className={isDigital ? "tag-pill-type-digital" : "tag-pill-type-physical"}>
-                {isDigital ? "Lowongan Digital" : "Lowongan Fisik"}
-              </span>
+              <TypeIconMark type={data.parent_type} variant="chip" size={13} />
               {data.category_name && <span className="tag-pill-sub">{data.category_name}</span>}
               {urgent && <span className="tag-pill-urgent">Urgent · hari ini</span>}
               <span className={`ld-status ${isOpen ? "is-open" : isPaused ? "is-off" : "is-done"}`}>

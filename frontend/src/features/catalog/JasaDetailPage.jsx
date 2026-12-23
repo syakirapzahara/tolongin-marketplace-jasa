@@ -11,6 +11,7 @@ import { needsVerification } from "../../utils/verification.js";
 import ConfirmModal from "../../components/ConfirmModal.jsx";
 import { ChatIcon } from "../../components/BellIcon.jsx";
 import SkillTag from "../../components/SkillTag.jsx";
+import { TypeIconMark } from "../../components/CatalogCards.jsx";
 
 export default function JasaDetailPage() {
   const { id } = useParams();
@@ -274,10 +275,8 @@ export default function JasaDetailPage() {
               </div>
             )}
 
-            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-              <span className={data.parent_type === "PHYSICAL" ? "tag-pill-type-physical" : "tag-pill-type-digital"}>
-                {data.parent_type === "PHYSICAL" ? "Jasa fisik" : "Jasa digital"}
-              </span>
+            <div className="jd-tags-row">
+              <TypeIconMark type={data.parent_type} variant="chip" size={13} />
               {data.category_name && <span className="tag-pill-sub">{data.category_name}</span>}
             </div>
 

@@ -3,12 +3,38 @@ import { useAuth } from "../context/AuthContext.jsx";
 import { rupiah, timeAgo, applyWindowLabel, isJobUrgent, stripJobSkills, jobStatusLabel } from "../utils/format.js";
 import { getFirstCoverUrl, JASA_COVER_FALLBACK, resolveUploadUrl } from "../utils/media.js";
 
+export function TypeIconMark({ type, variant = "inline", size = 13 }) {
+  const isDigital = String(type || "").toUpperCase() === "DIGITAL";
+  const label = isDigital ? "Digital (Remote)" : "Fisik (Di Lokasi)";
+
+  return (
+    <span
+      className={`type-icon-mark is-${variant} ${isDigital ? "is-digital" : "is-physical"}`}
+      title={label}
+      aria-label={label}
+    >
+      {isDigital ? (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2" />
+          <line x1="8" y1="21" x2="16" y2="21" />
+          <line x1="12" y1="17" x2="12" y2="21" />
+        </svg>
+      ) : (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+      )}
+    </span>
+  );
+}
+
 export function VerifiedMark({ tone = "jasa" }) {
   return (
     <svg
       className="catalog-verified"
-      width="14"
-      height="14"
+      width="13"
+      height="13"
       viewBox="0 0 24 24"
       aria-label="Terverifikasi"
       style={tone === "kerja" ? { color: "#7c3aed" } : undefined}
@@ -44,9 +70,7 @@ export function CatalogJasaCard({ item }) {
               }
             }}
           />
-          <span className={`card-type-overlay ${item.parent_type === "DIGITAL" ? "overlay-digital" : "overlay-physical"}`}>
-            {item.parent_type === "DIGITAL" ? "Digital" : "Fisik"}
-          </span>
+          <TypeIconMark type={item.parent_type} variant="overlay" size={13} />
           {item.is_active === false || item.is_active === 0 ? (
             <span className="catalog-inactive-overlay">Disembunyikan</span>
           ) : null}
@@ -77,7 +101,7 @@ export function CatalogJasaCard({ item }) {
         </div>
         <div className="catalog-card-footer">
           <div className="catalog-rating">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="#eab308" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#eab308" aria-hidden="true">
               <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
             </svg>
             {rating > 0 ? rating.toFixed(1) : "Baru"}
@@ -111,8 +135,8 @@ export function CatalogKerjaCard({ item }) {
         <div className="catalog-card-body">
           <div className="catalog-kerja-top">
             <span className="catalog-kerja-kicker">
-              {item.parent_type === "DIGITAL" ? "Digital" : "Fisik"}
-              {item.category_name ? ` · ${item.category_name}` : ""}
+              <TypeIconMark type={item.parent_type} variant="subtle" size={12} />
+              <span>{item.category_name || "Lowongan"}</span>
             </span>
             <div className="catalog-kerja-badges">
               {urgent ? <span className="tag-pill-urgent">Urgent</span> : null}
