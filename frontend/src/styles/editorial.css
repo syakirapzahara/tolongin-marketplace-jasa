@@ -63,9 +63,9 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Align floating navbar flush with main content (1120px) */
+/* Keep floating navbar wider (1280px) so content below (1120px) sits sleekly inset */
 .topbar {
-  max-width: 1120px;
+  max-width: var(--max-width, 1280px);
   background: rgba(255, 255, 255, 0.94) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
