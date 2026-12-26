@@ -1310,11 +1310,685 @@ body {
   .lp-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lp-grid.is-jasa,
   .lp-grid.is-kerja { grid-template-columns: 1fr !important; }
-  .lp-metrics,
   .lp-spot-row,
   .lp-flow { grid-template-columns: 1fr; }
   .lp-search { flex-wrap: wrap; border-radius: 20px; padding: 10px; }
   .lp-search-btn { width: 100%; }
   .jd-grid,
   .ld-grid { grid-template-columns: 1fr; }
+}
+
+/* =============================================================================
+   BRAND LOGO + MOBILE-FIRST APP NAVIGATION + FULL RESPONSIVE SYSTEM
+   ============================================================================= */
+
+.brand-logo-svg {
+  border-radius: 10px;
+  box-shadow: 0 6px 16px -6px rgba(2, 132, 199, 0.45);
+}
+
+.cover-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* Hidden on desktop, appears cleanly as native-style app tab bar on mobile */
+.mobile-bottom-nav {
+  display: none;
+}
+
+/* Prevent horizontal overflow across every viewport */
+html,
+body,
+.app {
+  overflow-x: clip;
+}
+
+/* Tablet Adjustments (<= 960px) */
+@media (max-width: 960px) {
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .dash-finance {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .auth-wrapper,
+  .auth-wrapper-wide {
+    grid-template-columns: 1fr !important;
+    max-width: 540px !important;
+    margin: 8px auto 24px !important;
+    gap: 16px !important;
+  }
+
+  /* Mobile-first Auth: compact hero header so form sits above the fold */
+  .auth-brand-card {
+    padding: 18px 20px !important;
+    border-radius: 18px !important;
+    gap: 10px !important;
+  }
+
+  .auth-brand-features,
+  .auth-step-timeline {
+    display: none !important;
+  }
+
+  .auth-brand-hero h2 {
+    font-size: 1.2rem !important;
+    margin-bottom: 4px !important;
+  }
+
+  .auth-brand-hero p {
+    font-size: 0.84rem !important;
+    margin: 0 !important;
+  }
+
+  /* Admin Layout -> Mobile/Tablet Top Bar + Horizontal Pill Nav */
+  .admin-app {
+    flex-direction: column !important;
+    min-height: 100dvh;
+  }
+
+  .admin-sidebar {
+    position: sticky !important;
+    top: 0;
+    z-index: 40;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    padding: 12px 14px !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    gap: 10px !important;
+  }
+
+  .admin-nav {
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    gap: 6px !important;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .admin-nav-link {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    padding: 8px 12px !important;
+  }
+
+  .admin-sidebar-foot {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-top: 8px !important;
+    border-top: 1px solid rgba(15, 23, 42, 0.06);
+  }
+
+  .admin-main {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  .admin-topbar {
+    padding: 14px 16px !important;
+  }
+
+  .admin-content {
+    padding: 16px !important;
+  }
+
+  .admin-detail-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Mobile-First App Experience (<= 768px) */
+@media (max-width: 768px) {
+  /* Leave room for fixed bottom tab bar + iOS home indicator */
+  .app {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .wrap {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .main,
+  .main-compact {
+    padding-top: 14px !important;
+    padding-bottom: 24px !important;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form fields */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Streamlined Single-Row Mobile Topbar */
+  .topbar {
+    top: 8px !important;
+    margin: 8px 10px 0 !important;
+    padding: 0 12px !important;
+    height: 54px !important;
+    border-radius: 999px !important;
+    width: calc(100% - 20px) !important;
+    max-width: none !important;
+  }
+
+  .topbar-inner {
+    height: 54px !important;
+    gap: 8px !important;
+    padding: 0 !important;
+  }
+
+  /* Desktop center nav moves to thumb-friendly bottom bar */
+  .topbar .nav-pill-group {
+    display: none !important;
+  }
+
+  .brand {
+    gap: 8px !important;
+  }
+
+  .brand-logo-svg {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .brand-text {
+    font-size: 1.05rem !important;
+  }
+
+  .nav-auth {
+    gap: 6px !important;
+  }
+
+  .nav-icon-cluster {
+    gap: 2px !important;
+  }
+
+  /* Hide redundant Chat icon in topbar on mobile (it lives in bottom bar with badge) */
+  .nav-icon-cluster > a[href="/chat"] {
+    display: none !important;
+  }
+
+  .nav-verify-chip {
+    display: none !important;
+  }
+
+  .user-chip {
+    display: none !important;
+  }
+
+  .nav-user {
+    gap: 6px !important;
+  }
+
+  .btn-nav-logout {
+    padding: 6px 10px !important;
+    font-size: 0.76rem !important;
+  }
+
+  .auth-btn-group {
+    gap: 6px !important;
+  }
+
+  .btn-nav-login,
+  .btn-nav-register {
+    padding: 6px 12px !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* Fixed Mobile-First Bottom App Tab Bar */
+  .mobile-bottom-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 95;
+    height: 62px;
+    padding: 0 6px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 14px 36px -8px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.05);
+  }
+
+  .mbn-item {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 0.68rem;
+    font-weight: 500;
+    line-height: 1;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .mbn-item span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .mbn-item.is-active {
+    color: #0284c7;
+    background: #f0f9ff;
+    font-weight: 600;
+  }
+
+  .mbn-item.is-kerja.is-active {
+    color: #7c3aed;
+    background: #f5f3ff;
+  }
+
+  .mbn-ico-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mbn-badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 0.62rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);
+  }
+
+  /* Landing Page Mobile-First Polish */
+  .lp-wrap {
+    gap: 32px !important;
+    padding: 8px 0 20px !important;
+  }
+
+  .lp-hero-copy h1 {
+    font-size: clamp(1.95rem, 8vw, 2.5rem) !important;
+    line-height: 1.08 !important;
+  }
+
+  .lp-hero-copy p {
+    font-size: 0.94rem !important;
+  }
+
+  .lp-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .lp-metric {
+    padding: 10px 10px !important;
+    border-radius: 14px !important;
+  }
+
+  .lp-metric strong {
+    font-size: 1.15rem !important;
+  }
+
+  .lp-metric span {
+    font-size: 0.72rem !important;
+    line-height: 1.25;
+  }
+
+  .lp-search-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lp-search-tab {
+    justify-content: center;
+    text-align: center;
+    padding: 8px 10px !important;
+  }
+
+  .lp-search-input {
+    width: 100%;
+    padding: 8px 6px !important;
+  }
+
+  .lp-quick {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .lp-quick::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lp-quick > * {
+    flex-shrink: 0;
+  }
+
+  .lp-band {
+    padding: 20px 16px !important;
+    border-radius: 20px !important;
+    gap: 18px !important;
+  }
+
+  .lp-band-actions {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Catalog Pages (Cari Jasa & Cari Kerja) */
+  .catalog-hero-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  .catalog-hero-row .btn,
+  .catalog-hero-row a.btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .catalog-display {
+    font-size: clamp(1.65rem, 7vw, 2.1rem) !important;
+  }
+
+  .mockup-floating-search-bar {
+    padding: 12px !important;
+    border-radius: 18px !important;
+    gap: 10px !important;
+  }
+
+  .mockup-search-top-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+
+  .mockup-type-toggle-group {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .mockup-type-pill {
+    flex: 1;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .mockup-filter-bar-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .catalog-filter-select {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Dashboard Mobile-First Ergonomics */
+  .dash-head {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  .dash-fin-card {
+    padding: 14px !important;
+    border-radius: 16px !important;
+  }
+
+  .dash-fin-card strong {
+    font-size: 1.15rem !important;
+  }
+
+  .dash-workspace {
+    border-radius: 18px !important;
+    padding: 14px !important;
+  }
+
+  .dash-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 4px !important;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dash-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dash-tab {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    padding: 9px 12px !important;
+  }
+
+  .dash-panel-head {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  .dash-listing {
+    flex-direction: column !important;
+    padding: 14px !important;
+  }
+
+  .dash-listing-cover {
+    width: 100% !important;
+    height: 150px !important;
+    border-radius: 12px !important;
+  }
+
+  .dash-row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .table-responsive-wrap,
+  .table-wrap {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -4px;
+    padding: 0 4px;
+  }
+
+  .dash-table {
+    min-width: 580px;
+  }
+
+  /* Chat Inbox: True Native Master-Detail Toggle */
+  .inbox-shell {
+    grid-template-columns: 1fr !important;
+    height: calc(100dvh - 160px) !important;
+    min-height: 460px !important;
+    border-radius: 18px !important;
+  }
+
+  .inbox-shell:not(.has-thread) .inbox-thread {
+    display: none !important;
+  }
+
+  .inbox-shell.has-thread .inbox-list {
+    display: none !important;
+  }
+
+  .inbox-back {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px !important;
+    border-radius: 999px !important;
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-weight: 600 !important;
+    font-size: 0.78rem !important;
+    margin-bottom: 8px;
+  }
+
+  .inbox-thread-who {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  .inbox-compose {
+    padding: 10px !important;
+  }
+
+  /* Detail Pages (Jasa & Lowongan) */
+  .jd-card {
+    padding: 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .jd-hero-media {
+    height: 220px !important;
+  }
+
+  .jd-actions,
+  .ld-actions {
+    flex-direction: column !important;
+  }
+
+  .jd-actions > *,
+  .ld-actions > * {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Orders, Checkout, Gateway & Forms */
+  .glow-card,
+  .form-column-card,
+  .page-panel {
+    padding: 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .flow-head h1 {
+    font-size: 1.32rem !important;
+  }
+
+  .form-row-2,
+  .form-row-2col {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .cover-preview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .ja-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    padding: 14px !important;
+  }
+
+  .ja-offer {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .ja-card-head,
+  .sr-card-top {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  /* Profile Page Mobile Polish */
+  .pf-hero {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+  }
+
+  .pf-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pf-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pf-tab {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  /* Modals fit small screens cleanly */
+  .modal-card {
+    width: calc(100vw - 24px) !important;
+    max-height: calc(100dvh - 32px) !important;
+    overflow-y: auto !important;
+    padding: 20px !important;
+    border-radius: 20px !important;
+  }
+
+  /* Footer stays neat above mobile bottom bar */
+  .footer-inner {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+}
+
+/* Extra-small Phones (<= 560px) */
+@media (max-width: 560px) {
+  .catalog-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .mockup-filter-bar-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .gateway-qr-frame svg {
+    width: 150px !important;
+    height: 150px !important;
+  }
 }

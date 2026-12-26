@@ -6,6 +6,7 @@ import { isProfileComplete } from "../utils/profile.js";
 import { afterLogoutPath } from "../utils/guestPaths.js";
 import { BellIcon, ChatIcon, HomeIcon } from "./BellIcon.jsx";
 import ConfirmModal from "./ConfirmModal.jsx";
+import TolonginLogo from "./TolonginLogo.jsx";
 
 function IconBtn({ to, label, active, badge, children }) {
   return (
@@ -49,16 +50,14 @@ export default function Navbar() {
   const chatActive = loc.pathname === "/chat" || loc.pathname.includes("/chat");
   const notifActive = loc.pathname === "/notifikasi";
 
+  const isHome = loc.pathname === "/";
+
   return (
+    <>
     <header className="topbar">
       <div className="topbar-inner">
         <Link to="/" className="brand">
-          <div className="brand-logo-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/>
-              <path d="M12 6v6l4 2"/>
-            </svg>
-          </div>
+          <TolonginLogo size={32} className="brand-logo-svg" />
           <span className="brand-text">Tolong<span className="brand-highlight">in</span></span>
         </Link>
 
@@ -158,5 +157,59 @@ export default function Navbar() {
         onCancel={() => !loggingOut && setLogoutOpen(false)}
       />
     </header>
+
+    {/* Mobile-First Fixed App Tab Bar (visible on screens <= 768px) */}
+    <nav className="mobile-bottom-nav" aria-label="Navigasi mobile">
+      <Link to="/" className={`mbn-item ${isHome ? "is-active" : ""}`}>
+        <HomeIcon size={20} />
+        <span>Beranda</span>
+      </Link>
+      <Link to="/jasa" className={`mbn-item is-jasa ${active("/jasa") ? "is-active" : ""}`}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <span>Cari Jasa</span>
+      </Link>
+      <Link to="/lowongan" className={`mbn-item is-kerja ${active("/lowongan") ? "is-active" : ""}`}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+        </svg>
+        <span>Cari Kerja</span>
+      </Link>
+      {user ? (
+        <>
+          <Link to="/chat" className={`mbn-item ${chatActive ? "is-active" : ""}`}>
+            <span className="mbn-ico-wrap">
+              <ChatIcon size={20} />
+              {unreadChat > 0 && <span className="mbn-badge">{unreadChat > 9 ? "9+" : unreadChat}</span>}
+            </span>
+            <span>Chat</span>
+          </Link>
+          <Link
+            to={user.role === "ADMIN" ? "/admin" : "/dashboard"}
+            className={`mbn-item ${(user.role === "ADMIN" ? active("/admin") : active("/dashboard")) ? "is-active" : ""}`}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            <span>{user.role === "ADMIN" ? "Admin" : "Aktivitas"}</span>
+          </Link>
+        </>
+      ) : (
+        <Link to="/login" className={`mbn-item ${active("/login") || active("/register") ? "is-active" : ""}`}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span>Masuk</span>
+        </Link>
+      )}
+    </nav>
+    </>
   );
 }

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Layout from "../../layouts/Layout.jsx";
 import Alert from "../../components/Alert.jsx";
+import TolonginLogo from "../../components/TolonginLogo.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
 
 export default function RegisterPage() {
@@ -49,10 +50,7 @@ export default function RegisterPage() {
       <div className="auth-wrapper auth-wrapper-wide">
         <div className="auth-brand-card">
           <div className="auth-brand-logo">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/>
-              <path d="M12 6v6l4 2"/>
-            </svg>
+            <TolonginLogo size={34} />
             <span>Tolong<span className="highlight">in</span></span>
           </div>
 

@@ -74,6 +74,8 @@ function Inbox() {
   useEffect(() => {
     if (loading || openedOnce.current || room || !visible.length) return;
     openedOnce.current = true;
+    // Pada mobile, tampilkan daftar percakapan dulu agar terasa seperti aplikasi chat native
+    if (typeof window !== "undefined" && window.innerWidth <= 768) return;
     const next = new URLSearchParams(params);
     next.set("room", visible[0].room);
     setParams(next, { replace: true });

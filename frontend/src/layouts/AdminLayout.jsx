@@ -3,6 +3,7 @@ import { useAuth } from "../context/AuthContext.jsx";
 import { useEffect, useState } from "react";
 import { api } from "../services/api.js";
 import ConfirmModal from "../components/ConfirmModal.jsx";
+import TolonginLogo from "../components/TolonginLogo.jsx";
 
 const ICONS = {
   dash: (
@@ -96,7 +97,7 @@ export default function AdminLayout() {
     <div className="admin-app">
       <aside className="admin-sidebar">
         <div className="admin-brand">
-          <div className="admin-brand-mark">T</div>
+          <TolonginLogo size={34} />
           <div>
             <span className="admin-brand-title">Tolongin Admin</span>
             <span className="admin-brand-sub">Panel operasional</span>

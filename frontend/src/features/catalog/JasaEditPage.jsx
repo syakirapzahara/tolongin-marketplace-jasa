@@ -217,7 +217,7 @@ function EditForm() {
             />
           </div>
 
-          <div className="form-group-sm" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginBottom: "10px" }}>
+          <div className="form-group-sm form-row-2" style={{ gap: "10px", marginBottom: "10px" }}>
             <div>
               <label className="form-label-bold">Jenis Jasa <span className="text-danger">*</span></label>
               <select
@@ -279,7 +279,7 @@ function EditForm() {
         <div className="form-column-card" style={{ padding: "16px 20px" }}>
           <h3 className="column-section-title" style={{ fontSize: "1rem", marginBottom: "12px" }}>Harga & Galeri Cover (1-10 Foto)</h3>
 
-          <div className="form-group-sm" style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: "10px", marginBottom: "8px" }}>
+          <div className="form-group-sm form-row-2" style={{ gap: "10px", marginBottom: "8px" }}>
             <div>
               <label className="form-label-bold">Harga Paket (Rp) <span className="text-danger">*</span></label>
               <input
@@ -349,7 +349,7 @@ function EditForm() {
             />
 
             {coverPreviews.length > 0 ? (
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "6px", background: "#f8fafc", padding: "8px", borderRadius: "10px", border: "1px solid #cbd5e1" }}>
+              <div className="cover-preview-grid" style={{ background: "#f8fafc", padding: "8px", borderRadius: "10px" }}>
                 {coverPreviews.map((src, idx) => (
                   <div key={idx} style={{ position: "relative", width: "100%", height: "60px", borderRadius: "8px", overflow: "hidden", border: idx === 0 ? "2px solid #0284c7" : "1.5px solid #e2e8f0" }}>
                     <img src={src} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
