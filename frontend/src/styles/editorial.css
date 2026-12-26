@@ -1039,6 +1039,12 @@ body {
   color: #94a3b8;
 }
 
+.alert-info {
+  background: #f0f9ff;
+  color: #0369a1;
+  border: 1.5px solid #bae6fd;
+}
+
 @media (max-width: 1024px) {
   .lp-grid.is-jasa { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .lp-grid.is-kerja { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }

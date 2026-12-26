@@ -1,12 +1,21 @@
+import crypto from "crypto";
 import paymentModel from "../models/transaction/paymentModel.js";
 import { applyPaymentSuccess } from "../services/payment/paymentFlow.js";
 import { WEBHOOK_SECRET } from "../config/gateway.js";
 import { getErrorMessage } from "../utils/errorMessage.js";
 
+function isValidWebhookSecret(provided, expected) {
+  if (typeof provided !== "string" || typeof expected !== "string") return false;
+  const a = Buffer.from(provided, "utf8");
+  const b = Buffer.from(expected, "utf8");
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
 async function paymentGatewayWebhook(req, res) {
   try {
     const secret = req.headers["x-webhook-secret"];
-    if (secret !== WEBHOOK_SECRET) {
+    if (!isValidWebhookSecret(secret, WEBHOOK_SECRET)) {
       return res.status(403).json({ error: "Webhook secret invalid" });
     }
 

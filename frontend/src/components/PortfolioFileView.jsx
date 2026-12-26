@@ -1,5 +1,6 @@
 import { resolveUploadUrl } from "../utils/media.js";
 import { portfolioDisplayName } from "../utils/format.js";
+import { FileDocIcon } from "./Icons.jsx";
 
 function fileKind(url) {
   if (!url) return "none";
@@ -42,7 +43,7 @@ export default function PortfolioFileView({
         {kind === "image" ? (
           <img src={href} alt="" className="pfv-thumb" />
         ) : (
-          <div className="pfv-icon" aria-hidden>📄</div>
+          <div className="pfv-icon" aria-hidden><FileDocIcon size={20} /></div>
         )}
         <div className="pfv-copy">
           <h4>{name}</h4>

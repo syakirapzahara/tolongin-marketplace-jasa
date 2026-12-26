@@ -84,7 +84,7 @@ function PhoneVerify() {
 
       <div className="post-form-grid-layout" style={{ gridTemplateColumns: "1.2fr 1fr" }}>
         <div className="form-column-card">
-          <h3 className="column-section-title">🔑 Masukkan Kode OTP Nomor HP</h3>
+          <h3 className="column-section-title">Masukkan Kode OTP Nomor HP</h3>
 
           <p style={{ fontSize: "0.875rem", color: "#334155", marginBottom: "12px" }}>
             Kode OTP dikirim ke <strong>{phone || "-"}</strong>.
@@ -92,7 +92,7 @@ function PhoneVerify() {
 
           {mockOtp && (
             <div style={{ background: "#f0f9ff", border: "1px solid #bae6fd", padding: "10px 14px", borderRadius: "10px", marginBottom: "16px" }}>
-              <span style={{ fontSize: "0.8rem", color: "#0369a1" }}>💡 Kode simulasi OTP kamu: <strong style={{ fontSize: "1.1rem", letterSpacing: "2px", color: "#0284c7" }}>{mockOtp}</strong></span>
+              <span style={{ fontSize: "0.8rem", color: "#0369a1" }}>Kode simulasi OTP kamu: <strong style={{ fontSize: "1.1rem", letterSpacing: "2px", color: "#0284c7" }}>{mockOtp}</strong></span>
             </div>
           )}
 
@@ -125,7 +125,7 @@ function PhoneVerify() {
         </div>
 
         <div className="form-column-card">
-          <h3 className="column-section-title">💡 Petunjuk Verifikasi Nomor HP</h3>
+          <h3 className="column-section-title">Petunjuk Verifikasi Nomor HP</h3>
           <div className="help-box-content" style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "0.825rem", color: "#475569" }}>
             <div style={{ padding: "10px", background: "#f8fafc", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
               <strong style={{ color: "#0f172a" }}>✓ Pastikan Nomor Aktif</strong>

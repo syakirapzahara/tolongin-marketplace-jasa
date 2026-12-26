@@ -7,6 +7,7 @@ import ConfirmModal from "../../components/ConfirmModal.jsx";
 import ProtectedRoute from "../../components/ProtectedRoute.jsx";
 import { api } from "../../services/api.js";
 import { rupiah, orderTotal } from "../../utils/format.js";
+import { QrCodeIcon, WalletIcon, BankIcon, ShieldCheckIcon } from "../../components/Icons.jsx";
 
 function PaymentContent() {
   const { id } = useParams();
@@ -82,7 +83,7 @@ function PaymentContent() {
           <Link to={`/orders/${id}`} className="back-link" style={{ color: "#0284c7", fontWeight: 800, textDecoration: "none", fontSize: "0.875rem" }}>
             ← Kembali ke Pesanan #{order.order_number}
           </Link>
-          <h1 style={{ fontSize: "1.6rem", fontWeight: 900, color: "#0f172a", marginTop: "4px" }}>💳 Pembayaran Pesanan Escrow</h1>
+          <h1 style={{ fontSize: "1.6rem", fontWeight: 900, color: "#0f172a", marginTop: "4px" }}>Pembayaran Pesanan Escrow</h1>
           <span style={{ color: "#64748b", fontWeight: 600, fontSize: "0.9rem" }}>{order.title}</span>
         </div>
 
@@ -92,7 +93,7 @@ function PaymentContent() {
           <div style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", gap: "24px", alignItems: "start" }}>
             {/* Left Column: Payment Methods Selection */}
             <div className="panel" style={{ borderRadius: "20px", padding: "24px", background: "#ffffff", border: "1.5px solid #e2e8f0", boxShadow: "0 4px 20px rgba(15,23,42,0.03)" }}>
-              <h3 style={{ fontSize: "1.05rem", fontWeight: 800, color: "#0f172a", marginBottom: "14px" }}>📱 Pilih Metode Pembayaran</h3>
+              <h3 style={{ fontSize: "1.05rem", fontWeight: 800, color: "#0f172a", marginBottom: "14px" }}>Pilih Metode Pembayaran</h3>
 
               <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginBottom: "20px" }}>
                 {(info.methods
@@ -105,12 +106,12 @@ function PaymentContent() {
                           : key === "gopay"
                             ? "Pembayaran instan langsung dari aplikasi Gojek"
                             : "Transfer VA otomatis terverifikasi 24 jam",
-                      icon: key === "qris" ? "📱" : key === "gopay" ? "💳" : "🏦",
+                      icon: key === "qris" ? <QrCodeIcon size={20} /> : key === "gopay" ? <WalletIcon size={20} /> : <BankIcon size={20} />,
                     }))
                   : [
-                      { key: "qris", title: "QRIS All Payment", sub: "Scan QR via BCA, Mandiri, GoPay, OVO, Dana, LinkAja", icon: "📱" },
-                      { key: "gopay", title: "GoPay & e-Wallet", sub: "Pembayaran instan langsung dari aplikasi Gojek", icon: "💳" },
-                      { key: "bank_va", title: "Virtual Account (BCA)", sub: "Transfer VA otomatis terverifikasi 24 jam", icon: "🏦" },
+                      { key: "qris", title: "QRIS All Payment", sub: "Scan QR via BCA, Mandiri, GoPay, OVO, Dana, LinkAja", icon: <QrCodeIcon size={20} /> },
+                      { key: "gopay", title: "GoPay & e-Wallet", sub: "Pembayaran instan langsung dari aplikasi Gojek", icon: <WalletIcon size={20} /> },
+                      { key: "bank_va", title: "Virtual Account (BCA)", sub: "Transfer VA otomatis terverifikasi 24 jam", icon: <BankIcon size={20} /> },
                     ]
                 ).map((item) => (
                   <div
@@ -125,7 +126,7 @@ function PaymentContent() {
                       border: method === item.key ? "2px solid #0284c7" : "1.5px solid #e2e8f0",
                       background: method === item.key ? "#f0f9ff" : "#ffffff",
                       cursor: "pointer",
-                      transition: "all 0.2s ease",
+                      transition: "border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease",
                       boxShadow: method === item.key ? "0 4px 14px rgba(2, 132, 199, 0.12)" : "none",
                     }}
                   >
@@ -137,7 +138,21 @@ function PaymentContent() {
                       onChange={() => setMethod(item.key)}
                       style={{ width: "18px", height: "18px", accentColor: "#0284c7" }}
                     />
-                    <span style={{ fontSize: "1.6rem" }}>{item.icon}</span>
+                    <span
+                      style={{
+                        width: "40px",
+                        height: "40px",
+                        borderRadius: "12px",
+                        background: method === item.key ? "#e0f2fe" : "#f1f5f9",
+                        color: method === item.key ? "#0284c7" : "#475569",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        flexShrink: 0,
+                      }}
+                    >
+                      {item.icon}
+                    </span>
                     <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                       <strong style={{ fontSize: "0.95rem", color: "#0f172a" }}>{item.title}</strong>
                       <span style={{ fontSize: "0.775rem", color: "#64748b" }}>{item.sub}</span>
@@ -148,7 +163,7 @@ function PaymentContent() {
 
               <div style={{ display: "flex", gap: "12px" }}>
                 <button type="submit" className="btn btn-primary" style={{ flex: 1, padding: "12px 20px", fontSize: "0.95rem", fontWeight: 800, borderRadius: "12px" }}>
-                  ⚡ Lanjut Ke Pembayaran ({rupiah(total)}) →
+                  Lanjut ke Pembayaran ({rupiah(total)}) →
                 </button>
                 <Link to={`/orders/${id}`} className="btn" style={{ padding: "12px 20px", borderRadius: "12px", background: "#f1f5f9", color: "#475569" }}>
                   Batal
@@ -159,7 +174,7 @@ function PaymentContent() {
             {/* Right Column: Order Summary & Escrow Protection */}
             <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
               <div className="panel" style={{ borderRadius: "20px", padding: "20px", background: "#ffffff", border: "1.5px solid #e2e8f0", boxShadow: "0 4px 20px rgba(15,23,42,0.03)" }}>
-                <h3 style={{ fontSize: "1rem", fontWeight: 800, color: "#0f172a", marginBottom: "14px" }}>📋 Rincian Tagihan</h3>
+                <h3 style={{ fontSize: "1rem", fontWeight: 800, color: "#0f172a", marginBottom: "14px" }}>Rincian Tagihan</h3>
                 <div style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "0.875rem" }}>
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
                     <span style={{ color: "#64748b" }}>Harga Jasa</span>
@@ -179,7 +194,8 @@ function PaymentContent() {
 
               <div style={{ background: "#f0f9ff", border: "1.5px solid #bae6fd", borderRadius: "20px", padding: "18px" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "#0369a1", fontWeight: 800, fontSize: "0.9rem", marginBottom: "6px" }}>
-                  <span>🛡️ Jaminan Sistem Rekening Bersama</span>
+                  <ShieldCheckIcon size={17} />
+                  <span>Jaminan Sistem Rekening Bersama</span>
                 </div>
                 <p style={{ fontSize: "0.8rem", color: "#0c4a6e", lineHeight: 1.5, margin: 0 }}>
                   Uang Anda tidak langsung ditransfer ke penjual, melainkan ditahan di Rekening Bersama Tolongin. Dana baru dikirim ke penjual setelah Anda mengonfirmasi pekerjaan selesai.

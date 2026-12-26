@@ -11,6 +11,8 @@ export async function releaseEscrowToSeller({
   actorId,
   note = "",
   notifyBuyer = false,
+  submissionId = null,
+  reviewNote = "",
 }) {
   const conn = await pool.getConnection();
   try {
@@ -81,6 +83,15 @@ export async function releaseEscrowToSeller({
        WHERE id = ?`,
       [note, note, order.id],
     );
+
+    if (submissionId) {
+      await conn.query(
+        `UPDATE work_submissions
+         SET status = 'APPROVED', review_note = ?, reviewed_at = NOW()
+         WHERE id = ? AND order_id = ?`,
+        [reviewNote || "", submissionId, order.id],
+      );
+    }
 
     const credited = await walletLedger.applyLedgerEntry(conn, {
       userId: order.seller_id,

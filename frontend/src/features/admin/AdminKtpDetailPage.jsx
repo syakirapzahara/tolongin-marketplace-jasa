@@ -144,7 +144,7 @@ export default function AdminKtpDetailPage() {
                 onChange={() => { setActionType("REJECT_REUPLOAD"); setReason(reuploadPresets[0]); }}
               />
               <div>
-                <strong style={{ color: "#0284c7" }}>⚠️ Tolak & Izinkan Upload Ulang (Kesalahan Teknis)</strong>
+                <strong style={{ color: "#0284c7" }}>Tolak & Izinkan Upload Ulang (Kesalahan Teknis)</strong>
                 <p style={{ margin: 0, fontSize: "0.8rem", color: "#64748b" }}>Gunakan ini jika foto KTP buram, terpotong, atau NIK salah ketik. Pengguna bisa mengunggah ulang KTP yang benar.</p>
               </div>
             </label>
@@ -158,7 +158,7 @@ export default function AdminKtpDetailPage() {
                 onChange={() => { setActionType("BAN_ACCOUNT"); setReason(banPresets[0]); }}
               />
               <div>
-                <strong style={{ color: "#ef4444" }}>🚫 Tolak & BAN AKUN PERMANEN (Kecurangan / KTP Palsu)</strong>
+                <strong style={{ color: "#ef4444" }}>Tolak & Ban Akun Permanen (Kecurangan / KTP Palsu)</strong>
                 <p style={{ margin: 0, fontSize: "0.8rem", color: "#991b1b" }}>Gunakan ini jika terbukti KTP palsu/photoshop atau pemilik identitas di bawah umur. Akun akan dibanned permanen dan email tidak bisa dipakai lagi.</p>
               </div>
             </label>

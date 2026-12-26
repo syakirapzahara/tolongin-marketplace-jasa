@@ -133,7 +133,7 @@ async function adminRejectKtp(req, res) {
         userId: target.id,
         actorId: req.user.id,
         type: "ACCOUNT_BANNED",
-        title: "🚫 AKUN DIBANNED PERMANEN",
+        title: "Akun Dibanned Permanen",
         message: `Akun kamu telah DIBANNED PERMANEN oleh sistem karena indikasi kecurangan identitas (${reasonText}).`,
         linkUrl: "/login",
         referenceType: "user",
@@ -265,7 +265,9 @@ async function adminResolveDispute(req, res) {
 async function requestWithdrawal(req, res) {
   try {
     const amount = Number(req.body.amount);
-    if (!amount || amount < 10000) return fail(res, 400, "Minimal penarikan saldo adalah Rp 10.000");
+    if (!Number.isInteger(amount) || amount < 10000) {
+      return fail(res, 400, "Minimal penarikan saldo adalah Rp 10.000 (bilangan bulat)");
+    }
 
     const user = await userModel.findById(req.user.id);
     if (!isBankVerified(user)) {

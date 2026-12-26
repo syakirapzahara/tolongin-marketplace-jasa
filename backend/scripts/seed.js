@@ -266,7 +266,7 @@ async function seedCompletedOrders(conn, serviceIds, freelancerIds, clientIds) {
     const buyerId = clientIds[c.buyer];
     const amount = svc.price;
     const platformFee = Math.round(amount * 0.05);
-    const net = amount - platformFee;
+    const net = amount;
     seq += 1;
     const createdAt = daysAgo(Math.floor(Math.random() * 30) + 10);
     const completedAt = daysAgo(Math.floor(Math.random() * 8) + 1);

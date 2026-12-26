@@ -11,6 +11,7 @@ export function signToken(user) {
     name: fullName(user),
     role: user.role,
     ktp_status: user.ktp_status,
+    bank_status: user.bank_status,
     email_verified_at: user.email_verified_at,
     phone_verified_at: user.phone_verified_at,
     phone: user.phone,

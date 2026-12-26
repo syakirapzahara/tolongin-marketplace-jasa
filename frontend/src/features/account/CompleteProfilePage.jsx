@@ -88,7 +88,7 @@ function SetupForm() {
 
         <div style={{ textAlign: "center", marginBottom: "20px" }}>
           <h1 style={{ fontSize: "1.35rem", fontWeight: 900, color: "#0f172a", margin: "0 0 4px" }}>
-            Lengkapi Profil Kamu ✨
+            Lengkapi Profil Kamu
           </h1>
           <p style={{ color: "#64748b", fontSize: "0.825rem", fontWeight: 600, margin: 0 }}>
             Upload foto profil dan isi biodata singkat untuk mengaktifkan akun Anda di Tolongin.

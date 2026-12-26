@@ -6,6 +6,7 @@ import Alert from "../../components/Alert.jsx";
 import PortfolioFileView from "../../components/PortfolioFileView.jsx";
 import ConfirmModal from "../../components/ConfirmModal.jsx";
 import { VerifiedMark } from "../../components/CatalogCards.jsx";
+import { FileDocIcon } from "../../components/Icons.jsx";
 import { api } from "../../services/api.js";
 import { rupiah, timeAgo } from "../../utils/format.js";
 import { resolveUploadUrl } from "../../utils/media.js";
@@ -45,7 +46,7 @@ function MiniFolio({ items }) {
             {p.image_url ? (
               <img src={resolveUploadUrl(p.image_url)} alt="" />
             ) : (
-              <span>📄</span>
+              <span><FileDocIcon size={18} /></span>
             )}
             <strong>{p.title}</strong>
           </a>

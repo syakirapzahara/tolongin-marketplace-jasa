@@ -11,6 +11,7 @@ import { rupiah, orderStatusLabel, escrowLabel, submissionStatusLabel, orderTota
 import { getOrderFlowSteps, getOrderNextHint } from "../../utils/orderGuide.js";
 import PortfolioFileView from "../../components/PortfolioFileView.jsx";
 import { VerifiedMark } from "../../components/CatalogCards.jsx";
+import { FileDocIcon } from "../../components/Icons.jsx";
 import { resolveUploadUrl, getFirstCoverUrl, JASA_COVER_FALLBACK } from "../../utils/media.js";
 
 function OrderContent() {
@@ -214,10 +215,10 @@ function OrderContent() {
       {/* ── 2-COLUMN RESPONSIVE LAYOUT ── */}
       <div style={{ display: "grid", gridTemplateColumns: "1.18fr 0.82fr", gap: "20px", alignItems: "start" }}>
         
-        {/* 👈 LEFT COLUMN: Primary Actions (if any), Progress Stepper, Service Info */}
+        {/* LEFT COLUMN: Primary Actions (if any), Progress Stepper, Service Info */}
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
 
-          {/* 🌟 1. ACTION CARD AT TOP WHEN ACTION REQUIRED (ZERO SCROLL NEEDED) 🌟 */}
+          {/* 1. ACTION CARD AT TOP WHEN ACTION REQUIRED */}
 
           {/* Action Card: Review Submitted Work (Buyer) — hanya jika ada submission SUBMITTED */}
           {isBuyer && order.status === "IN_PROGRESS" && pendingSubmission && (
@@ -250,7 +251,7 @@ function OrderContent() {
                 {activeSubmissionFiles.length > 0 ? (
                   <div>
                     <span style={{ fontSize: "0.725rem", color: "#334155", fontWeight: 800, display: "block", marginBottom: "8px" }}>
-                      📥 LAMPIRAN FILE HASIL KERJA ({activeSubmissionFiles.length}):
+                      LAMPIRAN FILE HASIL KERJA ({activeSubmissionFiles.length}):
                     </span>
                     <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                       {activeSubmissionFiles.map((f) => (
@@ -480,7 +481,7 @@ function OrderContent() {
             </div>
           )}
 
-          {/* 🌟 2. CONNECTED TIMELINE PROGRESS STEPPER 🌟 */}
+          {/* 2. CONNECTED TIMELINE PROGRESS STEPPER */}
           {order.status !== "REJECTED" && order.status !== "CANCELLED" && (
             <div style={{ background: "#ffffff", borderRadius: "20px", padding: "18px 20px", border: "1px solid rgba(226, 232, 240, 0.9)", boxShadow: "0 8px 26px rgba(15, 23, 42, 0.04)" }}>
               <FlowSteps steps={flowSteps} />
@@ -536,7 +537,7 @@ function OrderContent() {
                       const href = resolveUploadUrl(p.file_url || p.image_url);
                       return (
                         <a key={p.id} className="ja-folio-item" href={href || `/profile/${hired.id}`} target={href ? "_blank" : undefined} rel="noreferrer">
-                          {p.image_url ? <img src={resolveUploadUrl(p.image_url)} alt="" /> : <span>📄</span>}
+                          {p.image_url ? <img src={resolveUploadUrl(p.image_url)} alt="" /> : <span><FileDocIcon size={18} /></span>}
                           <strong>{p.title}</strong>
                         </a>
                       );
@@ -553,7 +554,7 @@ function OrderContent() {
             </div>
           ) : null}
 
-          {/* 🌟 3. PROMINENT CARD: INFORMASI LISTING YANG DIPESAN 🌟 */}
+          {/* 3. PROMINENT CARD: INFORMASI LISTING YANG DIPESAN */}
           <div style={{ background: "#ffffff", borderRadius: "20px", padding: "20px", border: "1px solid rgba(226, 232, 240, 0.9)", boxShadow: "0 8px 26px rgba(15, 23, 42, 0.04)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
               <span style={{ fontSize: "0.7rem", fontWeight: 800, color: order.source === "JOB" ? "#7e22ce" : "#0284c7", background: order.source === "JOB" ? "rgba(147, 51, 234, 0.1)" : "rgba(2, 132, 199, 0.1)", padding: "3px 10px", borderRadius: "999px", textTransform: "uppercase", letterSpacing: "0.5px" }}>
@@ -649,7 +650,7 @@ function OrderContent() {
             )}
           </div>
 
-          {/* 🌟 4. EKSPEKTASI & PANDUAN LANGKAH SELANJUTNYA 🌟 */}
+          {/* 4. EKSPEKTASI & PANDUAN LANGKAH SELANJUTNYA */}
           {nextHint && (
             <div style={{ background: nextHint.tone === "warn" ? "#fffbe5" : "#f0f9ff", border: `1.5px solid ${nextHint.tone === "warn" ? "#fef08a" : "#bae6fd"}`, padding: "18px 20px", borderRadius: "18px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
@@ -668,7 +669,7 @@ function OrderContent() {
             </div>
           )}
 
-          {/* 🌟 5. CATATAN & BRIEF PEMBELI 🌟 */}
+          {/* 5. CATATAN & BRIEF PEMBELI */}
           {order.notes && (
             <div style={{ background: "#ffffff", borderRadius: "18px", padding: "16px 20px", border: "1px solid #e2e8f0" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "6px" }}>
@@ -784,7 +785,7 @@ function OrderContent() {
 
         </div>
 
-        {/* 👉 RIGHT COLUMN: Financial Summary & Order Meta Card */}
+        {/* RIGHT COLUMN: Financial Summary & Order Meta Card */}
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           
           {/* Financial Breakdown Card */}

@@ -6,6 +6,7 @@ import Loading from "../../components/Loading.jsx";
 import ConfirmModal from "../../components/ConfirmModal.jsx";
 import { api } from "../../services/api.js";
 import { rupiah, paymentStatusLabel } from "../../utils/format.js";
+import { CopyIcon, WalletIcon, ShieldCheckIcon, CheckCircleIcon } from "../../components/Icons.jsx";
 
 export default function GatewayPayPage() {
   const { code } = useParams();
@@ -14,6 +15,7 @@ export default function GatewayPayPage() {
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(true);
   const [paying, setPaying] = useState(false);
+  const [copiedVa, setCopiedVa] = useState(false);
   const [returnUrl, setReturnUrl] = useState(null);
 
   // Confirmation Modals State
@@ -145,7 +147,7 @@ export default function GatewayPayPage() {
             </Link>
           )}
           <h1 style={{ fontSize: "1.6rem", fontWeight: 900, color: "#0f172a", marginTop: "4px" }}>
-            💳 Gerbang Pembayaran Escrow
+            Gerbang Pembayaran Escrow
           </h1>
         </div>
 
@@ -208,12 +210,14 @@ export default function GatewayPayPage() {
                   <button
                     type="button"
                     onClick={() => {
-                      navigator.clipboard.writeText(`8808${String(tx.id).padStart(8, "0")}`);
-                      alert("Nomor Virtual Account tersalin!");
+                      navigator.clipboard?.writeText(`8808${String(tx.id).padStart(8, "0")}`);
+                      setCopiedVa(true);
+                      setTimeout(() => setCopiedVa(false), 2000);
                     }}
-                    style={{ marginTop: "10px", display: "inline-block", background: "#0284c7", color: "#fff", border: "none", borderRadius: "8px", padding: "6px 14px", fontSize: "0.775rem", fontWeight: 800, cursor: "pointer" }}
+                    style={{ marginTop: "10px", display: "inline-flex", alignItems: "center", gap: "6px", background: "#0284c7", color: "#fff", border: "none", borderRadius: "8px", padding: "6px 14px", fontSize: "0.775rem", fontWeight: 700, cursor: "pointer" }}
                   >
-                    📋 Salin Nomor VA
+                    <CopyIcon size={14} />
+                    {copiedVa ? "Tersalin" : "Salin Nomor VA"}
                   </button>
                 </div>
               </div>
@@ -221,7 +225,9 @@ export default function GatewayPayPage() {
 
             {tx.payment_method === "gopay" && (
               <div style={{ padding: "16px 0" }}>
-                <span style={{ fontSize: "2.5rem" }}>📱</span>
+                <div style={{ width: "52px", height: "52px", borderRadius: "14px", background: "#e0f2fe", color: "#0284c7", display: "inline-flex", alignItems: "center", justifyContent: "center", marginBottom: "8px" }}>
+                  <WalletIcon size={26} />
+                </div>
                 <h4 style={{ fontSize: "1.1rem", fontWeight: 900, color: "#0f172a", margin: "8px 0 4px" }}>
                   Pembayaran Instan GoPay
                 </h4>
@@ -257,8 +263,8 @@ export default function GatewayPayPage() {
             )}
 
             {tx.status === "PAID" && returnUrl && (
-              <a className="btn btn-primary" href={returnUrl} style={{ display: "block", marginTop: "16px", padding: "12px", borderRadius: "12px", fontWeight: 900, textDecoration: "none" }}>
-                ✔ Pembayaran Berhasil — Kembali ke Pesanan →
+              <a className="btn btn-primary" href={returnUrl} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px", width: "100%", marginTop: "16px", padding: "12px", borderRadius: "12px", fontWeight: 800, textDecoration: "none" }}>
+                <CheckCircleIcon size={17} /> Pembayaran Berhasil — Kembali ke Pesanan →
               </a>
             )}
           </div>
@@ -292,8 +298,9 @@ export default function GatewayPayPage() {
             </div>
 
             <div style={{ background: "#f0f9ff", border: "1.5px solid #bae6fd", borderRadius: "20px", padding: "18px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "#0369a1", fontWeight: 900, fontSize: "0.9rem", marginBottom: "6px" }}>
-                <span>🛡️ Jaminan Sistem Rekening Bersama</span>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "#0369a1", fontWeight: 800, fontSize: "0.9rem", marginBottom: "6px" }}>
+                <ShieldCheckIcon size={17} />
+                <span>Jaminan Sistem Rekening Bersama</span>
               </div>
               <p style={{ fontSize: "0.8rem", color: "#0c4a6e", margin: 0, lineHeight: 1.5 }}>
                 Uang Anda tidak langsung ditransfer ke penjual, melainkan ditahan di Rekening Bersama TolongIn. Dana baru dikirim ke penjual setelah Anda mengonfirmasi pekerjaan selesai.

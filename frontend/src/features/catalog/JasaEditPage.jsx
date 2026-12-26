@@ -44,10 +44,10 @@ function EditForm() {
   const [existingPortfolioUrl, setExistingPortfolioUrl] = useState("");
 
   const popularSkills = [
-    "🧹 Bersih Rumah", "🔧 Perbaikan AC", "🚚 Pindahan Rumah", "🛠️ Pertukangan Kayu",
-    "🚗 Cuci Mobil & Motor", "🔌 Kelistrikan", "👨‍🍳 Jasa Masak & Catering",
-    "💻 Logo Design", "🎨 UI/UX Figma", "✍️ Content Writer", "📷 Photo & Video Editing",
-    "📱 Mobile App", "📈 Digital Marketing", "🌐 Web Development"
+    "Bersih Rumah", "Perbaikan AC", "Pindahan Rumah", "Pertukangan Kayu",
+    "Cuci Mobil & Motor", "Kelistrikan", "Jasa Masak & Catering",
+    "Logo Design", "UI/UX Figma", "Content Writer", "Photo & Video Editing",
+    "Mobile App", "Digital Marketing", "Web Development"
   ];
 
   function parseCoverUrls(urlStr) {
@@ -192,7 +192,7 @@ function EditForm() {
     <div className="post-form-compact-container" style={{ maxWidth: "1080px", margin: "0 auto", padding: "10px 16px" }}>
       <div className="compact-form-header" style={{ marginBottom: "14px" }}>
         <Link to={`/jasa/${id}`} className="back-link-sm">← Kembali ke Detail Jasa</Link>
-        <h1 style={{ margin: "4px 0 0", fontSize: "1.5rem", fontWeight: 900, color: "#0f172a" }}>✏️ Edit Informasi Jasa</h1>
+        <h1 style={{ margin: "4px 0 0", fontSize: "1.5rem", fontWeight: 900, color: "#0f172a" }}>Edit Informasi Jasa</h1>
         <p className="compact-header-sub" style={{ color: "#334155", fontWeight: 600, fontSize: "0.875rem", margin: "4px 0 0" }}>
           Perbarui informasi, harga, serta media penawaran jasa kamu
         </p>
@@ -203,7 +203,7 @@ function EditForm() {
       <form onSubmit={submit} className="post-form-grid-layout" style={{ display: "grid", gridTemplateColumns: "1.15fr 1fr", gap: "16px" }}>
         {/* Left Column: Essential Info */}
         <div className="form-column-card" style={{ padding: "16px 20px" }}>
-          <h3 className="column-section-title" style={{ fontSize: "1rem", marginBottom: "12px" }}>📝 Informasi Utama Jasa</h3>
+          <h3 className="column-section-title" style={{ fontSize: "1rem", marginBottom: "12px" }}>Informasi Utama Jasa</h3>
 
           <div className="form-group-sm" style={{ marginBottom: "10px" }}>
             <label className="form-label-bold">Judul Jasa <span className="text-danger">*</span></label>
@@ -277,7 +277,7 @@ function EditForm() {
 
         {/* Right Column: Pricing, Multi Cover Gallery & Guidance */}
         <div className="form-column-card" style={{ padding: "16px 20px" }}>
-          <h3 className="column-section-title" style={{ fontSize: "1rem", marginBottom: "12px" }}>💰 Harga & Galeri Cover (1-10 Foto)</h3>
+          <h3 className="column-section-title" style={{ fontSize: "1rem", marginBottom: "12px" }}>Harga & Galeri Cover (1-10 Foto)</h3>
 
           <div className="form-group-sm" style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: "10px", marginBottom: "8px" }}>
             <div>
@@ -322,7 +322,7 @@ function EditForm() {
 
           {/* Seller Photo Guidance Box */}
           <div style={{ background: "#f0f9ff", border: "1.5px solid #bae6fd", padding: "8px 12px", borderRadius: "10px", marginBottom: "10px", fontSize: "0.775rem", color: "#0369a1" }}>
-            <strong style={{ display: "block", marginBottom: "3px" }}>💡 Panduan Foto Cover Jasa (Bisa 1 Sampai 10 Foto):</strong>
+            <strong style={{ display: "block", marginBottom: "3px" }}>Panduan Foto Cover Jasa (Bisa 1 Sampai 10 Foto):</strong>
             <ul style={{ margin: 0, paddingLeft: "14px", lineHeight: 1.35 }}>
               <li><strong>Jasa Digital:</strong> Mockup / screenshot hasil karya terbaik (Past Works).</li>
               <li><strong>Jasa Fisik:</strong> Foto pengerjaan nyata, seragam/alat kerja, atau contoh Before & After.</li>
@@ -369,7 +369,7 @@ function EditForm() {
               </div>
             ) : (
               <label htmlFor="multi-cover-input-edit" className="file-upload-dropzone" style={{ height: "70px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer", border: "2px dashed #0284c7", borderRadius: "10px", background: "#f0f9ff" }}>
-                <span style={{ fontSize: "0.85rem", fontWeight: 800, color: "#0284c7" }}>📷 Upload 1-10 Foto Cover Jasa</span>
+                <span style={{ fontSize: "0.85rem", fontWeight: 800, color: "#0284c7" }}>Unggah 1-10 Foto Cover Jasa</span>
                 <span style={{ fontSize: "0.725rem", color: "#0369a1" }}>Klik untuk memilih foto dari galeri Anda</span>
               </label>
             )}
@@ -395,7 +395,7 @@ function EditForm() {
           {/* Submit Action Group */}
           <div className="form-action-card-footer" style={{ marginTop: "10px" }}>
             <button type="submit" className="btn btn-primary btn-block btn-lg" style={{ padding: "10px 16px", fontSize: "0.95rem" }}>
-              💾 Simpan Perubahan Jasa
+              Simpan Perubahan Jasa
             </button>
             <Link to={`/jasa/${id}`} className="btn btn-block btn-sm" style={{ marginTop: "6px", textAlign: "center" }}>Batal</Link>
           </div>

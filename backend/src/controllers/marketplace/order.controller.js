@@ -418,10 +418,10 @@ async function approveWork(req, res) {
       orderId: order.id,
       actorId: req.user.id,
       note: `${fullName(req.user)} menyetujui bukti pengerjaan`,
+      submissionId: submission.id,
+      reviewNote: req.body.review_note || "",
     });
     if (!result.ok) return fail(res, result.status || 400, result.error);
-
-    await workSubmissionModel.updateStatus(submission.id, "APPROVED", req.body.review_note || "");
 
     res.json({ ok: true, already: !!result.already });
   } catch (error) {

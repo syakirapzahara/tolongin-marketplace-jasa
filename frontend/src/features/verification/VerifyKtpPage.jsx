@@ -98,10 +98,10 @@ function KtpForm() {
 
       <div className="post-form-grid-layout" style={{ gridTemplateColumns: "1.2fr 1fr" }}>
         <div className="form-column-card">
-          <h3 className="column-section-title">📄 Form Data & Dokumen KTP</h3>
+          <h3 className="column-section-title">Form Data & Dokumen KTP</h3>
 
           {hub.steps.ktp.rejectedReason && (
-            <Alert type="danger" style={{ marginBottom: "16px" }}>⚠️ Penolakan Sebelumnya: {hub.steps.ktp.rejectedReason}</Alert>
+            <Alert type="danger" style={{ marginBottom: "16px" }}>Penolakan Sebelumnya: {hub.steps.ktp.rejectedReason}</Alert>
           )}
 
           {errors.map((e) => <Alert key={e}>{e}</Alert>)}
@@ -209,7 +209,7 @@ function KtpForm() {
         </div>
 
         <div className="form-column-card">
-          <h3 className="column-section-title">📷 Ketentuan Foto KTP Valid</h3>
+          <h3 className="column-section-title">Ketentuan Foto KTP Valid</h3>
           <div className="help-box-content" style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "0.825rem", color: "#475569" }}>
             <div style={{ padding: "10px", background: "#f8fafc", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
               <strong style={{ color: "#0f172a" }}>✓ 4 Sudut KTP Terlihat Utuh</strong>

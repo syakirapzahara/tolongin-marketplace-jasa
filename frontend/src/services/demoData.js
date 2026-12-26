@@ -106,7 +106,7 @@ export function createInitialDemoState() {
       ktp_verified_at: daysAgoIso(120),
       email_verified_at: daysAgoIso(120),
       phone_verified_at: daysAgoIso(120),
-      wallet_balance: 855000,
+      wallet_balance: 500000,
       is_active: 1,
       is_banned: 0,
       created_at: daysAgoIso(145),
@@ -134,7 +134,7 @@ export function createInitialDemoState() {
       ktp_verified_at: daysAgoIso(110),
       email_verified_at: daysAgoIso(110),
       phone_verified_at: daysAgoIso(110),
-      wallet_balance: 620000,
+      wallet_balance: 300000,
       is_active: 1,
       is_banned: 0,
       created_at: daysAgoIso(132),
@@ -162,7 +162,7 @@ export function createInitialDemoState() {
       ktp_verified_at: daysAgoIso(95),
       email_verified_at: daysAgoIso(95),
       phone_verified_at: daysAgoIso(95),
-      wallet_balance: 2375000,
+      wallet_balance: 2500000,
       is_active: 1,
       is_banned: 0,
       created_at: daysAgoIso(115),
@@ -190,7 +190,7 @@ export function createInitialDemoState() {
       ktp_verified_at: daysAgoIso(90),
       email_verified_at: daysAgoIso(90),
       phone_verified_at: daysAgoIso(90),
-      wallet_balance: 480000,
+      wallet_balance: 240000,
       is_active: 1,
       is_banned: 0,
       created_at: daysAgoIso(108),
@@ -218,7 +218,7 @@ export function createInitialDemoState() {
       ktp_verified_at: daysAgoIso(85),
       email_verified_at: daysAgoIso(85),
       phone_verified_at: daysAgoIso(85),
-      wallet_balance: 720000,
+      wallet_balance: 85000,
       is_active: 1,
       is_banned: 0,
       created_at: daysAgoIso(100),
@@ -246,7 +246,7 @@ export function createInitialDemoState() {
       ktp_verified_at: daysAgoIso(75),
       email_verified_at: daysAgoIso(75),
       phone_verified_at: daysAgoIso(75),
-      wallet_balance: 540000,
+      wallet_balance: 200000,
       is_active: 1,
       is_banned: 0,
       created_at: daysAgoIso(92),
@@ -274,7 +274,7 @@ export function createInitialDemoState() {
       ktp_verified_at: daysAgoIso(70),
       email_verified_at: daysAgoIso(70),
       phone_verified_at: daysAgoIso(70),
-      wallet_balance: 522500,
+      wallet_balance: 550000,
       is_active: 1,
       is_banned: 0,
       created_at: daysAgoIso(84),
@@ -302,7 +302,7 @@ export function createInitialDemoState() {
       ktp_verified_at: daysAgoIso(65),
       email_verified_at: daysAgoIso(65),
       phone_verified_at: daysAgoIso(65),
-      wallet_balance: 760000,
+      wallet_balance: 0,
       is_active: 1,
       is_banned: 0,
       created_at: daysAgoIso(78),
@@ -918,7 +918,7 @@ export function createInitialDemoState() {
     const svc = services.find((s) => s.id === spec.svc);
     const amount = svc.price;
     const platform_fee = Math.round(amount * 0.05);
-    const seller_net_amount = amount - platform_fee;
+    const seller_net_amount = amount;
     const created_at = daysAgoIso(spec.days + 4);
     const completed_at = daysAgoIso(spec.days);
     const orderNumber = `TLG-${String(spec.id).padStart(5, "0")}`;
@@ -996,7 +996,7 @@ export function createInitialDemoState() {
     buyer_note: "Untuk akun IG kedai kopi baru kami, nuansa krem & hijau sage. Nanti foto produk saya kirim di chat.",
     amount: svc2.price,
     platform_fee: Math.round(svc2.price * 0.05),
-    seller_net_amount: svc2.price - Math.round(svc2.price * 0.05),
+    seller_net_amount: svc2.price,
     status: "IN_PROGRESS",
     escrow: "HELD",
     completed_at: null,
@@ -1031,7 +1031,7 @@ export function createInitialDemoState() {
     buyer_note: "Halaman checkout di mobile sering kepotong dan loading katalog produk agak lambat.",
     amount: svc6.price,
     platform_fee: Math.round(svc6.price * 0.05),
-    seller_net_amount: svc6.price - Math.round(svc6.price * 0.05),
+    seller_net_amount: svc6.price,
     status: "ACCEPTED",
     escrow: "UNPAID",
     completed_at: null,
@@ -1254,7 +1254,7 @@ export function createInitialDemoState() {
   const reports = [];
 
   return {
-    version: 1,
+    version: 2,
     currentUserId: null,
     users,
     services,

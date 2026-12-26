@@ -8,6 +8,7 @@ import ProtectedRoute from "../../components/ProtectedRoute.jsx";
 import { api } from "../../services/api.js";
 import { rupiah, orderTotal } from "../../utils/format.js";
 import { ChatIcon } from "../../components/BellIcon.jsx";
+import { ShieldCheckIcon } from "../../components/Icons.jsx";
 
 function SewaForm() {
   const { id } = useParams();
@@ -80,7 +81,7 @@ function SewaForm() {
           <Link to={`/jasa/${id}`} className="back-link" style={{ color: "#0284c7", fontWeight: 800, textDecoration: "none", fontSize: "0.875rem" }}>
             ← Kembali ke Detail Jasa
           </Link>
-          <h1 style={{ fontSize: "1.6rem", fontWeight: 900, color: "#0f172a", marginTop: "8px" }}>🛒 Form Pengajuan Pesanan Jasa</h1>
+          <h1 style={{ fontSize: "1.6rem", fontWeight: 900, color: "#0f172a", marginTop: "8px" }}>Form Pengajuan Pesanan Jasa</h1>
           <span style={{ color: "#64748b", fontWeight: 600, fontSize: "0.9rem" }}>{data.title}</span>
         </div>
 
@@ -89,7 +90,7 @@ function SewaForm() {
         <form onSubmit={submit}>
           <div style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: "24px", alignItems: "start" }}>
             <div className="panel" style={{ borderRadius: "20px", padding: "24px", background: "#ffffff", border: "1.5px solid #e2e8f0" }}>
-              <h3 style={{ fontSize: "1.05rem", fontWeight: 800, color: "#0f172a", marginBottom: "12px" }}>📝 Catatan & Instruksi Kebutuhan Proyek</h3>
+              <h3 style={{ fontSize: "1.05rem", fontWeight: 800, color: "#0f172a", marginBottom: "12px" }}>Catatan & Instruksi Kebutuhan Proyek</h3>
               <p style={{ fontSize: "0.85rem", color: "#64748b", marginBottom: "16px" }}>
                 Jelaskan secara rinci kebutuhan, referensi, atau instruksi khusus agar freelancer dapat langsung memproses pesanan Anda.
               </p>
@@ -107,7 +108,7 @@ function SewaForm() {
 
               <div style={{ display: "flex", gap: "12px", marginTop: "20px" }}>
                 <button type="submit" className="btn btn-primary" style={{ flex: 1, padding: "12px 20px", fontSize: "0.95rem", fontWeight: 800, borderRadius: "12px" }}>
-                  🚀 Kirim Pesanan Sekarang
+                  Kirim Pesanan Sekarang
                 </button>
                 <Link to={`/jasa/${id}`} className="btn" style={{ padding: "12px 20px", borderRadius: "12px", background: "#f1f5f9", color: "#475569" }}>
                   Batal
@@ -117,7 +118,7 @@ function SewaForm() {
 
             <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
               <div className="panel" style={{ borderRadius: "20px", padding: "20px", background: "#ffffff", border: "1.5px solid #e2e8f0" }}>
-                <h3 style={{ fontSize: "1rem", fontWeight: 800, color: "#0f172a", marginBottom: "14px" }}>💳 Ringkasan Biaya Escrow</h3>
+                <h3 style={{ fontSize: "1rem", fontWeight: 800, color: "#0f172a", marginBottom: "14px" }}>Ringkasan Biaya Escrow</h3>
                 <div style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "0.875rem" }}>
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
                     <span style={{ color: "#64748b" }}>Harga Jasa</span>
@@ -136,12 +137,13 @@ function SewaForm() {
               </div>
 
               <div style={{ background: "#f0f9ff", border: "1.5px solid #bae6fd", borderRadius: "20px", padding: "18px" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "10px", color: "#0369a1", fontWeight: 800, fontSize: "0.9rem", marginBottom: "8px" }}>
-                  <span>🛡️ Garansi Keamanan Escrow</span>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "#0369a1", fontWeight: 800, fontSize: "0.9rem", marginBottom: "8px" }}>
+                  <ShieldCheckIcon size={17} />
+                  <span>Garansi Keamanan Escrow</span>
                 </div>
                 <ul style={{ margin: 0, paddingLeft: "1.1rem", fontSize: "0.8rem", color: "#0c4a6e", lineHeight: 1.5 }}>
-                  <li>Pesanan dikirim langsung ke penjual untuk ditinjau (max 24 jam).</li>
-                  <li>Uang Anda **ditahan aman oleh platform** hingga Anda menyetujui hasil pekerjaan.</li>
+                  <li>Pesanan dikirim langsung ke penjual untuk ditinjau (maks 24 jam).</li>
+                  <li>Uang Anda <strong>ditahan aman oleh platform</strong> hingga Anda menyetujui hasil pekerjaan.</li>
                   <li>Jika penjual menolak, Anda tidak dikenakan biaya apapun.</li>
                 </ul>
               </div>

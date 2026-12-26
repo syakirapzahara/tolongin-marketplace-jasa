@@ -9,7 +9,7 @@
 
 import { DEMO_CATEGORIES, DEMO_PASSWORD, createInitialDemoState } from "./demoData.js";
 
-const STORAGE_KEY = "tolongin_demo_state_v1";
+const STORAGE_KEY = "tolongin_demo_state_v2";
 
 const PAYMENT_METHODS = {
   qris: "QRIS",
@@ -25,7 +25,7 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && parsed.version === 1 && Array.isArray(parsed.users) && Array.isArray(parsed.services)) {
+      if (parsed && parsed.version === 2 && Array.isArray(parsed.users) && Array.isArray(parsed.services)) {
         memoryState = parsed;
         return memoryState;
       }
@@ -742,6 +742,8 @@ export const mockApi = {
     const svc = state.services.find((s) => Number(s.id) === Number(id) && !s.deleted_at);
     if (!svc) throw apiError("Jasa tidak ditemukan", { status: 404 });
     if (Number(svc.seller_id) !== Number(me.id)) throw apiError("Bukan jasa milik kamu", { status: 403 });
+    const locks = jasaLocks(state, svc.id);
+    if (!locks.can_edit) throw apiError(locks.lock_reason || "Jasa sedang terkunci oleh pesanan aktif", { status: 400 });
 
     const title = String(fd.get("judul_jasa") || "").trim();
     const description = String(fd.get("deskripsi") || "").trim();
@@ -830,7 +832,7 @@ export const mockApi = {
       buyer_note: String(body.catatan || "").trim(),
       amount: svc.price,
       platform_fee: fee,
-      seller_net_amount: svc.price - fee,
+      seller_net_amount: svc.price,
       status: "PENDING",
       escrow: "UNPAID",
       completed_at: null,
@@ -993,7 +995,8 @@ export const mockApi = {
     const job = state.jobs.find((j) => Number(j.id) === Number(id));
     if (!job) throw apiError("Lowongan tidak ditemukan", { status: 404 });
     if (Number(job.buyer_id) !== Number(me.id)) throw apiError("Bukan lowongan milik kamu", { status: 403 });
-    if (job.status !== "OPEN") throw apiError("Lowongan yang sudah ditutup tidak bisa diedit");
+    const locks = jobLocks(state, job);
+    if (!locks.can_edit) throw apiError(locks.lock_reason || "Lowongan tidak bisa diedit", { status: 400 });
 
     job.title = String(body.judul_lowongan || job.title).trim();
     job.description = String(body.deskripsi || job.description).trim();
@@ -1064,11 +1067,22 @@ export const mockApi = {
     const job = state.jobs.find((j) => Number(j.id) === Number(id));
     if (!job) throw apiError("Lowongan tidak ditemukan", { status: 404 });
     if (Number(job.buyer_id) === Number(me.id)) throw apiError("Tidak bisa melamar lowongan sendiri");
+    if (job.status !== "OPEN" || Number(job.is_active) === 0) {
+      throw apiError("Lowongan ini sudah tidak menerima lamaran");
+    }
 
     const proposedPrice = parsePrice(fd.get("proposed_price"));
     const coverLetter = String(fd.get("catatan") || "").trim();
     const estimatedDays = parseInt(fd.get("estimated_days"), 10) || 1;
     if (!proposedPrice) throw apiError("Penawaran harga wajib diisi");
+    const minBid = Math.round(Number(job.budget || 0) * 0.5);
+    const maxBid = Math.round(Number(job.budget || 0) * 1.5);
+    if (job.budget && (proposedPrice < minBid || proposedPrice > maxBid)) {
+      throw apiError(`Penawaran harga harus berada di antara 50%–150% anggaran (Rp ${minBid.toLocaleString("id-ID")} – Rp ${maxBid.toLocaleString("id-ID")})`);
+    }
+    if (Number(job.is_urgent) === 1 && estimatedDays !== 1) {
+      throw apiError("Lowongan mendesak wajib diselesaikan dalam 1 hari");
+    }
     if (coverLetter.length < 20) throw apiError("Cover letter minimal 20 karakter");
 
     const already = state.applications.some(
@@ -1350,6 +1364,10 @@ export const mockApi = {
       .filter((w) => w.status === "PENDING")
       .reduce((s, w) => s + Number(w.amount || 0), 0);
 
+    const fromBuyerRefunds = ordersAsBuyer
+      .filter((o) => o.escrow === "REFUNDED")
+      .reduce((s, o) => s + Number(o.amount || 0) + Number(o.platform_fee || 0), 0);
+
     return {
       ok: true,
       ordersAsBuyer,
@@ -1366,9 +1384,9 @@ export const mockApi = {
         awaitingPayment: unpaidOrders.reduce((s, o) => s + Number(o.seller_net_amount || 0), 0),
         awaitingPaymentCount: unpaidOrders.length,
         availableBalance: Number(me.wallet_balance || 0),
-        sellerEarningsAvailable: Number(me.wallet_balance || 0),
+        sellerEarningsAvailable: Math.max(0, Number(me.wallet_balance || 0) - fromBuyerRefunds),
         fromSellerPayouts: totalReceived,
-        fromBuyerRefunds: 0,
+        fromBuyerRefunds,
         totalSpent,
         pendingWithdrawalTotal,
         bankMasked: me.bank_account_number ? `****${String(me.bank_account_number).slice(-4)}` : null,
@@ -1516,9 +1534,20 @@ export const mockApi = {
     const me = requireUser(state);
     const order = state.orders.find((o) => Number(o.id) === Number(id));
     if (!order || Number(order.seller_id) !== Number(me.id)) throw apiError("Tidak boleh akses", { status: 403 });
+    if (order.status !== "PENDING") throw apiError("Status sudah diproses");
     if (String(reason || "").trim().length < 5) throw apiError("Alasan penolakan minimal 5 karakter");
     order.status = "REJECTED";
     order.cancel_reason = String(reason).trim();
+    pushNotification(state, {
+      userId: order.buyer_id,
+      actorId: me.id,
+      type: "ORDER_REJECTED",
+      title: "Pesanan ditolak penjual",
+      message: `${fullName(me)} menolak "${order.title}": ${order.cancel_reason}`,
+      linkUrl: `/orders/${order.id}`,
+      referenceType: "order",
+      referenceId: order.id,
+    });
     saveState(state);
     return { ok: true };
   },
@@ -1528,8 +1557,38 @@ export const mockApi = {
     const me = requireUser(state);
     const order = state.orders.find((o) => Number(o.id) === Number(id));
     if (!order || Number(order.buyer_id) !== Number(me.id)) throw apiError("Tidak boleh akses", { status: 403 });
+    const canCancel = order.status === "PENDING" || (order.status === "ACCEPTED" && order.escrow === "UNPAID");
+    if (!canCancel) throw apiError("Pesanan yang sudah dibayar tidak bisa dibatalkan langsung");
+
     order.status = "CANCELLED";
     order.cancel_reason = String(reason || "Dibatalkan oleh pembeli").trim();
+
+    for (const p of state.payments) {
+      if (Number(p.order_id) === Number(order.id) && p.status === "PENDING") {
+        p.status = "EXPIRED";
+      }
+    }
+    for (const tx of state.gatewayTransactions) {
+      if (Number(tx.order_id) === Number(order.id) && tx.status === "PENDING") {
+        tx.status = "EXPIRED";
+      }
+    }
+    if (order.source === "JOB" && order.job_id) {
+      const job = state.jobs.find((j) => Number(j.id) === Number(order.job_id));
+      if (job && ["FILLED", "CLOSED", "OPEN"].includes(job.status)) {
+        job.status = "OPEN";
+        job.is_active = 1;
+      }
+      if (order.application_id) {
+        const app = state.applications.find((a) => Number(a.id) === Number(order.application_id));
+        if (app && app.status === "ACCEPTED") {
+          app.status = "REJECTED";
+          app.reject_kind = "AUTO_EXPIRED";
+          app.reject_reason = "Pembeli membatalkan pesanan sebelum membayar.";
+        }
+      }
+    }
+
     saveState(state);
     return { ok: true };
   },
@@ -1539,6 +1598,20 @@ export const mockApi = {
     const me = requireUser(state);
     const raw = state.orders.find((o) => Number(o.id) === Number(id));
     if (!raw || Number(raw.buyer_id) !== Number(me.id)) throw apiError("Pesanan tidak ditemukan", { status: 404 });
+    if (raw.status !== "ACCEPTED" || raw.escrow !== "UNPAID") {
+      throw apiError("Pesanan ini tidak sedang menunggu pembayaran");
+    }
+    const pendingPayment = state.payments.find(
+      (p) => Number(p.order_id) === Number(raw.id) && p.status === "PENDING" && p.gateway_transaction_code,
+    );
+    if (pendingPayment) {
+      const tx = state.gatewayTransactions.find(
+        (t) => t.transaction_code === pendingPayment.gateway_transaction_code && t.status === "PENDING",
+      );
+      if (tx) {
+        return { ok: true, redirectUrl: `/gateway/pay/${tx.transaction_code}` };
+      }
+    }
     return { ok: true, order: enrichOrder(state, raw), methods: PAYMENT_METHODS };
   },
 
@@ -1547,6 +1620,22 @@ export const mockApi = {
     const me = requireUser(state);
     const raw = state.orders.find((o) => Number(o.id) === Number(id));
     if (!raw || Number(raw.buyer_id) !== Number(me.id)) throw apiError("Pesanan tidak ditemukan", { status: 404 });
+    if (raw.status !== "ACCEPTED" || raw.escrow !== "UNPAID") {
+      throw apiError("Pesanan ini tidak sedang menunggu pembayaran");
+    }
+    if (!PAYMENT_METHODS[method]) throw apiError("Metode pembayaran tidak valid");
+
+    const existingPending = state.payments.find(
+      (p) => Number(p.order_id) === Number(raw.id) && p.status === "PENDING" && p.gateway_transaction_code,
+    );
+    if (existingPending) {
+      const existingTx = state.gatewayTransactions.find(
+        (t) => t.transaction_code === existingPending.gateway_transaction_code && t.status === "PENDING",
+      );
+      if (existingTx) {
+        return { ok: true, redirectUrl: `/gateway/pay/${existingTx.transaction_code}`, transactionCode: existingTx.transaction_code };
+      }
+    }
 
     const total = Number(raw.amount) + Number(raw.platform_fee);
     const txId = nextId(state, "gatewayTx");
@@ -1590,7 +1679,16 @@ export const mockApi = {
     const me = requireUser(state);
     const order = state.orders.find((o) => Number(o.id) === Number(id));
     if (!order || Number(order.seller_id) !== Number(me.id)) throw apiError("Tidak boleh akses", { status: 403 });
+    if (order.status !== "IN_PROGRESS" || order.escrow !== "HELD") {
+      throw apiError("Pesanan tidak dalam tahap pengerjaan");
+    }
     const prev = state.workSubmissions.filter((s) => Number(s.order_id) === Number(order.id));
+    if (prev.some((s) => s.status === "SUBMITTED")) {
+      throw apiError("Masih ada pengiriman bukti yang sedang ditinjau pembeli");
+    }
+    if (prev.length >= 3) {
+      throw apiError("Batas pengiriman bukti pengerjaan (3x) sudah tercapai");
+    }
     const proofFiles = fd.getAll("proof_files").filter((f) => f && typeof f === "object");
     const files = [];
     for (const f of proofFiles.slice(0, 3)) {
@@ -1622,26 +1720,43 @@ export const mockApi = {
     const me = requireUser(state);
     const order = state.orders.find((o) => Number(o.id) === Number(id));
     if (!order || Number(order.buyer_id) !== Number(me.id)) throw apiError("Tidak boleh akses", { status: 403 });
-    const latest = state.workSubmissions.find((s) => Number(s.order_id) === Number(order.id) && s.status === "SUBMITTED");
-    if (latest) {
-      latest.status = "APPROVED";
-      latest.review_note = reviewNote || "";
+    if (order.status === "COMPLETED" && order.escrow === "RELEASED") {
+      return { ok: true, already: true };
     }
+    if (order.status !== "IN_PROGRESS" || order.escrow !== "HELD") {
+      throw apiError("Status pesanan tidak valid untuk persetujuan");
+    }
+    const latest = state.workSubmissions.find((s) => Number(s.order_id) === Number(order.id) && s.status === "SUBMITTED");
+    if (!latest) throw apiError("Belum ada bukti pekerjaan yang perlu disetujui");
+
+    latest.status = "APPROVED";
+    latest.review_note = reviewNote || "";
     order.status = "COMPLETED";
     order.escrow = "RELEASED";
     order.completed_at = new Date().toISOString();
+    const payoutAmount = Number(order.seller_net_amount || order.amount || 0);
     const seller = state.users.find((u) => Number(u.id) === Number(order.seller_id));
-    if (seller) seller.wallet_balance = Number(seller.wallet_balance || 0) + Number(order.seller_net_amount || 0);
+    if (seller) seller.wallet_balance = Number(seller.wallet_balance || 0) + payoutAmount;
     state.payouts.unshift({
       id: nextId(state, "payout"),
       order_id: order.id,
       seller_id: order.seller_id,
-      amount: order.seller_net_amount,
+      amount: payoutAmount,
       gateway: "MOCK_TRANSFER",
       gateway_id: `PAYOUT-${order.id}`,
       status: "PAID",
       paid_at: order.completed_at,
       created_at: order.completed_at,
+    });
+    pushNotification(state, {
+      userId: order.seller_id,
+      actorId: me.id,
+      type: "ORDER_COMPLETED",
+      title: "Pesanan selesai — dana masuk",
+      message: `Rp ${payoutAmount.toLocaleString("id-ID")} sudah masuk ke saldo kamu.`,
+      linkUrl: "/dashboard#pendapatan",
+      referenceType: "order",
+      referenceId: order.id,
     });
     saveState(state);
     return { ok: true };
@@ -1652,11 +1767,17 @@ export const mockApi = {
     const me = requireUser(state);
     const order = state.orders.find((o) => Number(o.id) === Number(id));
     if (!order || Number(order.buyer_id) !== Number(me.id)) throw apiError("Tidak boleh akses", { status: 403 });
-    const latest = state.workSubmissions.find((s) => Number(s.order_id) === Number(order.id) && s.status === "SUBMITTED");
-    if (latest) {
-      latest.status = "REVISION_REQUESTED";
-      latest.review_note = String(reviewNote || "Mohon disesuaikan kembali.");
+    if (order.status !== "IN_PROGRESS" || order.escrow !== "HELD") {
+      throw apiError("Status pesanan tidak valid");
     }
+    const allSubs = state.workSubmissions.filter((s) => Number(s.order_id) === Number(order.id));
+    const latest = allSubs.find((s) => s.status === "SUBMITTED");
+    if (!latest) throw apiError("Belum ada bukti yang perlu direvisi");
+    if (allSubs.length >= 3) {
+      throw apiError("Batas revisi (3x) sudah tercapai. Setujui hasil kerja atau ajukan sengketa.");
+    }
+    latest.status = "REVISION_REQUESTED";
+    latest.review_note = String(reviewNote || "Mohon disesuaikan kembali.");
     saveState(state);
     return { ok: true };
   },
@@ -1666,14 +1787,25 @@ export const mockApi = {
     const me = requireUser(state);
     const order = state.orders.find((o) => Number(o.id) === Number(id));
     if (!order) throw apiError("Pesanan tidak ditemukan", { status: 404 });
-    const revieweeId = Number(order.buyer_id) === Number(me.id) ? order.seller_id : order.buyer_id;
+    const isBuyer = Number(order.buyer_id) === Number(me.id);
+    const isSeller = Number(order.seller_id) === Number(me.id);
+    if (!isBuyer && !isSeller) throw apiError("Tidak boleh mengakses pesanan ini", { status: 403 });
+    if (order.status !== "COMPLETED") throw apiError("Ulasan hanya bisa dikirim setelah pesanan selesai");
+    const comment = String(body.comment || "").trim();
+    if (!comment) throw apiError("Komentar ulasan wajib diisi");
+    const dup = state.reviews.some(
+      (r) => Number(r.order_id) === Number(order.id) && Number(r.reviewer_id) === Number(me.id),
+    );
+    if (dup) throw apiError("Kamu sudah memberikan ulasan untuk pesanan ini");
+
+    const revieweeId = isBuyer ? order.seller_id : order.buyer_id;
     state.reviews.unshift({
       id: nextId(state, "review"),
       order_id: order.id,
       reviewer_id: me.id,
       reviewee_id: revieweeId,
-      rating: Math.max(1, Math.min(5, Number(body.rating) || 5)),
-      comment: String(body.comment || "").trim(),
+      rating: Math.max(1, Math.min(5, Math.round(Number(body.rating) || 5))),
+      comment,
       created_at: new Date().toISOString(),
     });
     saveState(state);
@@ -1687,6 +1819,9 @@ export const mockApi = {
     if (!app) throw apiError("Lamaran tidak ditemukan", { status: 404 });
     const job = state.jobs.find((j) => Number(j.id) === Number(app.job_id));
     if (!job || Number(job.buyer_id) !== Number(me.id)) throw apiError("Tidak boleh akses", { status: 403 });
+    if (app.status !== "PENDING" || job.status !== "OPEN") {
+      throw apiError("Lamaran atau lowongan sudah diproses");
+    }
 
     app.status = "ACCEPTED";
     job.status = "FILLED";
@@ -1713,7 +1848,7 @@ export const mockApi = {
       buyer_note: app.cover_letter,
       amount: app.proposed_price,
       platform_fee: fee,
-      seller_net_amount: app.proposed_price - fee,
+      seller_net_amount: app.proposed_price,
       status: "ACCEPTED",
       escrow: "UNPAID",
       completed_at: null,
@@ -2147,11 +2282,20 @@ export const mockApi = {
 
   async orderDispute(id, reason) {
     const state = loadState();
-    requireUser(state);
+    const me = requireUser(state);
     const order = state.orders.find((o) => Number(o.id) === Number(id));
     if (!order) throw apiError("Pesanan tidak ditemukan", { status: 404 });
+    if (Number(order.buyer_id) !== Number(me.id) && Number(order.seller_id) !== Number(me.id)) {
+      throw apiError("Tidak boleh mengakses pesanan ini", { status: 403 });
+    }
+    if (order.status !== "IN_PROGRESS" || order.escrow !== "HELD") {
+      throw apiError("Sengketa hanya bisa diajukan saat pekerjaan berlangsung dengan dana di escrow");
+    }
+    const cleanReason = String(reason || "").trim();
+    if (cleanReason.length < 10) throw apiError("Jelaskan alasan sengketa minimal 10 karakter");
     order.status = "DISPUTED";
-    order.dispute_reason = String(reason || "").trim();
+    order.dispute_reason = cleanReason;
+    order.cancel_reason = cleanReason;
     saveState(state);
     return { ok: true };
   },
@@ -2160,7 +2304,12 @@ export const mockApi = {
     const state = loadState();
     const me = requireUser(state);
     const amt = Number(amount);
-    if (!amt || amt < 10000) throw apiError("Minimal penarikan Rp 10.000");
+    if (!Number.isInteger(amt) || amt < 10000) {
+      throw apiError("Minimal penarikan saldo adalah Rp 10.000 (bilangan bulat)");
+    }
+    if (!isBankVerified(me)) {
+      throw apiError("Rekening bank harus diverifikasi admin sebelum penarikan");
+    }
     if (amt > Number(me.wallet_balance || 0)) throw apiError("Saldo tidak mencukupi");
     me.wallet_balance = Number(me.wallet_balance || 0) - amt;
     state.withdrawals.unshift({
@@ -2283,10 +2432,16 @@ export const mockApi = {
     requireAdmin(state);
     const u = state.users.find((x) => Number(x.id) === Number(id));
     if (!u) throw apiError("Pengguna tidak ditemukan", { status: 404 });
+    const isBan = typeof payload === "object" && payload?.action_type === "BAN_ACCOUNT";
+    const reasonText = typeof payload === "string" ? payload : payload?.reason || "Ditolak admin";
     u.ktp_status = "REJECTED";
-    u.ktp_rejected_reason = typeof payload === "string" ? payload : payload?.reason || "Ditolak admin";
+    u.ktp_rejected_reason = isBan ? `BANNED: ${reasonText}` : reasonText;
+    if (isBan) {
+      u.is_active = 0;
+      u.is_banned = 1;
+    }
     saveState(state);
-    return { ok: true };
+    return { ok: true, is_banned: isBan };
   },
 
   async adminBank() {
@@ -2327,23 +2482,111 @@ export const mockApi = {
 
   async adminResolveDispute(id, outcome, note) {
     const state = loadState();
-    requireAdmin(state);
+    const admin = requireAdmin(state);
     const order = state.orders.find((o) => Number(o.id) === Number(id));
     if (!order) throw apiError("Pesanan tidak ditemukan", { status: 404 });
-    if (outcome === "RELEASE_SELLER") {
+    if (order.status !== "DISPUTED") {
+      throw apiError("Pesanan bukan dalam status sengketa");
+    }
+
+    const cleanNote = String(note || "").trim();
+    if (outcome === "RELEASE" || outcome === "RELEASE_SELLER") {
+      const payoutAmount = Number(order.seller_net_amount || order.amount || 0);
       order.status = "COMPLETED";
       order.escrow = "RELEASED";
+      order.completed_at = new Date().toISOString();
+      order.dispute_note = cleanNote;
       const seller = state.users.find((u) => Number(u.id) === Number(order.seller_id));
-      if (seller) seller.wallet_balance = Number(seller.wallet_balance || 0) + Number(order.seller_net_amount || 0);
-    } else {
+      if (seller) seller.wallet_balance = Number(seller.wallet_balance || 0) + payoutAmount;
+      if (!state.payouts.some((p) => Number(p.order_id) === Number(order.id))) {
+        state.payouts.unshift({
+          id: nextId(state, "payout"),
+          order_id: order.id,
+          seller_id: order.seller_id,
+          amount: payoutAmount,
+          gateway: "MOCK_TRANSFER",
+          gateway_id: `PAYOUT-${order.id}`,
+          status: "PAID",
+          paid_at: order.completed_at,
+          created_at: order.completed_at,
+        });
+      }
+      pushNotification(state, {
+        userId: order.seller_id,
+        actorId: admin.id,
+        type: "ORDER_COMPLETED",
+        title: "Sengketa selesai — dana masuk",
+        message: `Rp ${payoutAmount.toLocaleString("id-ID")} sudah masuk ke saldo kamu.`,
+        linkUrl: "/dashboard#pendapatan",
+        referenceType: "order",
+        referenceId: order.id,
+      });
+      pushNotification(state, {
+        userId: order.buyer_id,
+        actorId: admin.id,
+        type: "DISPUTE_RESOLVED",
+        title: "Komplain selesai — dana dicairkan ke penjual",
+        message: `Admin meninjau sengketa pesanan ${order.order_number} dan mencairkan dana ke penjual.`,
+        linkUrl: `/orders/${order.id}`,
+        referenceType: "order",
+        referenceId: order.id,
+      });
+      saveState(state);
+      return { ok: true };
+    }
+
+    if (outcome === "REFUND") {
+      const refundAmount = Number(order.amount || 0) + Number(order.platform_fee || 0);
       order.status = "CANCELLED";
       order.escrow = "REFUNDED";
+      order.cancelled_at = new Date().toISOString();
+      order.cancel_reason = `Resolusi Admin: Refund. ${cleanNote}`.trim();
+      order.dispute_note = cleanNote;
+
       const buyer = state.users.find((u) => Number(u.id) === Number(order.buyer_id));
-      if (buyer) buyer.wallet_balance = Number(buyer.wallet_balance || 0) + Number(order.amount || 0);
+      if (buyer) buyer.wallet_balance = Number(buyer.wallet_balance || 0) + refundAmount;
+
+      if (order.source === "JOB" && order.job_id) {
+        const job = state.jobs.find((j) => Number(j.id) === Number(order.job_id));
+        if (job && ["FILLED", "CLOSED", "OPEN"].includes(job.status)) {
+          job.status = "OPEN";
+          job.is_active = 1;
+        }
+        if (order.application_id) {
+          const app = state.applications.find((a) => Number(a.id) === Number(order.application_id));
+          if (app && app.status === "ACCEPTED") {
+            app.status = "REJECTED";
+            app.reject_kind = "AUTO_EXPIRED";
+            app.reject_reason = "Sengketa diputuskan refund oleh admin.";
+          }
+        }
+      }
+
+      pushNotification(state, {
+        userId: order.buyer_id,
+        actorId: admin.id,
+        type: "DISPUTE_RESOLVED",
+        title: "Dana dikembalikan ke saldo",
+        message: `Rp ${refundAmount.toLocaleString("id-ID")} untuk pesanan ${order.order_number} sudah masuk ke saldo wallet kamu.`,
+        linkUrl: `/orders/${order.id}`,
+        referenceType: "order",
+        referenceId: order.id,
+      });
+      pushNotification(state, {
+        userId: order.seller_id,
+        actorId: admin.id,
+        type: "DISPUTE_RESOLVED",
+        title: "Sengketa: dana dikembalikan ke pembeli",
+        message: `Admin merefund pesanan ${order.order_number}. Escrow tidak dicairkan ke kamu.`,
+        linkUrl: `/orders/${order.id}`,
+        referenceType: "order",
+        referenceId: order.id,
+      });
+      saveState(state);
+      return { ok: true, refundAmount };
     }
-    order.dispute_note = String(note || "");
-    saveState(state);
-    return { ok: true };
+
+    throw apiError("Outcome harus REFUND atau RELEASE");
   },
 
   async adminWithdrawals() {
@@ -2363,6 +2606,7 @@ export const mockApi = {
     requireAdmin(state);
     const w = state.withdrawals.find((x) => Number(x.id) === Number(id));
     if (!w) throw apiError("Penarikan tidak ditemukan", { status: 404 });
+    if (w.status !== "PENDING") throw apiError("Penarikan sudah diproses sebelumnya");
     w.status = "APPROVED";
     w.note = String(note || "Disetujui");
     w.processed_at = new Date().toISOString();
@@ -2375,6 +2619,7 @@ export const mockApi = {
     requireAdmin(state);
     const w = state.withdrawals.find((x) => Number(x.id) === Number(id));
     if (!w) throw apiError("Penarikan tidak ditemukan", { status: 404 });
+    if (w.status !== "PENDING") throw apiError("Penarikan sudah diproses sebelumnya");
     w.status = "REJECTED";
     w.note = String(note || "Ditolak");
     w.processed_at = new Date().toISOString();
@@ -2421,6 +2666,9 @@ export const mockApi = {
     const state = loadState();
     const tx = state.gatewayTransactions.find((t) => t.transaction_code === code);
     if (!tx) throw apiError("Transaksi tidak ditemukan", { status: 404 });
+    if (tx.status === "PAID") return { ok: true, already: true, transaction: tx };
+    if (tx.status !== "PENDING") throw apiError("Transaksi sudah tidak aktif dan tidak bisa dibayar");
+
     tx.status = "PAID";
     tx.paid_at = new Date().toISOString();
     const payment = state.payments.find((p) => p.gateway_transaction_code === code);
@@ -2430,18 +2678,27 @@ export const mockApi = {
     }
     const order = state.orders.find((o) => Number(o.id) === Number(tx.order_id));
     if (order) {
-      order.escrow = "HELD";
-      order.status = "IN_PROGRESS";
-      pushNotification(state, {
-        userId: order.seller_id,
-        actorId: order.buyer_id,
-        type: "PAYMENT_PAID",
-        title: "Pembayaran escrow diterima",
-        message: `Pembeli telah membayar pesanan "${order.title}". Silakan mulai pengerjaan.`,
-        linkUrl: `/orders/${order.id}`,
-        referenceType: "order",
-        referenceId: order.id,
-      });
+      if (["CANCELLED", "REJECTED"].includes(order.status)) {
+        // Late payment protection: refund ke wallet buyer, jangan aktifkan order yang sudah batal
+        if (order.escrow !== "REFUNDED") {
+          order.escrow = "REFUNDED";
+          const buyer = state.users.find((u) => Number(u.id) === Number(order.buyer_id));
+          if (buyer) buyer.wallet_balance = Number(buyer.wallet_balance || 0) + Number(tx.amount || 0);
+        }
+      } else if (order.status === "ACCEPTED" && order.escrow === "UNPAID") {
+        order.escrow = "HELD";
+        order.status = "IN_PROGRESS";
+        pushNotification(state, {
+          userId: order.seller_id,
+          actorId: order.buyer_id,
+          type: "PAYMENT_PAID",
+          title: "Pembayaran escrow diterima",
+          message: `Pembeli telah membayar pesanan "${order.title}". Silakan mulai pengerjaan.`,
+          linkUrl: `/orders/${order.id}`,
+          referenceType: "order",
+          referenceId: order.id,
+        });
+      }
     }
     saveState(state);
     return { ok: true, transaction: tx };
