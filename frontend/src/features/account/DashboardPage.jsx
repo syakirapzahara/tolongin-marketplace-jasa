@@ -274,7 +274,14 @@ function DashboardContent() {
 
   return (
     <div className="dash-page">
-      {msg ? <Alert type={msgTone === "error" ? undefined : "success"}>{msg}</Alert> : null}
+      {msg ? (
+        <Alert
+          type={msgTone === "error" ? undefined : "success"}
+          onClose={() => setMsg("")}
+        >
+          {msg}
+        </Alert>
+      ) : null}
 
       <header className="dash-head">
         <div className="catalog-hero-copy">

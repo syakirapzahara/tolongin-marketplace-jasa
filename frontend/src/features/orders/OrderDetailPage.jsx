@@ -214,7 +214,11 @@ function OrderContent({ onSourceResolved }) {
       </div>
 
       {msg && (
-        <Alert type={msg.includes("berhasil") || msg.includes("terkirim") || msg.includes("dikonfirmasi") || msg.includes("disetujui") || msg.includes("diterima") ? "success" : "danger"} style={{ marginBottom: "16px" }}>
+        <Alert
+          type={msg.includes("berhasil") || msg.includes("terkirim") || msg.includes("dikonfirmasi") || msg.includes("disetujui") || msg.includes("diterima") ? "success" : "danger"}
+          onClose={() => setMsg("")}
+          style={{ marginBottom: "16px" }}
+        >
           {msg}
         </Alert>
       )}

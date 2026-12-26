@@ -1,19 +1,19 @@
 import React from "react";
 import { CheckCircleIcon, AlertTriangleIcon, XCircleIcon, InfoCircleIcon } from "./Icons.jsx";
 
-export default function Alert({ type = "error", style, children }) {
+export default function Alert({ type = "error", style, onClose, children }) {
   if (!children) return null;
   const isSuccess = type === "success";
   const isWarn = type === "warn" || type === "warning";
   const isInfo = type === "info";
 
   const icon = isSuccess
-    ? <CheckCircleIcon size={17} />
+    ? <CheckCircleIcon size={15} />
     : isWarn
-      ? <AlertTriangleIcon size={17} />
+      ? <AlertTriangleIcon size={15} />
       : isInfo
-        ? <InfoCircleIcon size={17} />
-        : <XCircleIcon size={17} />;
+        ? <InfoCircleIcon size={15} />
+        : <XCircleIcon size={15} />;
 
   const alertClass = isSuccess
     ? "alert-success"
@@ -24,9 +24,19 @@ export default function Alert({ type = "error", style, children }) {
         : "alert-danger";
 
   return (
-    <div className={`alert ${alertClass}`} style={style}>
-      <span style={{ display: "inline-flex", alignItems: "center", marginTop: "1px", flexShrink: 0 }}>{icon}</span>
-      <div style={{ flex: 1, lineHeight: 1.45 }}>{children}</div>
+    <div className={`alert ${alertClass}`} role={isSuccess || isInfo ? "status" : "alert"} style={style}>
+      <span className="alert-ico" aria-hidden="true">{icon}</span>
+      <div className="alert-body">{children}</div>
+      {typeof onClose === "function" && (
+        <button
+          type="button"
+          className="alert-close"
+          onClick={onClose}
+          aria-label="Tutup pesan"
+        >
+          ×
+        </button>
+      )}
     </div>
   );
 }
