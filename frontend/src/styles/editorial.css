@@ -130,7 +130,15 @@ body {
 .pf-body,
 .pf-edit,
 .inbox-shell,
-.auth-form-card {
+.auth-form-card,
+.form-column-card,
+.page-panel,
+.notif-row,
+.sr-card,
+.ja-card,
+.ja-summary,
+.od-hired,
+.modal-card {
   border-color: transparent !important;
   box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.03);
 }
@@ -1043,6 +1051,149 @@ body {
   background: #f0f9ff;
   color: #0369a1;
   border: 1.5px solid #bae6fd;
+}
+
+/* Shared Responsive Flow & Glow Containers (Checkout, Gateway, Orders, Verify, Onboarding) */
+.flow-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+
+.flow-shell-md {
+  max-width: 980px;
+}
+
+.flow-head {
+  margin-bottom: 18px;
+}
+
+.flow-head h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+  margin: 6px 0 4px;
+}
+
+.flow-head p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.flow-grid-even {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.flow-grid-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.92fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.flow-grid-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.84fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.glow-card {
+  background: #ffffff;
+  border: none;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 12px 30px -14px rgba(15, 23, 42, 0.1), 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.glow-card.is-accent {
+  box-shadow: 0 0 0 1.5px rgba(2, 132, 199, 0.35), 0 16px 34px -12px rgba(2, 132, 199, 0.22);
+}
+
+.glow-card.is-info {
+  background: linear-gradient(160deg, #f0f9ff 0%, #e8f5fe 100%);
+  box-shadow: 0 10px 26px -14px rgba(2, 132, 199, 0.22), 0 2px 6px rgba(2, 132, 199, 0.05);
+}
+
+.glow-card.is-warn {
+  background: #fffbeb;
+  box-shadow: 0 10px 26px -14px rgba(217, 119, 6, 0.18), 0 2px 6px rgba(217, 119, 6, 0.05);
+}
+
+.glow-card.is-danger {
+  background: #fef2f2;
+  box-shadow: 0 10px 26px -14px rgba(220, 38, 38, 0.16), 0 2px 6px rgba(220, 38, 38, 0.04);
+}
+
+.pay-method-opt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 16px;
+  border-radius: 16px;
+  background: #f8fafc;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.pay-method-opt:hover {
+  background: #f0f9ff;
+}
+
+.pay-method-opt.is-active {
+  background: #f0f9ff;
+  border-color: rgba(2, 132, 199, 0.45);
+  box-shadow: 0 8px 20px -10px rgba(2, 132, 199, 0.28);
+}
+
+.pay-method-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.pay-method-opt.is-active .pay-method-ico {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+.gateway-qr-frame {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 18px;
+  display: inline-block;
+  margin: 6px 0 14px;
+  box-shadow: 0 0 0 1.5px rgba(15, 23, 42, 0.08), 0 12px 26px -10px rgba(15, 23, 42, 0.14);
+}
+
+.gateway-va-box {
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 16px 0 8px;
+}
+
+@media (max-width: 860px) {
+  .flow-grid-even,
+  .flow-grid-wide,
+  .flow-grid-main,
+  .post-form-grid-layout {
+    grid-template-columns: 1fr !important;
+  }
 }
 
 @media (max-width: 1024px) {

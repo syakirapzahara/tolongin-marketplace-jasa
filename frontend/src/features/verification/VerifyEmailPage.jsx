@@ -68,7 +68,7 @@ function EmailVerify() {
     <VerifyShell title="Email" subtitle="Masukkan kode 6 digit yang dikirim ke alamat email kamu.">
       <VerifyStepper steps={hub.steps} current="email" />
 
-      <div className="post-form-grid-layout" style={{ gridTemplateColumns: "1.2fr 1fr" }}>
+      <div className="post-form-grid-layout">
         <div className="form-column-card">
           <h3 className="column-section-title">Masukkan Kode OTP Email</h3>
 
@@ -113,13 +113,13 @@ function EmailVerify() {
         <div className="form-column-card">
           <h3 className="column-section-title">Petunjuk Verifikasi Email</h3>
           <div className="help-box-content" style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "0.825rem", color: "#475569" }}>
-            <div style={{ padding: "10px", background: "#f8fafc", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
-              <strong style={{ color: "#0f172a" }}>✓ Cek Kotak Masuk / Spam</strong>
-              <p style={{ margin: "2px 0 0", color: "#64748b" }}>Pastikan memeriksa folder Spam jika kode tidak muncul dalam 1 menit.</p>
+            <div style={{ padding: "12px", background: "#f8fafc", borderRadius: "12px" }}>
+              <strong style={{ color: "#0f172a", fontWeight: 600 }}>✓ Cek Kotak Masuk / Spam</strong>
+              <p style={{ margin: "3px 0 0", color: "#64748b" }}>Pastikan memeriksa folder Spam jika kode tidak muncul dalam 1 menit.</p>
             </div>
-            <div style={{ padding: "10px", background: "#f8fafc", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
-              <strong style={{ color: "#0f172a" }}>✓ Kode Berlaku 15 Menit</strong>
-              <p style={{ margin: "2px 0 0", color: "#64748b" }}>Kode OTP bersifat rahasia dan berlaku selama 15 menit sejak dikirim.</p>
+            <div style={{ padding: "12px", background: "#f8fafc", borderRadius: "12px" }}>
+              <strong style={{ color: "#0f172a", fontWeight: 600 }}>✓ Kode Berlaku 15 Menit</strong>
+              <p style={{ margin: "3px 0 0", color: "#64748b" }}>Kode OTP bersifat rahasia dan berlaku selama 15 menit sejak dikirim.</p>
             </div>
           </div>
         </div>

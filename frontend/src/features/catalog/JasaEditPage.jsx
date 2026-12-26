@@ -186,21 +186,21 @@ function EditForm() {
     }
   }
 
-  if (loading) return <Layout wide compact><Loading /></Layout>;
+  if (loading) return <Loading />;
 
   return (
-    <div className="post-form-compact-container" style={{ maxWidth: "1080px", margin: "0 auto", padding: "10px 16px" }}>
+    <div className="post-form-compact-container">
       <div className="compact-form-header" style={{ marginBottom: "14px" }}>
         <Link to={`/jasa/${id}`} className="back-link-sm">← Kembali ke Detail Jasa</Link>
-        <h1 style={{ margin: "4px 0 0", fontSize: "1.5rem", fontWeight: 900, color: "#0f172a" }}>Edit Informasi Jasa</h1>
-        <p className="compact-header-sub" style={{ color: "#334155", fontWeight: 600, fontSize: "0.875rem", margin: "4px 0 0" }}>
+        <h1 style={{ margin: "4px 0 0", fontSize: "1.5rem", fontWeight: 700, color: "#0f172a", letterSpacing: "-0.025em" }}>Edit Informasi Jasa</h1>
+        <p className="compact-header-sub" style={{ color: "#64748b", fontWeight: 400, fontSize: "0.875rem", margin: "4px 0 0" }}>
           Perbarui informasi, harga, serta media penawaran jasa kamu
         </p>
       </div>
 
       {errors.map((e) => <Alert key={e}>{e}</Alert>)}
 
-      <form onSubmit={submit} className="post-form-grid-layout" style={{ display: "grid", gridTemplateColumns: "1.15fr 1fr", gap: "16px" }}>
+      <form onSubmit={submit} className="post-form-grid-layout">
         {/* Left Column: Essential Info */}
         <div className="form-column-card" style={{ padding: "16px 20px" }}>
           <h3 className="column-section-title" style={{ fontSize: "1rem", marginBottom: "12px" }}>Informasi Utama Jasa</h3>

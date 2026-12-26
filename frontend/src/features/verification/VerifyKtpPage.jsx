@@ -96,7 +96,7 @@ function KtpForm() {
     <VerifyShell title="KTP" subtitle="Isi data sesuai KTP fisik. Data hanya untuk verifikasi identitas.">
       <VerifyStepper steps={hub.steps} current="ktp" />
 
-      <div className="post-form-grid-layout" style={{ gridTemplateColumns: "1.2fr 1fr" }}>
+      <div className="post-form-grid-layout">
         <div className="form-column-card">
           <h3 className="column-section-title">Form Data & Dokumen KTP</h3>
 
@@ -131,7 +131,7 @@ function KtpForm() {
               />
             </div>
 
-            <div className="form-row" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+            <div className="form-row-2" style={{ gap: "12px" }}>
               <div className="form-group-sm">
                 <label className="form-label-bold">Tempat Lahir <span className="text-danger">*</span></label>
                 <input
@@ -211,13 +211,13 @@ function KtpForm() {
         <div className="form-column-card">
           <h3 className="column-section-title">Ketentuan Foto KTP Valid</h3>
           <div className="help-box-content" style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "0.825rem", color: "#475569" }}>
-            <div style={{ padding: "10px", background: "#f8fafc", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
-              <strong style={{ color: "#0f172a" }}>✓ 4 Sudut KTP Terlihat Utuh</strong>
-              <p style={{ margin: "2px 0 0", color: "#64748b" }}>Foto tidak boleh terpotong atau tertutup jari.</p>
+            <div style={{ padding: "12px", background: "#f8fafc", borderRadius: "12px" }}>
+              <strong style={{ color: "#0f172a", fontWeight: 600 }}>✓ 4 Sudut KTP Terlihat Utuh</strong>
+              <p style={{ margin: "3px 0 0", color: "#64748b" }}>Foto tidak boleh terpotong atau tertutup jari.</p>
             </div>
-            <div style={{ padding: "10px", background: "#f8fafc", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
-              <strong style={{ color: "#0f172a" }}>✓ Tulisan NIK & Nama Terbaca Jelas</strong>
-              <p style={{ margin: "2px 0 0", color: "#64748b" }}>Pastikan pencahayaan cukup & tidak terkena pantulan cahaya kilat (pantulan lampu).</p>
+            <div style={{ padding: "12px", background: "#f8fafc", borderRadius: "12px" }}>
+              <strong style={{ color: "#0f172a", fontWeight: 600 }}>✓ Tulisan NIK & Nama Terbaca Jelas</strong>
+              <p style={{ margin: "3px 0 0", color: "#64748b" }}>Pastikan pencahayaan cukup & tidak terkena pantulan cahaya kilat (pantulan lampu).</p>
             </div>
           </div>
         </div>

@@ -1,5 +1,4 @@
 import { Routes, Route } from "react-router-dom";
-import Layout from "./layouts/Layout.jsx";
 import AdminLayout from "./layouts/AdminLayout.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import OnboardingGate from "./components/OnboardingGate.jsx";
@@ -44,10 +43,6 @@ import GatewayPayPage from "./features/gateway/GatewayPayPage.jsx";
 
 import JobApplicationsPage from "./features/catalog/JobApplicationsPage.jsx";
 import ServiceRequestsPage from "./features/catalog/ServiceRequestsPage.jsx";
-
-function GatewayLayout({ children }) {
-  return <Layout wide compact>{children}</Layout>;
-}
 
 export default function App() {
   return (
@@ -106,8 +101,8 @@ export default function App() {
         <Route path="reports" element={<AdminReportsPage />} />
       </Route>
 
-      <Route path="/gateway" element={<GatewayLayout><ProtectedRoute><GatewayDashboardPage /></ProtectedRoute></GatewayLayout>} />
-      <Route path="/gateway/pay/:code" element={<GatewayLayout><GatewayPayPage /></GatewayLayout>} />
+      <Route path="/gateway" element={<ProtectedRoute><GatewayDashboardPage /></ProtectedRoute>} />
+      <Route path="/gateway/pay/:code" element={<GatewayPayPage />} />
       </Routes>
     </OnboardingGate>
   );

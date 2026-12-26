@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import Layout from "../../layouts/Layout.jsx";
 import PagePanel from "../../components/PagePanel.jsx";
 import Loading from "../../components/Loading.jsx";
 import EmptyState from "../../components/EmptyState.jsx";
@@ -15,43 +16,47 @@ export default function GatewayDashboardPage() {
   }, []);
 
   return (
-    <PagePanel title="Halaman Pembayaran" subtitle="Daftar transaksi yang menunggu atau sudah dibayar">
-      {loading ? (
-        <Loading />
-      ) : list.length === 0 ? (
-        <EmptyState title="Belum ada transaksi" hint="Transaksi muncul saat kamu melakukan pembayaran pesanan" />
-      ) : (
-        <div className="table-wrap">
-          <table className="table">
-            <thead>
-              <tr>
-                <th>Kode</th>
-                <th>Deskripsi</th>
-                <th>Total</th>
-                <th>Status</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              {list.map((tx) => (
-                <tr key={tx.id}>
-                  <td>{tx.transaction_code}</td>
-                  <td>{tx.description || "-"}</td>
-                  <td>{rupiah(tx.amount)}</td>
-                  <td><span className={`pill pill-${tx.status}`}>{paymentStatusLabel(tx.status)}</span></td>
-                  <td>
-                    {tx.status === "PENDING" ? (
-                      <Link to={`/gateway/pay/${tx.transaction_code}`} className="btn btn-sm btn-primary">Bayar</Link>
-                    ) : (
-                      <span className="muted">—</span>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </PagePanel>
+    <Layout wide compact bgClass="app-jasa-bg">
+      <div className="flow-shell">
+        <PagePanel title="Halaman Pembayaran" subtitle="Daftar transaksi yang menunggu atau sudah dibayar">
+          {loading ? (
+            <Loading />
+          ) : list.length === 0 ? (
+            <EmptyState title="Belum ada transaksi" hint="Transaksi muncul saat kamu melakukan pembayaran pesanan" />
+          ) : (
+            <div className="table-wrap">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>Kode</th>
+                    <th>Deskripsi</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {list.map((tx) => (
+                    <tr key={tx.id}>
+                      <td>{tx.transaction_code}</td>
+                      <td>{tx.description || "-"}</td>
+                      <td>{rupiah(tx.amount)}</td>
+                      <td><span className={`pill pill-${tx.status}`}>{paymentStatusLabel(tx.status)}</span></td>
+                      <td>
+                        {tx.status === "PENDING" ? (
+                          <Link to={`/gateway/pay/${tx.transaction_code}`} className="btn btn-sm btn-primary">Bayar</Link>
+                        ) : (
+                          <span className="muted">—</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </PagePanel>
+      </div>
+    </Layout>
   );
 }

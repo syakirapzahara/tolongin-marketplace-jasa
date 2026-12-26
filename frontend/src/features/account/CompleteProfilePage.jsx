@@ -72,25 +72,25 @@ function SetupForm() {
 
   return (
     <Layout wide compact bgClass="app-dash-bg">
-      <div style={{ maxWidth: "600px", margin: "12px auto", background: "#ffffff", borderRadius: "20px", padding: "24px", border: "1.5px solid #e2e8f0", boxShadow: "0 8px 30px rgba(15,23,42,0.04)" }}>
+      <div className="glow-card" style={{ maxWidth: "600px", margin: "12px auto", padding: "26px" }}>
         {/* Stepper Header Pills */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", marginBottom: "16px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "6px", background: "#0284c7", color: "#ffffff", padding: "4px 12px", borderRadius: "999px", fontSize: "0.75rem", fontWeight: 800 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", marginBottom: "16px", flexWrap: "wrap" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "6px", background: "#0284c7", color: "#ffffff", padding: "4px 12px", borderRadius: "999px", fontSize: "0.75rem", fontWeight: 600 }}>
             <span>1</span>
             <span>Lengkapi Profil</span>
           </div>
-          <span style={{ color: "#94a3b8", fontWeight: 800 }}>→</span>
-          <div style={{ display: "flex", alignItems: "center", gap: "6px", background: "#f1f5f9", color: "#64748b", padding: "4px 12px", borderRadius: "999px", fontSize: "0.75rem", fontWeight: 700 }}>
+          <span style={{ color: "#94a3b8", fontWeight: 600 }}>→</span>
+          <div style={{ display: "flex", alignItems: "center", gap: "6px", background: "#f1f5f9", color: "#64748b", padding: "4px 12px", borderRadius: "999px", fontSize: "0.75rem", fontWeight: 500 }}>
             <span>2</span>
             <span>Verifikasi Akun</span>
           </div>
         </div>
 
         <div style={{ textAlign: "center", marginBottom: "20px" }}>
-          <h1 style={{ fontSize: "1.35rem", fontWeight: 900, color: "#0f172a", margin: "0 0 4px" }}>
+          <h1 style={{ fontSize: "1.35rem", fontWeight: 700, color: "#0f172a", margin: "0 0 4px", letterSpacing: "-0.02em" }}>
             Lengkapi Profil Kamu
           </h1>
-          <p style={{ color: "#64748b", fontSize: "0.825rem", fontWeight: 600, margin: 0 }}>
+          <p style={{ color: "#64748b", fontSize: "0.84rem", fontWeight: 400, margin: 0 }}>
             Upload foto profil dan isi biodata singkat untuk mengaktifkan akun Anda di Tolongin.
           </p>
         </div>
@@ -101,8 +101,8 @@ function SetupForm() {
 
         <form onSubmit={submit} className="form" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
           {/* Avatar Upload Card */}
-          <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "14px", padding: "12px 16px", display: "flex", alignItems: "center", gap: "16px" }}>
-            <div style={{ width: "64px", height: "64px", borderRadius: "50%", overflow: "hidden", background: "#0284c7", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: "1.5rem", flexShrink: 0, border: "2px solid #ffffff", boxShadow: "0 4px 12px rgba(0,0,0,0.08)" }}>
+          <div style={{ background: "#f8fafc", borderRadius: "14px", padding: "12px 16px", display: "flex", alignItems: "center", gap: "16px" }}>
+            <div style={{ width: "64px", height: "64px", borderRadius: "50%", overflow: "hidden", background: "#0284c7", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: "1.4rem", flexShrink: 0, border: "2px solid #ffffff", boxShadow: "0 4px 12px rgba(0,0,0,0.08)" }}>
               {preview ? (
                 <img src={preview} alt="Preview" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               ) : (
@@ -149,7 +149,7 @@ function SetupForm() {
             </span>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+          <div className="form-row-2" style={{ gap: "12px" }}>
             <div>
               <label style={{ fontSize: "0.8rem", fontWeight: 700, color: "#334155", marginBottom: "4px", display: "block" }}>
                 Provinsi <span className="text-danger">*</span>

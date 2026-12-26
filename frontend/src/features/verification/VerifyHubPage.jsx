@@ -27,10 +27,10 @@ function VerifyContent() {
     <VerifyShell kicker="Keamanan" title="Akun" subtitle="Lengkapi verifikasi untuk membuka jual-beli jasa dan lamaran kerja." backTo="/dashboard">
       <VerifyStepper steps={d.steps} current={d.nextStep} />
 
-      <div className="post-form-grid-layout" style={{ gridTemplateColumns: "1.2fr 1fr", marginTop: "16px", gap: "16px" }}>
+      <div className="post-form-grid-layout" style={{ marginTop: "16px", gap: "16px" }}>
         {/* Left Column: Active Step Action Box */}
         <div className="form-column-card">
-          <h3 className="column-section-title" style={{ fontSize: "0.95rem", fontWeight: 900, color: "#0f172a", marginBottom: "12px" }}>
+          <h3 className="column-section-title" style={{ fontSize: "0.95rem", fontWeight: 650, color: "#0f172a", marginBottom: "12px" }}>
             Langkah Verifikasi Aktif
           </h3>
 
@@ -127,24 +127,24 @@ function VerifyContent() {
           <h3 className="column-section-title" style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
             <ShieldCheckIcon size={18} style={{ color: "#0284c7" }} /> Manfaat & Keamanan Akun
           </h3>
-          <div className="help-box-content" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-            <div style={{ padding: "10px 14px", background: "#f8fafc", borderRadius: "12px", border: "1px solid #e2e8f0" }}>
-              <strong style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "0.85rem", color: "#0f172a" }}>
+          <div className="help-box-content" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", borderRadius: "12px" }}>
+              <strong style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "0.85rem", fontWeight: 600, color: "#0f172a" }}>
                 <MailIcon size={14} style={{ color: "#0284c7" }} /> Email & Nomor HP (OTP)
               </strong>
-              <span style={{ display: "block", fontSize: "0.775rem", color: "#64748b", marginTop: "2px" }}>Memastikan notifikasi transaksi & laporan pekerjaan langsung terhubung ke kontak kamu.</span>
+              <span style={{ display: "block", fontSize: "0.78rem", color: "#64748b", marginTop: "3px" }}>Memastikan notifikasi transaksi & laporan pekerjaan langsung terhubung ke kontak kamu.</span>
             </div>
-            <div style={{ padding: "10px 14px", background: "#f8fafc", borderRadius: "12px", border: "1px solid #e2e8f0" }}>
-              <strong style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "0.85rem", color: "#0f172a" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", borderRadius: "12px" }}>
+              <strong style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "0.85rem", fontWeight: 600, color: "#0f172a" }}>
                 <IdCardIcon size={14} style={{ color: "#0284c7" }} /> KTP (Review Admin)
               </strong>
-              <span style={{ display: "block", fontSize: "0.775rem", color: "#64748b", marginTop: "2px" }}>Mencegah penipuan akun palsu & memberikan lencana terverifikasi terpercaya di profil kamu.</span>
+              <span style={{ display: "block", fontSize: "0.78rem", color: "#64748b", marginTop: "3px" }}>Mencegah penipuan akun palsu & memberikan lencana terverifikasi terpercaya di profil kamu.</span>
             </div>
-            <div style={{ padding: "10px 14px", background: "#f8fafc", borderRadius: "12px", border: "1px solid #e2e8f0" }}>
-              <strong style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "0.85rem", color: "#0f172a" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", borderRadius: "12px" }}>
+              <strong style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "0.85rem", fontWeight: 600, color: "#0f172a" }}>
                 <BankIcon size={14} style={{ color: "#0284c7" }} /> Rekening Bank (Seller Only)
               </strong>
-              <span style={{ display: "block", fontSize: "0.775rem", color: "#64748b", marginTop: "2px" }}>Tujuan pencairan otomatis hasil kerja kamu langsung ke rekening bank pribadi.</span>
+              <span style={{ display: "block", fontSize: "0.78rem", color: "#64748b", marginTop: "3px" }}>Tujuan pencairan otomatis hasil kerja kamu langsung ke rekening bank pribadi.</span>
             </div>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import Layout from "../../layouts/Layout.jsx";
 import Alert from "../../components/Alert.jsx";
 import Loading from "../../components/Loading.jsx";
@@ -9,8 +9,9 @@ import { api } from "../../services/api.js";
 import { rupiah, orderTotal } from "../../utils/format.js";
 import { QrCodeIcon, WalletIcon, BankIcon, ShieldCheckIcon } from "../../components/Icons.jsx";
 
-function PaymentContent() {
+function PaymentContent({ onSourceResolved }) {
   const { id } = useParams();
+  const nav = useNavigate();
   const [info, setInfo] = useState(null);
   const [method, setMethod] = useState("qris");
   const [error, setError] = useState("");
@@ -18,13 +19,19 @@ function PaymentContent() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [processing, setProcessing] = useState(false);
 
+  function goToRedirect(url) {
+    setRedirecting(true);
+    if (url.startsWith("/")) nav(url, { replace: true });
+    else window.location.href = url;
+  }
+
   useEffect(() => {
     api.paymentInfo(id).then((d) => {
       if (d.redirectUrl) {
-        setRedirecting(true);
-        window.location.href = d.redirectUrl;
+        goToRedirect(d.redirectUrl);
       } else {
         setInfo(d);
+        if (d.order?.source) onSourceResolved?.(d.order.source);
       }
     }).catch((e) => setError(e.message));
   }, [id]);
@@ -40,8 +47,7 @@ function PaymentContent() {
     try {
       const res = await api.paymentProcess(id, method);
       if (res.redirectUrl) {
-        setRedirecting(true);
-        window.location.href = res.redirectUrl;
+        goToRedirect(res.redirectUrl);
       }
     } catch (e) {
       setError(e.message);
@@ -53,158 +59,141 @@ function PaymentContent() {
 
   if (redirecting) {
     return (
-      <Layout wide compact>
+      <div className="flow-shell flow-shell-md">
         <Loading />
-        <p className="muted center" style={{ textAlign: "center", marginTop: "12px" }}>Mengalihkan ke gerbang pembayaran aman...</p>
-      </Layout>
+        <p className="muted center" style={{ textAlign: "center", marginTop: "12px" }}>
+          Mengalihkan ke gerbang pembayaran aman...
+        </p>
+      </div>
     );
   }
 
   if (error && !info) {
     return (
-      <Layout wide compact>
-        <div style={{ maxWidth: "600px", margin: "24px auto", background: "#ffffff", padding: "24px", borderRadius: "20px", border: "1px solid #e2e8f0" }}>
+      <div className="flow-shell flow-shell-md">
+        <div className="glow-card" style={{ maxWidth: "560px", margin: "24px auto" }}>
           <Alert type="danger">{error}</Alert>
-          <Link to={`/orders/${id}`} className="btn btn-primary" style={{ marginTop: "16px" }}>← Kembali ke Pesanan</Link>
+          <Link to={`/orders/${id}`} className="btn btn-primary" style={{ marginTop: "16px" }}>
+            ← Kembali ke Pesanan
+          </Link>
         </div>
-      </Layout>
+      </div>
     );
   }
 
-  if (!info) return <Layout wide compact><Loading /></Layout>;
+  if (!info) return <Loading />;
 
   const order = info.order;
   const total = order.total_amount || orderTotal(order);
 
+  const methodOptions = info.methods
+    ? Object.entries(info.methods).map(([key, title]) => ({
+        key,
+        title,
+        sub:
+          key === "qris"
+            ? "Scan QR via BCA, Mandiri, GoPay, OVO, Dana, LinkAja"
+            : key === "gopay"
+              ? "Pembayaran instan langsung dari aplikasi Gojek"
+              : "Transfer VA otomatis terverifikasi 24 jam",
+        icon: key === "qris" ? <QrCodeIcon size={20} /> : key === "gopay" ? <WalletIcon size={20} /> : <BankIcon size={20} />,
+      }))
+    : [
+        { key: "qris", title: "QRIS All Payment", sub: "Scan QR via BCA, Mandiri, GoPay, OVO, Dana, LinkAja", icon: <QrCodeIcon size={20} /> },
+        { key: "gopay", title: "GoPay & e-Wallet", sub: "Pembayaran instan langsung dari aplikasi Gojek", icon: <WalletIcon size={20} /> },
+        { key: "bank_va", title: "Virtual Account (BCA)", sub: "Transfer VA otomatis terverifikasi 24 jam", icon: <BankIcon size={20} /> },
+      ];
+
   return (
-    <Layout wide compact bgClass={info?.order?.source === "JOB" ? "app-kerja-bg" : "app-jasa-bg"}>
-      <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
-        <div style={{ marginBottom: "16px" }}>
-          <Link to={`/orders/${id}`} className="back-link" style={{ color: "#0284c7", fontWeight: 800, textDecoration: "none", fontSize: "0.875rem" }}>
-            ← Kembali ke Pesanan #{order.order_number}
-          </Link>
-          <h1 style={{ fontSize: "1.6rem", fontWeight: 900, color: "#0f172a", marginTop: "4px" }}>Pembayaran Pesanan Escrow</h1>
-          <span style={{ color: "#64748b", fontWeight: 600, fontSize: "0.9rem" }}>{order.title}</span>
-        </div>
+    <div className="flow-shell flow-shell-md">
+      <div className="flow-head">
+        <Link to={`/orders/${id}`} className="back-link-sm">
+          ← Kembali ke Pesanan #{order.order_number}
+        </Link>
+        <h1>Pembayaran Pesanan Escrow</h1>
+        <p>{order.title}</p>
+      </div>
 
-        {error && <Alert type="danger" style={{ marginBottom: "16px" }}>{error}</Alert>}
+      {error && <Alert type="danger" style={{ marginBottom: "16px" }}>{error}</Alert>}
 
-        <form onSubmit={handleFormSubmit}>
-          <div style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", gap: "24px", alignItems: "start" }}>
-            {/* Left Column: Payment Methods Selection */}
-            <div className="panel" style={{ borderRadius: "20px", padding: "24px", background: "#ffffff", border: "1.5px solid #e2e8f0", boxShadow: "0 4px 20px rgba(15,23,42,0.03)" }}>
-              <h3 style={{ fontSize: "1.05rem", fontWeight: 800, color: "#0f172a", marginBottom: "14px" }}>Pilih Metode Pembayaran</h3>
+      <form onSubmit={handleFormSubmit}>
+        <div className="flow-grid-wide">
+          {/* Left Column: Payment Methods Selection */}
+          <div className="glow-card">
+            <h3 style={{ fontSize: "1rem", fontWeight: 650, color: "#0f172a", margin: "0 0 14px" }}>
+              Pilih Metode Pembayaran
+            </h3>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginBottom: "20px" }}>
-                {(info.methods
-                  ? Object.entries(info.methods).map(([key, title]) => ({
-                      key,
-                      title,
-                      sub:
-                        key === "qris"
-                          ? "Scan QR via BCA, Mandiri, GoPay, OVO, Dana, LinkAja"
-                          : key === "gopay"
-                            ? "Pembayaran instan langsung dari aplikasi Gojek"
-                            : "Transfer VA otomatis terverifikasi 24 jam",
-                      icon: key === "qris" ? <QrCodeIcon size={20} /> : key === "gopay" ? <WalletIcon size={20} /> : <BankIcon size={20} />,
-                    }))
-                  : [
-                      { key: "qris", title: "QRIS All Payment", sub: "Scan QR via BCA, Mandiri, GoPay, OVO, Dana, LinkAja", icon: <QrCodeIcon size={20} /> },
-                      { key: "gopay", title: "GoPay & e-Wallet", sub: "Pembayaran instan langsung dari aplikasi Gojek", icon: <WalletIcon size={20} /> },
-                      { key: "bank_va", title: "Virtual Account (BCA)", sub: "Transfer VA otomatis terverifikasi 24 jam", icon: <BankIcon size={20} /> },
-                    ]
-                ).map((item) => (
-                  <div
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginBottom: "20px" }}>
+              {methodOptions.map((item) => {
+                const active = method === item.key;
+                return (
+                  <label
                     key={item.key}
+                    className={`pay-method-opt ${active ? "is-active" : ""}`}
                     onClick={() => setMethod(item.key)}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "14px",
-                      padding: "16px",
-                      borderRadius: "16px",
-                      border: method === item.key ? "2px solid #0284c7" : "1.5px solid #e2e8f0",
-                      background: method === item.key ? "#f0f9ff" : "#ffffff",
-                      cursor: "pointer",
-                      transition: "border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease",
-                      boxShadow: method === item.key ? "0 4px 14px rgba(2, 132, 199, 0.12)" : "none",
-                    }}
                   >
                     <input
                       type="radio"
                       name="method"
                       value={item.key}
-                      checked={method === item.key}
+                      checked={active}
                       onChange={() => setMethod(item.key)}
-                      style={{ width: "18px", height: "18px", accentColor: "#0284c7" }}
+                      style={{ width: "17px", height: "17px", accentColor: "#0284c7" }}
                     />
-                    <span
-                      style={{
-                        width: "40px",
-                        height: "40px",
-                        borderRadius: "12px",
-                        background: method === item.key ? "#e0f2fe" : "#f1f5f9",
-                        color: method === item.key ? "#0284c7" : "#475569",
-                        display: "inline-flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        flexShrink: 0,
-                      }}
-                    >
-                      {item.icon}
-                    </span>
+                    <span className="pay-method-ico">{item.icon}</span>
                     <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                      <strong style={{ fontSize: "0.95rem", color: "#0f172a" }}>{item.title}</strong>
-                      <span style={{ fontSize: "0.775rem", color: "#64748b" }}>{item.sub}</span>
+                      <strong style={{ fontSize: "0.92rem", fontWeight: 600, color: "#0f172a" }}>{item.title}</strong>
+                      <span style={{ fontSize: "0.78rem", color: "#64748b" }}>{item.sub}</span>
                     </div>
-                  </div>
-                ))}
-              </div>
-
-              <div style={{ display: "flex", gap: "12px" }}>
-                <button type="submit" className="btn btn-primary" style={{ flex: 1, padding: "12px 20px", fontSize: "0.95rem", fontWeight: 800, borderRadius: "12px" }}>
-                  Lanjut ke Pembayaran ({rupiah(total)}) →
-                </button>
-                <Link to={`/orders/${id}`} className="btn" style={{ padding: "12px 20px", borderRadius: "12px", background: "#f1f5f9", color: "#475569" }}>
-                  Batal
-                </Link>
-              </div>
+                  </label>
+                );
+              })}
             </div>
 
-            {/* Right Column: Order Summary & Escrow Protection */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-              <div className="panel" style={{ borderRadius: "20px", padding: "20px", background: "#ffffff", border: "1.5px solid #e2e8f0", boxShadow: "0 4px 20px rgba(15,23,42,0.03)" }}>
-                <h3 style={{ fontSize: "1rem", fontWeight: 800, color: "#0f172a", marginBottom: "14px" }}>Rincian Tagihan</h3>
-                <div style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "0.875rem" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between" }}>
-                    <span style={{ color: "#64748b" }}>Harga Jasa</span>
-                    <strong style={{ color: "#0f172a" }}>{rupiah(order.amount)}</strong>
-                  </div>
-                  <div style={{ display: "flex", justifyContent: "space-between" }}>
-                    <span style={{ color: "#64748b" }}>Biaya Layanan (5%)</span>
-                    <strong style={{ color: "#0f172a" }}>{rupiah(order.platform_fee)}</strong>
-                  </div>
-                  <hr style={{ border: "none", borderTop: "1px dashed #cbd5e1", margin: "4px 0" }} />
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "1.05rem" }}>
-                    <strong style={{ color: "#0f172a" }}>Total Bayar</strong>
-                    <strong style={{ color: "#0284c7" }}>{rupiah(total)}</strong>
-                  </div>
-                </div>
-              </div>
-
-              <div style={{ background: "#f0f9ff", border: "1.5px solid #bae6fd", borderRadius: "20px", padding: "18px" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "#0369a1", fontWeight: 800, fontSize: "0.9rem", marginBottom: "6px" }}>
-                  <ShieldCheckIcon size={17} />
-                  <span>Jaminan Sistem Rekening Bersama</span>
-                </div>
-                <p style={{ fontSize: "0.8rem", color: "#0c4a6e", lineHeight: 1.5, margin: 0 }}>
-                  Uang Anda tidak langsung ditransfer ke penjual, melainkan ditahan di Rekening Bersama Tolongin. Dana baru dikirim ke penjual setelah Anda mengonfirmasi pekerjaan selesai.
-                </p>
-              </div>
+            <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+              <button type="submit" className="btn btn-primary" style={{ flex: "1 1 200px", padding: "11px 20px", fontSize: "0.92rem", fontWeight: 600, borderRadius: "999px" }}>
+                Lanjut ke Pembayaran ({rupiah(total)}) →
+              </button>
+              <Link to={`/orders/${id}`} className="btn" style={{ padding: "11px 20px", borderRadius: "999px", background: "#f1f5f9", color: "#475569", border: "none" }}>
+                Batal
+              </Link>
             </div>
           </div>
-        </form>
-      </div>
+
+          {/* Right Column: Order Summary & Escrow Protection */}
+          <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+            <div className="glow-card">
+              <h3 style={{ fontSize: "0.96rem", fontWeight: 650, color: "#0f172a", margin: "0 0 14px" }}>Rincian Tagihan</h3>
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "0.875rem" }}>
+                <div style={{ display: "flex", justifyContent: "space-between" }}>
+                  <span style={{ color: "#64748b" }}>Harga Jasa</span>
+                  <strong style={{ color: "#0f172a", fontWeight: 600 }}>{rupiah(order.amount)}</strong>
+                </div>
+                <div style={{ display: "flex", justifyContent: "space-between" }}>
+                  <span style={{ color: "#64748b" }}>Biaya Layanan (5%)</span>
+                  <strong style={{ color: "#0f172a", fontWeight: 600 }}>{rupiah(order.platform_fee)}</strong>
+                </div>
+                <hr style={{ border: "none", borderTop: "1px dashed #e2e8f0", margin: "4px 0" }} />
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "1.02rem" }}>
+                  <strong style={{ color: "#0f172a", fontWeight: 650 }}>Total Bayar</strong>
+                  <strong style={{ color: "#0284c7", fontWeight: 700 }}>{rupiah(total)}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div className="glow-card is-info">
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "#0369a1", fontWeight: 650, fontSize: "0.9rem", marginBottom: "6px" }}>
+                <ShieldCheckIcon size={17} />
+                <span>Jaminan Sistem Rekening Bersama</span>
+              </div>
+              <p style={{ fontSize: "0.82rem", color: "#0c4a6e", lineHeight: 1.55, margin: 0 }}>
+                Dana Anda tidak langsung ditransfer ke penjual, melainkan ditahan di Rekening Bersama Tolongin. Dana baru dikirim ke penjual setelah Anda mengonfirmasi pekerjaan selesai.
+              </p>
+            </div>
+          </div>
+        </div>
+      </form>
 
       <ConfirmModal
         isOpen={showConfirm}
@@ -215,14 +204,17 @@ function PaymentContent() {
         onCancel={() => setShowConfirm(false)}
         loading={processing}
       />
-    </Layout>
+    </div>
   );
 }
 
 export default function PaymentMethodPage() {
+  const [source, setSource] = useState("SERVICE");
   return (
-    <ProtectedRoute>
-      <PaymentContent />
-    </ProtectedRoute>
+    <Layout wide compact bgClass={source === "JOB" ? "app-kerja-bg" : "app-jasa-bg"}>
+      <ProtectedRoute>
+        <PaymentContent onSourceResolved={setSource} />
+      </ProtectedRoute>
+    </Layout>
   );
 }

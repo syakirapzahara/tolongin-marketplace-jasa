@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useLocation, useSearchParams } from "react-router-dom";
 import Layout from "../../layouts/Layout.jsx";
 import Alert from "../../components/Alert.jsx";
@@ -14,11 +14,12 @@ import { VerifiedMark } from "../../components/CatalogCards.jsx";
 import { FileDocIcon } from "../../components/Icons.jsx";
 import { resolveUploadUrl, getFirstCoverUrl, JASA_COVER_FALLBACK } from "../../utils/media.js";
 
-function OrderContent() {
+function OrderContent({ onSourceResolved }) {
   const { id } = useParams();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
   const nav = useNavigate();
+  const checkedPayOkRef = useRef(false);
   const [d, setD] = useState(null);
   const [msg, setMsg] = useState(location.state?.msg || "");
   const [note, setNote] = useState("");
@@ -46,22 +47,28 @@ function OrderContent() {
     try {
       const res = await api.orderShow(id);
       setD(res);
+      if (res?.order?.source) onSourceResolved?.(res.order.source);
     } catch (e) {
       setD({ error: true, message: e.message || "Tidak dapat memuat detail pesanan ini." });
     }
   }
 
-  useEffect(() => { load(); }, [id]);
+  useEffect(() => {
+    checkedPayOkRef.current = false;
+    load();
+  }, [id]);
 
   useEffect(() => {
-    if (!searchParams.get("ok") || !d || d.error) return;
+    if (checkedPayOkRef.current || !searchParams.get("ok") || !d || d.error) return;
+    checkedPayOkRef.current = true;
     api.paymentCheck(id).then((res) => {
       if (res.paid) {
         setMsg("Pembayaran berhasil! Penjual akan mulai mengerjakan pesananmu.");
+        setSearchParams({}, { replace: true });
         load();
       }
     }).catch(() => {});
-  }, [searchParams, id, d]);
+  }, [searchParams, id, d, setSearchParams]);
 
   async function act(fn, okMsg) {
     setMsg("");
@@ -105,16 +112,16 @@ function OrderContent() {
 
   if (d.error) {
     return (
-      <div style={{ maxWidth: "600px", margin: "60px auto", textAlign: "center", padding: "0 20px" }}>
-        <div style={{ background: "#ffffff", borderRadius: "20px", padding: "32px 24px", border: "1px solid #fee2e2", boxShadow: "0 10px 30px rgba(239, 68, 68, 0.08)" }}>
+      <div style={{ maxWidth: "560px", margin: "40px auto", textAlign: "center", padding: "0 16px" }}>
+        <div className="glow-card" style={{ padding: "32px 24px" }}>
           <div style={{ width: "56px", height: "56px", borderRadius: "50%", background: "#fef2f2", color: "#ef4444", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}>
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
               <circle cx="12" cy="12" r="10" />
               <line x1="12" y1="8" x2="12" y2="12" />
               <line x1="12" y1="16" x2="12.01" y2="16" />
             </svg>
           </div>
-          <h3 style={{ fontSize: "1.2rem", fontWeight: 900, color: "#0f172a", margin: "0 0 8px" }}>
+          <h3 style={{ fontSize: "1.15rem", fontWeight: 700, color: "#0f172a", margin: "0 0 8px" }}>
             Tidak Dapat Mengakses Pesanan
           </h3>
           <p style={{ fontSize: "0.875rem", color: "#64748b", margin: "0 0 20px", lineHeight: 1.5 }}>
@@ -165,7 +172,7 @@ function OrderContent() {
             </svg>
             Kembali ke Beranda Saya
           </Link>
-          <h1 style={{ fontSize: "1.6rem", fontWeight: 900, color: "#0f172a", margin: "4px 0 0", letterSpacing: "-0.02em" }}>
+          <h1 style={{ fontSize: "1.55rem", fontWeight: 700, color: "#0f172a", margin: "4px 0 0", letterSpacing: "-0.025em" }}>
             Pesanan #{order.order_number}
           </h1>
         </div>
@@ -213,7 +220,7 @@ function OrderContent() {
       )}
 
       {/* ── 2-COLUMN RESPONSIVE LAYOUT ── */}
-      <div style={{ display: "grid", gridTemplateColumns: "1.18fr 0.82fr", gap: "20px", alignItems: "start" }}>
+      <div className="flow-grid-main">
         
         {/* LEFT COLUMN: Primary Actions (if any), Progress Stepper, Service Info */}
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
@@ -222,18 +229,18 @@ function OrderContent() {
 
           {/* Action Card: Review Submitted Work (Buyer) — hanya jika ada submission SUBMITTED */}
           {isBuyer && order.status === "IN_PROGRESS" && pendingSubmission && (
-            <div style={{ background: "#ffffff", borderRadius: "20px", padding: "20px", border: "2px solid #0284c7", boxShadow: "0 10px 32px rgba(2, 132, 199, 0.15)" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
-                <span style={{ background: "#0284c7", color: "#fff", padding: "4px 10px", borderRadius: "999px", fontSize: "0.7rem", fontWeight: 800, textTransform: "uppercase" }}>
+            <div className="glow-card is-accent">
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px", flexWrap: "wrap" }}>
+                <span style={{ background: "#0284c7", color: "#fff", padding: "3px 10px", borderRadius: "999px", fontSize: "0.7rem", fontWeight: 600, textTransform: "uppercase" }}>
                   TINDAKAN UTAMA
                 </span>
-                <h3 style={{ fontSize: "1.15rem", fontWeight: 900, color: "#0f172a", margin: 0 }}>
+                <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "#0f172a", margin: 0 }}>
                   Tinjau Hasil Pekerjaan Penjual
                 </h3>
               </div>
 
               {/* UNIFIED CATATAN & LAMPIRAN BERKAS BOX */}
-              <div style={{ background: "#f8fafc", padding: "16px", borderRadius: "14px", border: "1px solid #e2e8f0", marginBottom: "16px" }}>
+              <div style={{ background: "#f8fafc", padding: "16px", borderRadius: "14px", marginBottom: "16px" }}>
                 <span style={{ fontSize: "0.75rem", color: "#0284c7", fontWeight: 800, display: "block", marginBottom: "8px" }}>
                   CATATAN & LAMPIRAN BERKAS DARI PENJUAL
                 </span>
@@ -346,9 +353,9 @@ function OrderContent() {
           )}
 
           {order.status === "DISPUTED" && (
-            <div style={{ background: "#fff7ed", borderRadius: "20px", padding: "20px", border: "2px solid #f97316" }}>
-              <h3 style={{ fontSize: "1.1rem", fontWeight: 900, color: "#9a3412", margin: "0 0 8px" }}>Pesanan dalam Sengketa</h3>
-              <p style={{ margin: 0, fontSize: "0.875rem", color: "#9a3412", lineHeight: 1.5 }}>
+            <div className="glow-card is-warn">
+              <h3 style={{ fontSize: "1.05rem", fontWeight: 700, color: "#9a3412", margin: "0 0 8px" }}>Pesanan dalam Sengketa</h3>
+              <p style={{ margin: 0, fontSize: "0.875rem", color: "#9a3412", lineHeight: 1.55 }}>
                 Dana escrow tetap ditahan. Admin akan memutuskan refund ke pembeli atau pencairan ke penjual.
                 {order.cancel_reason ? ` Alasan: "${order.cancel_reason}"` : ""}
               </p>
@@ -357,12 +364,12 @@ function OrderContent() {
 
           {/* Action Card: Submit Work (Seller) */}
           {canSubmitWork && (
-            <form onSubmit={submitWork} style={{ background: "#ffffff", borderRadius: "20px", padding: "20px", border: "2px solid #0284c7", boxShadow: "0 10px 32px rgba(2, 132, 199, 0.15)" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
-                <span style={{ background: "#0284c7", color: "#fff", padding: "4px 10px", borderRadius: "999px", fontSize: "0.7rem", fontWeight: 800, textTransform: "uppercase" }}>
+            <form onSubmit={submitWork} className="glow-card is-accent">
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px", flexWrap: "wrap" }}>
+                <span style={{ background: "#0284c7", color: "#fff", padding: "3px 10px", borderRadius: "999px", fontSize: "0.7rem", fontWeight: 600, textTransform: "uppercase" }}>
                   TINDAKAN PENJUAL
                 </span>
-                <h3 style={{ fontSize: "1.15rem", fontWeight: 900, color: "#0f172a", margin: 0 }}>Kirim Bukti Hasil Pekerjaan</h3>
+                <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "#0f172a", margin: 0 }}>Kirim Bukti Hasil Pekerjaan</h3>
               </div>
               <p style={{ fontSize: "0.825rem", color: "#64748b", margin: "0 0 14px" }}>
                 Unggah foto atau berkas hasil kerja. Pembeli akan meninjau sebelum dana cair ke rekening kamu.
@@ -392,12 +399,12 @@ function OrderContent() {
 
           {/* Action Card: Payment Required (Buyer) */}
           {canPay && (
-            <div style={{ background: "linear-gradient(135deg, #0284c7 0%, #2563eb 100%)", borderRadius: "20px", padding: "22px 24px", color: "#ffffff", boxShadow: "0 10px 30px rgba(2, 132, 199, 0.28)" }}>
-              <h3 style={{ fontSize: "1.2rem", fontWeight: 900, margin: "0 0 6px" }}>Siap Melakukan Pembayaran</h3>
-              <p style={{ fontSize: "0.85rem", color: "#e0f2fe", margin: "0 0 16px", lineHeight: 1.5 }}>
-                Pembayaran Anda aman ditahan oleh sistem <strong>Safe Escrow TolongIn</strong> dan baru diteruskan ke penjual setelah Anda menyetujui hasil pekerjaan.
+            <div style={{ background: "linear-gradient(135deg, #0284c7 0%, #2563eb 100%)", borderRadius: "20px", padding: "22px 24px", color: "#ffffff", boxShadow: "0 14px 32px -10px rgba(2, 132, 199, 0.36)" }}>
+              <h3 style={{ fontSize: "1.15rem", fontWeight: 700, margin: "0 0 6px" }}>Siap Melakukan Pembayaran</h3>
+              <p style={{ fontSize: "0.85rem", color: "#e0f2fe", margin: "0 0 16px", lineHeight: 1.55 }}>
+                Pembayaran Anda aman ditahan oleh sistem <strong>Safe Escrow Tolongin</strong> dan baru diteruskan ke penjual setelah Anda menyetujui hasil pekerjaan.
               </p>
-              <Link to={`/orders/${id}/bayar`} className="btn" style={{ background: "#ffffff", color: "#0284c7", fontWeight: 900, padding: "12px 26px", borderRadius: "12px", fontSize: "0.9rem", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "8px" }}>
+              <Link to={`/orders/${id}/bayar`} className="btn" style={{ background: "#ffffff", color: "#0284c7", fontWeight: 700, padding: "11px 24px", borderRadius: "999px", fontSize: "0.9rem", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "8px", border: "none" }}>
                 Bayar Sekarang — {rupiah(total)}
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <line x1="5" y1="12" x2="19" y2="12" />
@@ -409,8 +416,8 @@ function OrderContent() {
 
           {/* Action Card: Seller Confirmation (Pending) */}
           {order.status === "PENDING" && isSeller && (
-            <div style={{ background: "#ffffff", borderRadius: "20px", padding: "20px", border: "2px solid #0284c7", boxShadow: "0 8px 30px rgba(2, 132, 199, 0.12)" }}>
-              <h3 style={{ fontSize: "1.1rem", fontWeight: 900, color: "#0f172a", margin: "0 0 6px" }}>Konfirmasi Pesanan Masuk</h3>
+            <div className="glow-card is-accent">
+              <h3 style={{ fontSize: "1.08rem", fontWeight: 700, color: "#0f172a", margin: "0 0 6px" }}>Konfirmasi Pesanan Masuk</h3>
               <p style={{ fontSize: "0.825rem", color: "#64748b", margin: "0 0 14px" }}>
                 Terima jika kamu siap mengerjakan. Tolak hanya jika benar-benar tidak bisa — wajib isi alasan.
               </p>
@@ -483,7 +490,7 @@ function OrderContent() {
 
           {/* 2. CONNECTED TIMELINE PROGRESS STEPPER */}
           {order.status !== "REJECTED" && order.status !== "CANCELLED" && (
-            <div style={{ background: "#ffffff", borderRadius: "20px", padding: "18px 20px", border: "1px solid rgba(226, 232, 240, 0.9)", boxShadow: "0 8px 26px rgba(15, 23, 42, 0.04)" }}>
+            <div className="glow-card" style={{ padding: "18px 20px" }}>
               <FlowSteps steps={flowSteps} />
             </div>
           )}
@@ -555,7 +562,7 @@ function OrderContent() {
           ) : null}
 
           {/* 3. PROMINENT CARD: INFORMASI LISTING YANG DIPESAN */}
-          <div style={{ background: "#ffffff", borderRadius: "20px", padding: "20px", border: "1px solid rgba(226, 232, 240, 0.9)", boxShadow: "0 8px 26px rgba(15, 23, 42, 0.04)" }}>
+          <div className="glow-card">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
               <span style={{ fontSize: "0.7rem", fontWeight: 800, color: order.source === "JOB" ? "#7e22ce" : "#0284c7", background: order.source === "JOB" ? "rgba(147, 51, 234, 0.1)" : "rgba(2, 132, 199, 0.1)", padding: "3px 10px", borderRadius: "999px", textTransform: "uppercase", letterSpacing: "0.5px" }}>
                 {order.source === "JOB" ? "DETAIL LOWONGAN YANG DIREKRUT" : "DETAIL JASA YANG DIPESAN"}
@@ -618,7 +625,7 @@ function OrderContent() {
                   )}
                 </div>
 
-                <h3 style={{ fontSize: "1.1rem", fontWeight: 900, color: "#0f172a", margin: "0 0 6px", lineHeight: 1.3 }}>
+                <h3 style={{ fontSize: "1.05rem", fontWeight: 700, color: "#0f172a", margin: "0 0 6px", lineHeight: 1.35 }}>
                   {order.service_title || order.job_title || order.title}
                 </h3>
 
@@ -652,15 +659,15 @@ function OrderContent() {
 
           {/* 4. EKSPEKTASI & PANDUAN LANGKAH SELANJUTNYA */}
           {nextHint && (
-            <div style={{ background: nextHint.tone === "warn" ? "#fffbe5" : "#f0f9ff", border: `1.5px solid ${nextHint.tone === "warn" ? "#fef08a" : "#bae6fd"}`, padding: "18px 20px", borderRadius: "18px" }}>
+            <div className={`glow-card ${nextHint.tone === "warn" ? "is-warn" : "is-info"}`} style={{ padding: "18px 20px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={nextHint.tone === "warn" ? "#b45309" : "#0284c7"} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke={nextHint.tone === "warn" ? "#b45309" : "#0284c7"} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="12" cy="12" r="10" />
                   <line x1="12" y1="16" x2="12" y2="12" />
                   <line x1="12" y1="8" x2="12.01" y2="8" />
                 </svg>
-                <h4 style={{ margin: 0, fontSize: "0.95rem", color: nextHint.tone === "warn" ? "#b45309" : "#0369a1", fontWeight: 900 }}>
-                  Apa Yang Harus Diharapkan (Langkah Selanjutnya)
+                <h4 style={{ margin: 0, fontSize: "0.94rem", color: nextHint.tone === "warn" ? "#b45309" : "#0369a1", fontWeight: 650 }}>
+                  Langkah Selanjutnya
                 </h4>
               </div>
               <p style={{ margin: 0, fontSize: "0.85rem", color: "#334155", lineHeight: 1.55 }}>
@@ -671,17 +678,17 @@ function OrderContent() {
 
           {/* 5. CATATAN & BRIEF PEMBELI */}
           {order.notes && (
-            <div style={{ background: "#ffffff", borderRadius: "18px", padding: "16px 20px", border: "1px solid #e2e8f0" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "6px" }}>
+            <div className="glow-card" style={{ padding: "18px 20px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "8px" }}>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                   <polyline points="14 2 14 8 20 8" />
                   <line x1="16" y1="13" x2="8" y2="13" />
                   <line x1="16" y1="17" x2="8" y2="17" />
                 </svg>
-                <span style={{ fontSize: "0.775rem", fontWeight: 800, color: "#334155" }}>Catatan & Brief Pembeli:</span>
+                <span style={{ fontSize: "0.78rem", fontWeight: 650, color: "#334155" }}>Catatan & Brief Pembeli</span>
               </div>
-              <p style={{ margin: 0, fontSize: "0.85rem", color: "#0f172a", fontStyle: "italic", background: "#f8fafc", padding: "10px 14px", borderRadius: "10px", border: "1px solid #f1f5f9", lineHeight: 1.5 }}>
+              <p style={{ margin: 0, fontSize: "0.85rem", color: "#0f172a", fontStyle: "italic", background: "#f8fafc", padding: "10px 14px", borderRadius: "12px", lineHeight: 1.5 }}>
                 "{order.notes}"
               </p>
             </div>
@@ -689,8 +696,8 @@ function OrderContent() {
 
           {/* Submissions & Files History (Only for past submissions if > 1) */}
           {d.submissions?.length > 1 && (
-            <div style={{ background: "#ffffff", borderRadius: "20px", padding: "20px", border: "1px solid #e2e8f0", boxShadow: "0 4px 20px rgba(15,23,42,0.03)" }}>
-              <h3 style={{ fontSize: "1.05rem", fontWeight: 900, color: "#0f172a", margin: "0 0 12px" }}>
+            <div className="glow-card">
+              <h3 style={{ fontSize: "1rem", fontWeight: 700, color: "#0f172a", margin: "0 0 12px" }}>
                 Riwayat Pengiriman Sebelumnya ({d.submissions.length})
               </h3>
               <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
@@ -738,13 +745,13 @@ function OrderContent() {
                   },
                 });
               }}
-              style={{ background: "#ffffff", borderRadius: "20px", padding: "20px", border: "1.5px solid #bae6fd", boxShadow: "0 4px 20px rgba(15,23,42,0.03)" }}
+              className="glow-card is-accent"
             >
-              <h3 style={{ fontSize: "1.1rem", fontWeight: 900, color: "#0f172a", margin: "0 0 4px" }}>
+              <h3 style={{ fontSize: "1.05rem", fontWeight: 700, color: "#0f172a", margin: "0 0 4px" }}>
                 {isBuyer ? "Berikan Ulasan & Rating Penjual" : "Berikan Ulasan & Rating Pembeli"}
               </h3>
-              <p style={{ fontSize: "0.8rem", color: "#64748b", margin: "0 0 14px" }}>
-                Pengalaman Anda sangat berharga bagi komunitas freelancing TolongIn.
+              <p style={{ fontSize: "0.82rem", color: "#64748b", margin: "0 0 14px" }}>
+                Pengalaman Anda sangat berharga bagi komunitas freelancing Tolongin.
               </p>
 
               <div style={{ marginBottom: "14px" }}>
@@ -789,42 +796,42 @@ function OrderContent() {
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           
           {/* Financial Breakdown Card */}
-          <div style={{ background: "#ffffff", borderRadius: "20px", padding: "20px", border: "1px solid rgba(226, 232, 240, 0.9)", boxShadow: "0 8px 26px rgba(15, 23, 42, 0.04)" }}>
-            <span style={{ fontSize: "0.7rem", fontWeight: 800, color: "#0284c7", background: "rgba(2, 132, 199, 0.1)", padding: "3px 10px", borderRadius: "999px", textTransform: "uppercase", letterSpacing: "0.5px" }}>
-              RINCIAN KEUANGAN ESCROW
+          <div className="glow-card">
+            <span style={{ fontSize: "0.7rem", fontWeight: 600, color: "#0284c7", background: "rgba(2, 132, 199, 0.1)", padding: "3px 10px", borderRadius: "999px", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+              Rincian Keuangan Escrow
             </span>
 
-            <h3 style={{ fontSize: "1.05rem", fontWeight: 900, color: "#0f172a", margin: "10px 0 14px", lineHeight: 1.3 }}>
+            <h3 style={{ fontSize: "1rem", fontWeight: 700, color: "#0f172a", margin: "10px 0 14px", lineHeight: 1.35 }}>
               {order.service_title || order.job_title || order.title}
             </h3>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "8px", borderBottom: "1px solid #f1f5f9", paddingBottom: "12px", marginBottom: "12px" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.825rem", color: "#64748b" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.84rem", color: "#64748b" }}>
                 <span>Harga Jasa / Layanan</span>
-                <strong style={{ color: "#0f172a" }}>{rupiah(order.amount)}</strong>
+                <strong style={{ color: "#0f172a", fontWeight: 600 }}>{rupiah(order.amount)}</strong>
               </div>
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.825rem", color: "#64748b" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.84rem", color: "#64748b" }}>
                 <span>Biaya Platform (5%)</span>
-                <strong style={{ color: "#0f172a" }}>{rupiah(order.platform_fee)}</strong>
+                <strong style={{ color: "#0f172a", fontWeight: 600 }}>{rupiah(order.platform_fee)}</strong>
               </div>
             </div>
 
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ fontSize: "0.875rem", fontWeight: 800, color: "#0f172a" }}>Total Pembayaran:</span>
-              <span style={{ fontSize: "1.3rem", fontWeight: 900, color: "#0284c7" }}>{rupiah(total)}</span>
+              <span style={{ fontSize: "0.875rem", fontWeight: 650, color: "#0f172a" }}>Total Pembayaran</span>
+              <span style={{ fontSize: "1.25rem", fontWeight: 700, color: "#0284c7" }}>{rupiah(total)}</span>
             </div>
 
             {isSeller && (
-              <div style={{ background: "#f0fdf4", border: "1px solid #bbf7d0", padding: "10px 12px", borderRadius: "10px", marginTop: "12px" }}>
-                <span style={{ fontSize: "0.725rem", color: "#166534", fontWeight: 700, display: "block" }}>PENDAPATAN BERSIH PENJUAL</span>
-                <strong style={{ fontSize: "1.05rem", color: "#15803d" }}>{rupiah(order.seller_net_amount || order.amount)}</strong>
+              <div style={{ background: "#f0fdf4", padding: "10px 12px", borderRadius: "12px", marginTop: "12px" }}>
+                <span style={{ fontSize: "0.72rem", color: "#166534", fontWeight: 600, display: "block" }}>PENDAPATAN BERSIH PENJUAL</span>
+                <strong style={{ fontSize: "1.02rem", fontWeight: 700, color: "#15803d" }}>{rupiah(order.seller_net_amount || order.amount)}</strong>
               </div>
             )}
           </div>
 
           {/* Status & Parties Info Card */}
-          <div style={{ background: "#ffffff", borderRadius: "20px", padding: "20px", border: "1px solid rgba(226, 232, 240, 0.9)", boxShadow: "0 8px 26px rgba(15, 23, 42, 0.04)" }}>
-            <h4 style={{ fontSize: "0.875rem", fontWeight: 900, color: "#0f172a", margin: "0 0 12px", display: "flex", alignItems: "center", gap: "6px" }}>
+          <div className="glow-card">
+            <h4 style={{ fontSize: "0.88rem", fontWeight: 650, color: "#0f172a", margin: "0 0 12px", display: "flex", alignItems: "center", gap: "6px" }}>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                 <polyline points="14 2 14 8 20 8" />
@@ -865,7 +872,7 @@ function OrderContent() {
 
           {/* Collapsible Cancel Action Card for Buyer */}
           {canCancel && isBuyer && (
-            <div style={{ background: "#fef2f2", border: "1px solid #fecaca", borderRadius: "16px", padding: "14px 16px" }}>
+            <div className="glow-card is-danger" style={{ padding: "15px 18px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <span style={{ fontSize: "0.825rem", fontWeight: 800, color: "#991b1b" }}>Batalkan Pesanan</span>
                 <button type="button" onClick={() => setShowCancelBox(!showCancelBox)} style={{ background: "none", border: "none", color: "#b91c1c", fontWeight: 800, cursor: "pointer", fontSize: "0.8rem" }}>
@@ -908,7 +915,7 @@ function OrderContent() {
           )}
 
           {canDispute && (
-            <div style={{ background: "#fff7ed", border: "1px solid #fdba74", borderRadius: "16px", padding: "14px 16px" }}>
+            <div className="glow-card is-warn" style={{ padding: "15px 18px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <span style={{ fontSize: "0.825rem", fontWeight: 800, color: "#9a3412" }}>Ajukan Sengketa</span>
                 <button type="button" onClick={() => setShowDisputeBox(!showDisputeBox)} style={{ background: "none", border: "none", color: "#c2410c", fontWeight: 800, cursor: "pointer", fontSize: "0.8rem" }}>
@@ -974,22 +981,13 @@ function OrderContent() {
 }
 
 export default function OrderDetailPage() {
-  const { id } = useParams();
-  const [bgClass, setBgClass] = useState("app-jasa-bg");
-
-  useEffect(() => {
-    api.orderShow(id).then((d) => {
-      if (d?.order?.source === "JOB") {
-        setBgClass("app-kerja-bg");
-      } else {
-        setBgClass("app-jasa-bg");
-      }
-    }).catch(() => {});
-  }, [id]);
+  const [source, setSource] = useState("SERVICE");
 
   return (
-    <Layout wide compact bgClass={bgClass}>
-      <ProtectedRoute><OrderContent /></ProtectedRoute>
+    <Layout wide compact bgClass={source === "JOB" ? "app-kerja-bg" : "app-jasa-bg"}>
+      <ProtectedRoute>
+        <OrderContent onSourceResolved={setSource} />
+      </ProtectedRoute>
     </Layout>
   );
 }

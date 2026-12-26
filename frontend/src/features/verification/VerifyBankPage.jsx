@@ -73,7 +73,7 @@ function BankForm() {
     <VerifyShell title="Rekening" subtitle="Wajib untuk posting jasa dan mencairkan pendapatan.">
       {hub && <VerifyStepper steps={hub.steps} current="bank" />}
 
-      <div className="post-form-grid-layout" style={{ gridTemplateColumns: "1.2fr 1fr" }}>
+      <div className="post-form-grid-layout">
         <div className="form-column-card">
           <h3 className="column-section-title">Data Rekening Bank</h3>
 
@@ -161,13 +161,13 @@ function BankForm() {
         <div className="form-column-card">
           <h3 className="column-section-title">Syarat Rekening Valid</h3>
           <div className="help-box-content" style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "0.825rem", color: "#475569" }}>
-            <div style={{ padding: "10px", background: "#f8fafc", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
-              <strong style={{ color: "#0f172a" }}>✓ Nama Pemilik Sesuai KTP</strong>
-              <p style={{ margin: "2px 0 0", color: "#64748b" }}>Nama pemilik rekening harus cocok dengan nama yang tertera pada identitas KTP kamu.</p>
+            <div style={{ padding: "12px", background: "#f8fafc", borderRadius: "12px" }}>
+              <strong style={{ color: "#0f172a", fontWeight: 600 }}>✓ Nama Pemilik Sesuai KTP</strong>
+              <p style={{ margin: "3px 0 0", color: "#64748b" }}>Nama pemilik rekening harus cocok dengan nama yang tertera pada identitas KTP kamu.</p>
             </div>
-            <div style={{ padding: "10px", background: "#f8fafc", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
-              <strong style={{ color: "#0f172a" }}>✓ Bank Resmi Indonesia</strong>
-              <p style={{ margin: "2px 0 0", color: "#64748b" }}>Kami mendukung BCA, BNI, BRI, Mandiri, BSI, dan CIMB Niaga untuk pencairan otomatis.</p>
+            <div style={{ padding: "12px", background: "#f8fafc", borderRadius: "12px" }}>
+              <strong style={{ color: "#0f172a", fontWeight: 600 }}>✓ Bank Resmi Indonesia</strong>
+              <p style={{ margin: "3px 0 0", color: "#64748b" }}>Kami mendukung BCA, BNI, BRI, Mandiri, BSI, dan CIMB Niaga untuk pencairan otomatis.</p>
             </div>
           </div>
         </div>

@@ -82,7 +82,7 @@ function PhoneVerify() {
     <VerifyShell title="Nomor HP" subtitle="Masukkan kode 6 digit yang dikirim ke nomor HP kamu.">
       <VerifyStepper steps={hub.steps} current="phone" />
 
-      <div className="post-form-grid-layout" style={{ gridTemplateColumns: "1.2fr 1fr" }}>
+      <div className="post-form-grid-layout">
         <div className="form-column-card">
           <h3 className="column-section-title">Masukkan Kode OTP Nomor HP</h3>
 
@@ -127,9 +127,9 @@ function PhoneVerify() {
         <div className="form-column-card">
           <h3 className="column-section-title">Petunjuk Verifikasi Nomor HP</h3>
           <div className="help-box-content" style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "0.825rem", color: "#475569" }}>
-            <div style={{ padding: "10px", background: "#f8fafc", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
-              <strong style={{ color: "#0f172a" }}>✓ Pastikan Nomor Aktif</strong>
-              <p style={{ margin: "2px 0 0", color: "#64748b" }}>Pastikan nomor seluler terpasang di HP yang aktif menerima SMS atau WhatsApp.</p>
+            <div style={{ padding: "12px", background: "#f8fafc", borderRadius: "12px" }}>
+              <strong style={{ color: "#0f172a", fontWeight: 600 }}>✓ Pastikan Nomor Aktif</strong>
+              <p style={{ margin: "3px 0 0", color: "#64748b" }}>Pastikan nomor seluler terpasang di HP yang aktif menerima SMS atau WhatsApp.</p>
             </div>
           </div>
         </div>

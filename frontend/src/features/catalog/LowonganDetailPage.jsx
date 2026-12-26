@@ -24,14 +24,31 @@ export default function LowonganDetailPage() {
   const [showCloseModal, setShowCloseModal] = useState(false);
   const [actionProcessing, setActionProcessing] = useState(false);
   const [actionErr, setActionErr] = useState("");
+  const [loadErr, setLoadErr] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
 
   useEffect(() => {
+    setLoadErr("");
     api.lowonganShow(id).then((d) => {
       setData(d.data);
       setMeta(d.meta || {});
+    }).catch((err) => {
+      setLoadErr(err.message || "Lowongan tidak ditemukan");
     });
   }, [id]);
+
+  if (loadErr) {
+    return (
+      <Layout wide compact bgClass="app-kerja-bg">
+        <div className="flow-shell flow-shell-md">
+          <div className="glow-card" style={{ maxWidth: "540px", margin: "24px auto", textAlign: "center" }}>
+            <Alert type="danger">{loadErr}</Alert>
+            <Link to="/lowongan" className="btn btn-primary-kerja" style={{ marginTop: "14px" }}>← Kembali ke Cari Kerja</Link>
+          </div>
+        </div>
+      </Layout>
+    );
+  }
 
   if (!data) return <Layout wide compact bgClass="app-kerja-bg"><Loading /></Layout>;
 

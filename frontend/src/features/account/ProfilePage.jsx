@@ -368,7 +368,11 @@ export default function ProfilePage() {
 
   async function submitUserReport(e) {
     e.preventDefault();
-    if (!me) { alert("Login dulu untuk mengirim laporan"); return; }
+    if (!me) {
+      setErr("Login dulu untuk mengirim laporan.");
+      setReportOpen(false);
+      return;
+    }
     setReportSubmitting(true);
     try {
       await api.createUserReport({ reported_user_id: user.id, reason: reportReason, description: reportDesc });

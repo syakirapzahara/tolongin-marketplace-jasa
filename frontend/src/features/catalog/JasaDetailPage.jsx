@@ -20,6 +20,7 @@ export default function JasaDetailPage() {
   const [data, setData] = useState(null);
   const [meta, setMeta] = useState(null);
   const [reviews, setReviews] = useState([]);
+  const [loadErr, setLoadErr] = useState("");
   const [deleteErr, setDeleteErr] = useState("");
   const [activeImgIndex, setActiveImgIndex] = useState(0);
   const [showManageModal, setShowManageModal] = useState(false);
@@ -32,16 +33,32 @@ export default function JasaDetailPage() {
   const [actionMsg, setActionMsg] = useState("");
 
   function loadData() {
+    setLoadErr("");
     api.jasaShow(id).then((d) => {
       setData(d.data);
       setMeta(d.meta || {});
       setReviews(d.reviews || []);
+    }).catch((err) => {
+      setLoadErr(err.message || "Jasa tidak ditemukan");
     });
   }
 
   useEffect(() => {
     loadData();
   }, [id]);
+
+  if (loadErr) {
+    return (
+      <Layout wide compact bgClass="app-jasa-bg">
+        <div className="flow-shell flow-shell-md">
+          <div className="glow-card" style={{ maxWidth: "540px", margin: "24px auto", textAlign: "center" }}>
+            <Alert type="danger">{loadErr}</Alert>
+            <Link to="/jasa" className="btn btn-primary" style={{ marginTop: "14px" }}>← Kembali ke Cari Jasa</Link>
+          </div>
+        </div>
+      </Layout>
+    );
+  }
 
   if (!data) return <Layout wide compact bgClass="app-jasa-bg"><Loading /></Layout>;
 
