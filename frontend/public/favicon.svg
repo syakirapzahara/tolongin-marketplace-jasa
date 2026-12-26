@@ -6,26 +6,56 @@
       <stop offset="100%" stop-color="#6366f1" />
     </linearGradient>
     <linearGradient id="tlg-sheen" x1="10" y1="6" x2="48" y2="40" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28" />
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.26" />
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
     </linearGradient>
+    <linearGradient id="tlg-link-b" x1="20" y1="12" x2="52" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0f2fe" />
+      <stop offset="100%" stop-color="#bae6fd" />
+    </linearGradient>
+    <!-- Exact contour over-under cutout masks in local rotated coordinates -->
+    <mask id="tlg-mask-a" maskUnits="userSpaceOnUse" x="-32" y="-32" width="64" height="64">
+      <rect x="-32" y="-32" width="64" height="64" fill="white" />
+      <rect x="-7" y="-9.2" width="28" height="18.4" rx="9.2" stroke="black" stroke-width="9.4" fill="none" clip-path="url(#tlg-clip-top)" />
+    </mask>
+    <mask id="tlg-mask-b" maskUnits="userSpaceOnUse" x="-32" y="-32" width="64" height="64">
+      <rect x="-32" y="-32" width="64" height="64" fill="white" />
+      <rect x="-21" y="-9.2" width="28" height="18.4" rx="9.2" stroke="black" stroke-width="9.4" fill="none" clip-path="url(#tlg-clip-bot)" />
+    </mask>
+    <clipPath id="tlg-clip-top">
+      <rect x="-32" y="-32" width="64" height="32" />
+    </clipPath>
+    <clipPath id="tlg-clip-bot">
+      <rect x="-32" y="0" width="64" height="32" />
+    </clipPath>
   </defs>
+
   <!-- Rounded squircle emblem -->
   <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#tlg-bg)" />
   <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#tlg-sheen)" />
-  <!-- Geometric interlocking helping-bridge "T" -->
-  <path
-    d="M17 22.5C22.5 18.2 41.5 18.2 47 22.5"
-    stroke="#ffffff"
-    stroke-width="6.5"
-    stroke-linecap="round"
-  />
-  <path
-    d="M32 20.5V45.5"
-    stroke="#ffffff"
-    stroke-width="6.5"
-    stroke-linecap="round"
-  />
-  <!-- Escrow trust spark / handshake dot -->
-  <circle cx="44.5" cy="39.5" r="4.5" fill="#bae6fd" />
+
+  <!-- Two interlocking helping links (Two-sided mutual help + Escrow trust core) -->
+  <g transform="translate(32 32) rotate(-42)">
+    <rect
+      x="-7"
+      y="-9.2"
+      width="28"
+      height="18.4"
+      rx="9.2"
+      stroke="url(#tlg-link-b)"
+      stroke-width="5.6"
+      mask="url(#tlg-mask-b)"
+    />
+    <rect
+      x="-21"
+      y="-9.2"
+      width="28"
+      height="18.4"
+      rx="9.2"
+      stroke="#ffffff"
+      stroke-width="5.6"
+      mask="url(#tlg-mask-a)"
+    />
+    <circle cx="0" cy="0" r="2.75" fill="#ffffff" />
+  </g>
 </svg>

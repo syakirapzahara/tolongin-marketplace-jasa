@@ -4,6 +4,11 @@ export default function TolonginLogo({ size = 32, className = "", style }) {
   const uid = useId().replace(/:/g, "");
   const bgId = `tlg-bg-${uid}`;
   const sheenId = `tlg-sheen-${uid}`;
+  const linkBId = `tlg-linkb-${uid}`;
+  const maskAId = `tlg-maska-${uid}`;
+  const maskBId = `tlg-maskb-${uid}`;
+  const clipTopId = `tlg-cliptop-${uid}`;
+  const clipBotId = `tlg-clipbot-${uid}`;
 
   return (
     <svg
@@ -23,25 +28,55 @@ export default function TolonginLogo({ size = 32, className = "", style }) {
           <stop offset="100%" stopColor="#6366f1" />
         </linearGradient>
         <linearGradient id={sheenId} x1="10" y1="6" x2="48" y2="40" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.28" />
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.26" />
           <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
         </linearGradient>
+        <linearGradient id={linkBId} x1="20" y1="12" x2="52" y2="44" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#e0f2fe" />
+          <stop offset="100%" stopColor="#bae6fd" />
+        </linearGradient>
+        <clipPath id={clipTopId}>
+          <rect x="-32" y="-32" width="64" height="32" />
+        </clipPath>
+        <clipPath id={clipBotId}>
+          <rect x="-32" y="0" width="64" height="32" />
+        </clipPath>
+        <mask id={maskAId} maskUnits="userSpaceOnUse" x="-32" y="-32" width="64" height="64">
+          <rect x="-32" y="-32" width="64" height="64" fill="white" />
+          <rect x="-7" y="-9.2" width="28" height="18.4" rx="9.2" stroke="black" strokeWidth="9.4" fill="none" clipPath={`url(#${clipTopId})`} />
+        </mask>
+        <mask id={maskBId} maskUnits="userSpaceOnUse" x="-32" y="-32" width="64" height="64">
+          <rect x="-32" y="-32" width="64" height="64" fill="white" />
+          <rect x="-21" y="-9.2" width="28" height="18.4" rx="9.2" stroke="black" strokeWidth="9.4" fill="none" clipPath={`url(#${clipBotId})`} />
+        </mask>
       </defs>
+
       <rect x="2" y="2" width="60" height="60" rx="16" fill={`url(#${bgId})`} />
       <rect x="2" y="2" width="60" height="60" rx="16" fill={`url(#${sheenId})`} />
-      <path
-        d="M17 22.5C22.5 18.2 41.5 18.2 47 22.5"
-        stroke="#ffffff"
-        strokeWidth="6.5"
-        strokeLinecap="round"
-      />
-      <path
-        d="M32 20.5V45.5"
-        stroke="#ffffff"
-        strokeWidth="6.5"
-        strokeLinecap="round"
-      />
-      <circle cx="44.5" cy="39.5" r="4.5" fill="#bae6fd" />
+
+      <g transform="translate(32 32) rotate(-42)">
+        <rect
+          x="-7"
+          y="-9.2"
+          width="28"
+          height="18.4"
+          rx="9.2"
+          stroke={`url(#${linkBId})`}
+          strokeWidth="5.6"
+          mask={`url(#${maskBId})`}
+        />
+        <rect
+          x="-21"
+          y="-9.2"
+          width="28"
+          height="18.4"
+          rx="9.2"
+          stroke="#ffffff"
+          strokeWidth="5.6"
+          mask={`url(#${maskAId})`}
+        />
+        <circle cx="0" cy="0" r="2.75" fill="#ffffff" />
+      </g>
     </svg>
   );
 }
